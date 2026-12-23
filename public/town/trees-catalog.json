@@ -1,0 +1,191 @@
+[
+  {
+    "id": 0,
+    "name": "Tall black pine",
+    "height": 19.115,
+    "radius": 6.658,
+    "triangles": 4492
+  },
+  {
+    "id": 1,
+    "name": "Poplar",
+    "height": 17.381,
+    "radius": 3.247,
+    "triangles": 4370
+  },
+  {
+    "id": 2,
+    "name": "Plane",
+    "height": 15.549,
+    "radius": 8.001,
+    "triangles": 4100
+  },
+  {
+    "id": 3,
+    "name": "Beech",
+    "height": 11.98,
+    "radius": 6.83,
+    "triangles": 6548
+  },
+  {
+    "id": 4,
+    "name": "Birch",
+    "height": 11.563,
+    "radius": 4.765,
+    "triangles": 6504
+  },
+  {
+    "id": 5,
+    "name": "Oak",
+    "height": 11.211,
+    "radius": 7.176,
+    "triangles": 4140
+  },
+  {
+    "id": 6,
+    "name": "Locust",
+    "height": 11.317,
+    "radius": 6.672,
+    "triangles": 6328
+  },
+  {
+    "id": 7,
+    "name": "Walnut",
+    "height": 10.906,
+    "radius": 8.114,
+    "triangles": 6708
+  },
+  {
+    "id": 8,
+    "name": "Cypress",
+    "height": 11.086,
+    "radius": 2.003,
+    "triangles": 9612
+  },
+  {
+    "id": 9,
+    "name": "Pine",
+    "height": 10.546,
+    "radius": 4.307,
+    "triangles": 3506
+  },
+  {
+    "id": 10,
+    "name": "Black pine",
+    "height": 10.147,
+    "radius": 5.385,
+    "triangles": 3018
+  },
+  {
+    "id": 11,
+    "name": "Plantation pine",
+    "height": 10.041,
+    "radius": 4.624,
+    "triangles": 3176
+  },
+  {
+    "id": 12,
+    "name": "Hedge cypress",
+    "height": 7.529,
+    "radius": 2.88,
+    "triangles": 9024
+  },
+  {
+    "id": 13,
+    "name": "Hornbeam",
+    "height": 9.213,
+    "radius": 6.213,
+    "triangles": 4592
+  },
+  {
+    "id": 14,
+    "name": "Willow",
+    "height": 8.358,
+    "radius": 8.605,
+    "triangles": 23872
+  },
+  {
+    "id": 15,
+    "name": "Bare locust",
+    "height": 10.302,
+    "radius": 4.69,
+    "triangles": 4528
+  },
+  {
+    "id": 16,
+    "name": "Bare oak",
+    "height": 8.75,
+    "radius": 5.447,
+    "triangles": 4776
+  },
+  {
+    "id": 17,
+    "name": "Dead pine",
+    "height": 7.657,
+    "radius": 1.726,
+    "triangles": 1872
+  },
+  {
+    "id": 18,
+    "name": "Sapling",
+    "height": 6.692,
+    "radius": 3.174,
+    "triangles": 2754
+  },
+  {
+    "id": 19,
+    "name": "Fruit tree",
+    "height": 5.626,
+    "radius": 4.319,
+    "triangles": 4136
+  },
+  {
+    "id": 20,
+    "name": "Hazel",
+    "height": 3.556,
+    "radius": 3.515,
+    "triangles": 3792
+  },
+  {
+    "id": 21,
+    "name": "Thicket",
+    "height": 3.334,
+    "radius": 3.379,
+    "triangles": 3704
+  },
+  {
+    "id": 22,
+    "name": "Bush",
+    "height": 2.442,
+    "radius": 2.391,
+    "triangles": 3452
+  },
+  {
+    "id": 23,
+    "name": "Juniper",
+    "height": 2.349,
+    "radius": 1.687,
+    "triangles": 6274
+  },
+  {
+    "id": 24,
+    "name": "Broom",
+    "height": 1.698,
+    "radius": 2.063,
+    "triangles": 3568
+  },
+  {
+    "id": 25,
+    "name": "Scrub",
+    "height": 1.446,
+    "radius": 2.248,
+    "triangles": 3368
+  },
+  {
+    "id": 26,
+    "name": "Bramble",
+    "height": 1.373,
+    "radius": 3.017,
+    "triangles": 3784
+  }
+]

@@ -1,0 +1,220 @@
+{
+  "routes": [
+    {
+      "id": "market-wait",
+      "kind": "waiting",
+      "points": [
+        [
+          -3.4,
+          11.5
+        ],
+        [
+          3.4,
+          11.5
+        ]
+      ],
+      "trigger": 22
+    },
+    {
+      "id": "school-crossing",
+      "kind": "crossing",
+      "points": [
+        [
+          631.5,
+          176.6
+        ],
+        [
+          631.5,
+          183.4
+        ]
+      ],
+      "trigger": 30
+    },
+    {
+      "id": "school-bus",
+      "kind": "hidden",
+      "points": [
+        [
+          616.6,
+          151
+        ],
+        [
+          616.6,
+          168.5
+        ],
+        [
+          623.4,
+          168.5
+        ]
+      ],
+      "trigger": 28,
+      "waitDistance": 17.5
+    },
+    {
+      "id": "signal-B-M-B",
+      "kind": "signal",
+      "points": [
+        [
+          230.0,
+          183.42
+        ],
+        [
+          230.0,
+          173.58
+        ]
+      ],
+      "trigger": 0,
+      "timing": {
+        "period": 16,
+        "redStart": 7,
+        "redDuration": 9
+      }
+    },
+    {
+      "id": "signal-B-B-B2",
+      "kind": "signal",
+      "points": [
+        [
+          250.0,
+          176.58
+        ],
+        [
+          250.0,
+          186.42
+        ]
+      ],
+      "trigger": 0,
+      "timing": {
+        "period": 16,
+        "redStart": 7,
+        "redDuration": 9
+      }
+    },
+    {
+      "id": "signal-B-B-Bnorth",
+      "kind": "signal",
+      "points": [
+        [
+          236.83,
+          170.0
+        ],
+        [
+          243.17,
+          170.0
+        ]
+      ],
+      "trigger": 0,
+      "timing": {
+        "period": 16,
+        "redStart": 15,
+        "redDuration": 9
+      }
+    },
+    {
+      "id": "signal-B-B-Bsouth",
+      "kind": "signal",
+      "points": [
+        [
+          243.17,
+          190.0
+        ],
+        [
+          236.83,
+          190.0
+        ]
+      ],
+      "trigger": 0,
+      "timing": {
+        "period": 16,
+        "redStart": 15,
+        "redDuration": 9
+      }
+    },
+    {
+      "id": "signal-B2-B-B2",
+      "kind": "signal",
+      "points": [
+        [
+          390.0,
+          186.42
+        ],
+        [
+          390.0,
+          176.58
+        ]
+      ],
+      "trigger": 0,
+      "timing": {
+        "period": 16,
+        "redStart": 7,
+        "redDuration": 9
+      }
+    },
+    {
+      "id": "signal-B2-B2-C",
+      "kind": "signal",
+      "points": [
+        [
+          410.0,
+          173.58
+        ],
+        [
+          410.0,
+          183.42
+        ]
+      ],
+      "trigger": 0,
+      "timing": {
+        "period": 16,
+        "redStart": 7,
+        "redDuration": 9
+      }
+    },
+    {
+      "id": "signal-B2-B2-B2north",
+      "kind": "signal",
+      "points": [
+        [
+          396.83,
+          170.0
+        ],
+        [
+          403.17,
+          170.0
+        ]
+      ],
+      "trigger": 0,
+      "timing": {
+        "period": 16,
+        "redStart": 15,
+        "redDuration": 9
+      }
+    },
+    {
+      "id": "signal-B2-B2-B2south",
+      "kind": "signal",
+      "points": [
+        [
+          403.17,
+          190.0
+        ],
+        [
+          396.83,
+          190.0
+        ]
+      ],
+      "trigger": 0,
+      "timing": {
+        "period": 16,
+        "redStart": 15,
+        "redDuration": 9
+      }
+    }
+  ],
+  "bus": {
+    "x": 613.5,
+    "z": 155,
+    "w": 2.5,
+    "d": 12
+  }
+}

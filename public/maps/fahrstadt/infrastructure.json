@@ -1,0 +1,1601 @@
+{
+  "signs": [
+    {
+      "junction": "A",
+      "road": "A-M",
+      "position": [
+        -3.45,
+        35.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "A",
+      "road": "L-A",
+      "position": [
+        -31.977,
+        16.525
+      ],
+      "yaw": 2.3194113220470958,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "M",
+      "road": "A-M",
+      "position": [
+        3.45,
+        145.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "M",
+      "road": "M-B",
+      "position": [
+        35.0,
+        183.7
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "B",
+      "road": "M-B",
+      "position": [
+        205.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "B",
+      "road": "B-B2",
+      "position": [
+        275.0,
+        183.7
+      ],
+      "yaw": 4.7123889803844055,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "B",
+      "road": "B-Bnorth",
+      "position": [
+        243.45,
+        145.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "B",
+      "road": "B-Bsouth",
+      "position": [
+        236.55,
+        215.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "B2",
+      "road": "B-B2",
+      "position": [
+        365.0,
+        173.3
+      ],
+      "yaw": 1.5707963267951808,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "B2",
+      "road": "B2-C",
+      "position": [
+        435.0,
+        186.7
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "B2",
+      "road": "B2-B2north",
+      "position": [
+        403.45,
+        145.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "B2",
+      "road": "B2-B2south",
+      "position": [
+        396.55,
+        215.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "C",
+      "road": "B2-C",
+      "position": [
+        585.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "C",
+      "road": "B2-C",
+      "position": [
+        603.0,
+        180.0
+      ],
+      "yaw": -1.5707963267948966,
+      "code": "222"
+    },
+    {
+      "junction": "C",
+      "road": "C-C2",
+      "position": [
+        655.0,
+        183.45
+      ],
+      "yaw": 4.7123889803844055,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "C",
+      "road": "C-Cnorth",
+      "position": [
+        623.45,
+        145.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "C2",
+      "road": "C-C2",
+      "position": [
+        745.0,
+        176.55
+      ],
+      "yaw": 1.5707963267951808,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "C2",
+      "road": "C2-D",
+      "position": [
+        815.0,
+        183.45
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "C2",
+      "road": "C2-C2south",
+      "position": [
+        776.55,
+        215.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "D",
+      "road": "C2-D",
+      "position": [
+        945.0,
+        176.55
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "D",
+      "road": "C2-D",
+      "position": [
+        968.0,
+        183.45
+      ],
+      "yaw": -1.5707963267948966,
+      "code": "306"
+    },
+    {
+      "junction": "D",
+      "road": "D-E",
+      "position": [
+        1015.0,
+        183.7
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "D",
+      "road": "D-E",
+      "position": [
+        992.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "306"
+    },
+    {
+      "junction": "D",
+      "road": "D-N",
+      "position": [
+        995.021,
+        148.199
+      ],
+      "yaw": 5.9401613667589785,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "D",
+      "road": "D-N",
+      "position": [
+        980.787,
+        167.539
+      ],
+      "yaw": 2.7985687131680193,
+      "code": "306"
+    },
+    {
+      "junction": "D",
+      "road": "D-Deast",
+      "position": [
+        983.45,
+        145.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "D",
+      "road": "D-Deast",
+      "position": [
+        976.55,
+        168.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "205"
+    },
+    {
+      "junction": "D",
+      "road": "D-Dsouth",
+      "position": [
+        976.55,
+        215.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "D",
+      "road": "D-Dsouth",
+      "position": [
+        983.45,
+        192.0
+      ],
+      "yaw": 0.0,
+      "code": "206"
+    },
+    {
+      "junction": "E",
+      "road": "D-E",
+      "position": [
+        1145.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "E",
+      "road": "D-E",
+      "position": [
+        1168.0,
+        183.7
+      ],
+      "yaw": -1.5707963267948966,
+      "code": "306"
+    },
+    {
+      "junction": "E",
+      "road": "E-F",
+      "position": [
+        1215.0,
+        183.7
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "E",
+      "road": "E-F",
+      "position": [
+        1192.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "306"
+    },
+    {
+      "junction": "E",
+      "road": "N-E",
+      "position": [
+        1171.477,
+        145.879
+      ],
+      "yaw": 0.34302394042186934,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "E",
+      "road": "N-E",
+      "position": [
+        1172.715,
+        169.859
+      ],
+      "yaw": -2.798568713170256,
+      "code": "205"
+    },
+    {
+      "junction": "E",
+      "road": "E-E1",
+      "position": [
+        1169.498,
+        213.452
+      ],
+      "yaw": 2.896613990465066,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "E",
+      "road": "E-E1",
+      "position": [
+        1178.132,
+        196.026
+      ],
+      "yaw": -1.8157749899218987,
+      "code": "220"
+    },
+    {
+      "junction": "F",
+      "road": "E-F",
+      "position": [
+        1345.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "F",
+      "road": "E-F",
+      "position": [
+        1370.0,
+        183.7
+      ],
+      "yaw": -1.5707963267948966,
+      "code": "205"
+    },
+    {
+      "junction": "F",
+      "road": "E-F",
+      "position": [
+        1370.0,
+        183.7
+      ],
+      "yaw": -1.5707963267948966,
+      "code": "215"
+    },
+    {
+      "junction": "F",
+      "road": "F-G",
+      "position": [
+        1415.0,
+        183.7
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "F",
+      "road": "F-G",
+      "position": [
+        1390.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "205"
+    },
+    {
+      "junction": "F",
+      "road": "F-G",
+      "position": [
+        1390.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "215"
+    },
+    {
+      "junction": "F",
+      "road": "E2-F",
+      "position": [
+        1370.146,
+        192.775
+      ],
+      "yaw": 2.61351820516194,
+      "code": "267"
+    },
+    {
+      "junction": "F",
+      "road": "E2-F",
+      "position": [
+        1376.754,
+        189.683
+      ],
+      "yaw": -0.5280744484257459,
+      "code": "205"
+    },
+    {
+      "junction": "F",
+      "road": "E2-F",
+      "position": [
+        1376.754,
+        189.683
+      ],
+      "yaw": -0.5280744484257459,
+      "code": "215"
+    },
+    {
+      "junction": "F",
+      "road": "F-Fside",
+      "position": [
+        1383.45,
+        145.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "F",
+      "road": "F-Fside",
+      "position": [
+        1376.55,
+        170.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "205"
+    },
+    {
+      "junction": "F",
+      "road": "F-Fside",
+      "position": [
+        1376.55,
+        170.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "215"
+    },
+    {
+      "junction": "G",
+      "road": "F-G",
+      "position": [
+        1545.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "G",
+      "road": "F-G",
+      "position": [
+        1568.0,
+        183.7
+      ],
+      "yaw": -1.5707963267948966,
+      "code": "306"
+    },
+    {
+      "junction": "G",
+      "road": "G-H",
+      "position": [
+        1615.0,
+        183.7
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "G",
+      "road": "G-H",
+      "position": [
+        1592.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "306"
+    },
+    {
+      "junction": "G",
+      "road": "G-Q",
+      "position": [
+        1595.021,
+        148.199
+      ],
+      "yaw": 5.94016136676005,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "G",
+      "road": "G-Q",
+      "position": [
+        1580.787,
+        167.539
+      ],
+      "yaw": 2.7985687131679238,
+      "code": "205"
+    },
+    {
+      "junction": "H",
+      "road": "G-H",
+      "position": [
+        1745.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "H",
+      "road": "G-H",
+      "position": [
+        1756.0,
+        180.0
+      ],
+      "yaw": -1.5707963267948966,
+      "code": "222"
+    },
+    {
+      "junction": "H",
+      "road": "G-H",
+      "position": [
+        1762.0,
+        183.7
+      ],
+      "yaw": -1.5707963267948966,
+      "code": "205"
+    },
+    {
+      "junction": "H",
+      "road": "G-H",
+      "position": [
+        1762.0,
+        183.7
+      ],
+      "yaw": -1.5707963267948966,
+      "code": "215"
+    },
+    {
+      "junction": "H",
+      "road": "H-I",
+      "position": [
+        1808.553,
+        200.577
+      ],
+      "yaw": 4.19324286613799,
+      "code": "274",
+      "limit": 80
+    },
+    {
+      "junction": "H",
+      "road": "H-I",
+      "position": [
+        1800.838,
+        191.907
+      ],
+      "yaw": 1.0516502125481975,
+      "code": "222"
+    },
+    {
+      "junction": "H",
+      "road": "H-I",
+      "position": [
+        1797.464,
+        185.718
+      ],
+      "yaw": 1.0516502125484442,
+      "code": "205"
+    },
+    {
+      "junction": "H",
+      "road": "H-I",
+      "position": [
+        1797.464,
+        185.718
+      ],
+      "yaw": 1.0516502125484442,
+      "code": "215"
+    },
+    {
+      "junction": "H",
+      "road": "H-O",
+      "position": [
+        1813.628,
+        169.614
+      ],
+      "yaw": 5.1172807666696984,
+      "code": "274",
+      "limit": 80
+    },
+    {
+      "junction": "H",
+      "road": "H-O",
+      "position": [
+        1802.059,
+        170.546
+      ],
+      "yaw": 1.9756881130801667,
+      "code": "222"
+    },
+    {
+      "junction": "H",
+      "road": "H-O",
+      "position": [
+        1795.087,
+        169.509
+      ],
+      "yaw": 1.9756881130801667,
+      "code": "205"
+    },
+    {
+      "junction": "H",
+      "road": "H-O",
+      "position": [
+        1795.087,
+        169.509
+      ],
+      "yaw": 1.9756881130801667,
+      "code": "215"
+    },
+    {
+      "junction": "H",
+      "road": "Q-H",
+      "position": [
+        1771.477,
+        145.879
+      ],
+      "yaw": 0.34302394042186934,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "H",
+      "road": "Q-H",
+      "position": [
+        1771.928,
+        157.398
+      ],
+      "yaw": -2.7985687131701606,
+      "code": "222"
+    },
+    {
+      "junction": "H",
+      "road": "Q-H",
+      "position": [
+        1770.697,
+        164.209
+      ],
+      "yaw": -2.7985687131701606,
+      "code": "205"
+    },
+    {
+      "junction": "H",
+      "road": "Q-H",
+      "position": [
+        1770.697,
+        164.209
+      ],
+      "yaw": -2.7985687131701606,
+      "code": "215"
+    },
+    {
+      "junction": "H",
+      "road": "H-Hside",
+      "position": [
+        1783.45,
+        145.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "H",
+      "road": "H-Hside",
+      "position": [
+        1780.0,
+        156.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "222"
+    },
+    {
+      "junction": "H",
+      "road": "H-Hside",
+      "position": [
+        1776.55,
+        162.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "205"
+    },
+    {
+      "junction": "H",
+      "road": "H-Hside",
+      "position": [
+        1776.55,
+        162.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "215"
+    },
+    {
+      "junction": "I",
+      "road": "H-I",
+      "position": [
+        2171.447,
+        399.423
+      ],
+      "yaw": 1.0516502125495721,
+      "code": "274",
+      "limit": 80
+    },
+    {
+      "junction": "I",
+      "road": "H-I",
+      "position": [
+        2187.745,
+        417.259
+      ],
+      "yaw": -2.0899424410429708,
+      "code": "306"
+    },
+    {
+      "junction": "I",
+      "road": "I-J",
+      "position": [
+        2216.992,
+        450.822
+      ],
+      "yaw": 3.750756119251693,
+      "code": "274",
+      "limit": 80
+    },
+    {
+      "junction": "I",
+      "road": "I-J",
+      "position": [
+        2209.901,
+        427.724
+      ],
+      "yaw": 0.6091634656622252,
+      "code": "306"
+    },
+    {
+      "junction": "I",
+      "road": "O-I",
+      "position": [
+        2203.7,
+        385.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 80
+    },
+    {
+      "junction": "I",
+      "road": "O-I",
+      "position": [
+        2196.3,
+        408.0
+      ],
+      "yaw": 3.1415926535852456,
+      "code": "205"
+    },
+    {
+      "junction": "J",
+      "road": "I-J",
+      "position": [
+        2483.008,
+        819.178
+      ],
+      "yaw": 0.6091634656625504,
+      "code": "274",
+      "limit": 80
+    },
+    {
+      "junction": "J",
+      "road": "J-Jmerge",
+      "position": [
+        2520.146,
+        878.705
+      ],
+      "yaw": 3.8163335958133455,
+      "code": "274",
+      "limit": 60
+    },
+    {
+      "junction": "Jmerge",
+      "road": "Jmerge-Jexit",
+      "position": [
+        2665.112,
+        1105.043
+      ],
+      "yaw": 1.833791058475816,
+      "code": "274",
+      "limit": 120
+    },
+    {
+      "junction": "Jmerge",
+      "road": "Jmerge-P",
+      "position": [
+        2671.494,
+        1120.738
+      ],
+      "yaw": 2.3191743743165105,
+      "code": "274",
+      "limit": 120
+    },
+    {
+      "junction": "Jexit",
+      "road": "Jexit-K",
+      "position": [
+        1365.0,
+        1447.8
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 60
+    },
+    {
+      "junction": "K",
+      "road": "K-L",
+      "position": [
+        674.745,
+        1425.14
+      ],
+      "yaw": 0.9505468408115463,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "L",
+      "road": "K-L",
+      "position": [
+        25.255,
+        974.86
+      ],
+      "yaw": 4.092139494402161,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "L",
+      "road": "L-A",
+      "position": [
+        -12.317,
+        916.93
+      ],
+      "yaw": 0.48817093665051736,
+      "code": "274",
+      "limit": 50
+    },
+    {
+      "junction": "N",
+      "road": "D-N",
+      "position": [
+        1064.979,
+        -68.199
+      ],
+      "yaw": 2.7985687131680193,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "N",
+      "road": "N-E",
+      "position": [
+        1088.523,
+        -65.879
+      ],
+      "yaw": 3.484616594009378,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "O",
+      "road": "H-O",
+      "position": [
+        2166.372,
+        10.386
+      ],
+      "yaw": 1.9756881130792545,
+      "code": "274",
+      "limit": 80
+    },
+    {
+      "junction": "O",
+      "road": "O-I",
+      "position": [
+        2196.3,
+        35.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 80
+    },
+    {
+      "junction": "P",
+      "road": "P-Jexit",
+      "position": [
+        1970.573,
+        1730.591
+      ],
+      "yaw": 1.1071487177930734,
+      "code": "274",
+      "limit": 120
+    },
+    {
+      "junction": "Q",
+      "road": "G-Q",
+      "position": [
+        1664.979,
+        -68.199
+      ],
+      "yaw": 2.7985687131679713,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Q",
+      "road": "Q-H",
+      "position": [
+        1688.523,
+        -65.879
+      ],
+      "yaw": 3.484616594009378,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Bnorth",
+      "road": "B-Bnorth",
+      "position": [
+        236.55,
+        15.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Bnorth",
+      "road": "Bnorth-B2north",
+      "position": [
+        275.0,
+        -16.55
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Bsouth",
+      "road": "B-Bsouth",
+      "position": [
+        243.45,
+        345.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Bsouth",
+      "road": "Bsouth-B2south",
+      "position": [
+        275.0,
+        383.45
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "B2north",
+      "road": "B2-B2north",
+      "position": [
+        396.55,
+        15.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "B2north",
+      "road": "Bnorth-B2north",
+      "position": [
+        365.0,
+        -23.45
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "B2north",
+      "road": "B2north-Cnorth",
+      "position": [
+        435.0,
+        -16.55
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "B2south",
+      "road": "B2-B2south",
+      "position": [
+        403.45,
+        345.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "B2south",
+      "road": "Bsouth-B2south",
+      "position": [
+        365.0,
+        376.55
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "B2south",
+      "road": "B2south-C2south",
+      "position": [
+        435.0,
+        383.45
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Cnorth",
+      "road": "C-Cnorth",
+      "position": [
+        616.55,
+        15.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Cnorth",
+      "road": "B2north-Cnorth",
+      "position": [
+        585.0,
+        -23.45
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Cnorth",
+      "road": "Cnorth-Deast",
+      "position": [
+        655.0,
+        -16.55
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "C2south",
+      "road": "C2-C2south",
+      "position": [
+        783.45,
+        345.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "C2south",
+      "road": "B2south-C2south",
+      "position": [
+        745.0,
+        376.55
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "C2south",
+      "road": "C2south-Dsouth",
+      "position": [
+        815.0,
+        383.45
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Deast",
+      "road": "D-Deast",
+      "position": [
+        976.55,
+        15.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Deast",
+      "road": "Cnorth-Deast",
+      "position": [
+        945.0,
+        -23.45
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Dsouth",
+      "road": "D-Dsouth",
+      "position": [
+        983.45,
+        345.0
+      ],
+      "yaw": 6.283185307179586,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Dsouth",
+      "road": "C2south-Dsouth",
+      "position": [
+        945.0,
+        376.55
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "E1",
+      "road": "E-E1",
+      "position": [
+        1125.894,
+        404.981
+      ],
+      "yaw": 6.038206644052584,
+      "code": "267"
+    },
+    {
+      "junction": "E1",
+      "road": "E1-E2",
+      "position": [
+        1155.0,
+        423.45
+      ],
+      "yaw": 4.71238898038469,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "E2",
+      "road": "E1-E2",
+      "position": [
+        1205.0,
+        416.55
+      ],
+      "yaw": 1.5707963267948966,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "E2",
+      "road": "E2-F",
+      "position": [
+        1259.428,
+        390.813
+      ],
+      "yaw": 5.75511085875159,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "E2",
+      "road": "E2-F",
+      "position": [
+        1246.27,
+        405.134
+      ],
+      "yaw": 1.042721878369151,
+      "code": "220"
+    },
+    {
+      "junction": "Fside",
+      "road": "F-Fside",
+      "position": [
+        1376.55,
+        15.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Fside",
+      "road": "Fside-Hside",
+      "position": [
+        1385.339,
+        -54.535
+      ],
+      "yaw": 6.168743559391244,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Hside",
+      "road": "H-Hside",
+      "position": [
+        1776.55,
+        15.0
+      ],
+      "yaw": 3.141592653589793,
+      "code": "274",
+      "limit": 30
+    },
+    {
+      "junction": "Hside",
+      "road": "Fside-Hside",
+      "position": [
+        1781.516,
+        -55.323
+      ],
+      "yaw": 0.1144417477883346,
+      "code": "274",
+      "limit": 30
+    }
+  ],
+  "heads": [
+    {
+      "junction": "B",
+      "road": "M-B",
+      "position": [
+        228.0,
+        183.7
+      ],
+      "yaw": -1.5707963267948966,
+      "group": "M-B"
+    },
+    {
+      "junction": "B",
+      "road": "B-B2",
+      "position": [
+        252.0,
+        176.3
+      ],
+      "yaw": 1.5707963267948966,
+      "group": "B-B2"
+    },
+    {
+      "junction": "B",
+      "road": "B-Bnorth",
+      "position": [
+        236.55,
+        168.0
+      ],
+      "yaw": 3.141592653589793,
+      "group": "B-Bnorth"
+    },
+    {
+      "junction": "B",
+      "road": "B-Bsouth",
+      "position": [
+        243.45,
+        192.0
+      ],
+      "yaw": 0.0,
+      "group": "B-Bsouth"
+    },
+    {
+      "junction": "B2",
+      "road": "B-B2",
+      "position": [
+        388.0,
+        186.7
+      ],
+      "yaw": -1.5707963267948966,
+      "group": "B-B2"
+    },
+    {
+      "junction": "B2",
+      "road": "B2-C",
+      "position": [
+        412.0,
+        173.3
+      ],
+      "yaw": 1.5707963267948966,
+      "group": "B2-C"
+    },
+    {
+      "junction": "B2",
+      "road": "B2-B2north",
+      "position": [
+        396.55,
+        168.0
+      ],
+      "yaw": 3.141592653589793,
+      "group": "B2-B2north"
+    },
+    {
+      "junction": "B2",
+      "road": "B2-B2south",
+      "position": [
+        403.45,
+        192.0
+      ],
+      "yaw": 0.0,
+      "group": "B2-B2south"
+    }
+  ],
+  "plans": {
+    "B": {
+      "groups": [
+        "M-B",
+        "B-B2",
+        "B-Bnorth",
+        "B-Bsouth"
+      ],
+      "phases": [
+        [
+          "M-B",
+          "B-B2"
+        ],
+        [
+          "B-Bnorth",
+          "B-Bsouth"
+        ]
+      ],
+      "green": 4,
+      "amber": 2,
+      "allRed": 1,
+      "redAmber": 1
+    },
+    "B2": {
+      "groups": [
+        "B-B2",
+        "B2-C",
+        "B2-B2north",
+        "B2-B2south"
+      ],
+      "phases": [
+        [
+          "B-B2",
+          "B2-C"
+        ],
+        [
+          "B2-B2north",
+          "B2-B2south"
+        ]
+      ],
+      "green": 4,
+      "amber": 2,
+      "allRed": 1,
+      "redAmber": 1
+    }
+  },
+  "gates": [
+    {
+      "junction": "B",
+      "road": "M-B",
+      "group": "M-B",
+      "a": [
+        227.75,
+        174.0
+      ],
+      "b": [
+        227.75,
+        183.0
+      ],
+      "outward": -1.5707963267948966
+    },
+    {
+      "junction": "B",
+      "road": "B-B2",
+      "group": "B-B2",
+      "a": [
+        252.25,
+        186.0
+      ],
+      "b": [
+        252.25,
+        177.0
+      ],
+      "outward": 1.5707963267948966
+    },
+    {
+      "junction": "B",
+      "road": "B-Bnorth",
+      "group": "B-Bnorth",
+      "a": [
+        240.0,
+        167.75
+      ],
+      "b": [
+        237.25,
+        167.75
+      ],
+      "outward": 3.141592653589793
+    },
+    {
+      "junction": "B",
+      "road": "B-Bsouth",
+      "group": "B-Bsouth",
+      "a": [
+        240.0,
+        192.25
+      ],
+      "b": [
+        242.75,
+        192.25
+      ],
+      "outward": 0.0
+    },
+    {
+      "junction": "B2",
+      "road": "B-B2",
+      "group": "B-B2",
+      "a": [
+        387.75,
+        180.0
+      ],
+      "b": [
+        387.75,
+        186.0
+      ],
+      "outward": -1.5707963267948966
+    },
+    {
+      "junction": "B2",
+      "road": "B2-C",
+      "group": "B2-C",
+      "a": [
+        412.25,
+        180.0
+      ],
+      "b": [
+        412.25,
+        174.0
+      ],
+      "outward": 1.5707963267948966
+    },
+    {
+      "junction": "B2",
+      "road": "B2-B2north",
+      "group": "B2-B2north",
+      "a": [
+        400.0,
+        167.75
+      ],
+      "b": [
+        397.25,
+        167.75
+      ],
+      "outward": 3.1415926535892247
+    },
+    {
+      "junction": "B2",
+      "road": "B2-B2south",
+      "group": "B2-B2south",
+      "a": [
+        400.0,
+        192.25
+      ],
+      "b": [
+        402.75,
+        192.25
+      ],
+      "outward": 0.0
+    }
+  ],
+  "stopGates": [
+    {
+      "junction": "D",
+      "road": "D-Dsouth",
+      "group": "D-Dsouth",
+      "a": [
+        980.0,
+        192.25
+      ],
+      "b": [
+        982.75,
+        192.25
+      ],
+      "outward": 0.0
+    }
+  ],
+  "warnings": [
+    "B: all approaches tagged priority; review before driving integration",
+    "B2: all approaches tagged priority; review before driving integration",
+    "Jmerge: all approaches tagged priority; review before driving integration",
+    "Jexit: all approaches tagged priority; review before driving integration"
+  ]
+}

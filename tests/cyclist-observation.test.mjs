@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {cyclistObservationStep as step,initialObservation as initial} from '../src/rules/cyclistObservation.ts';
+const bike={x:0,z:0,yaw:0,speedMps:4,outsideTown:false};
+const p={x:-1,z:8,yaw:.2,seconds:1,reset:0,speedMps:5};
+const c={...p,x:-1.1,z:7.5,seconds:1.1};
+test('missing left checks and signal',()=>assert.deepEqual(step(initial(),p,c,bike,{},1000,null).faults,['CYCLIST_LOOK','CYCLIST_SIGNAL']));
+test('recent checks and signal',()=>assert.deepEqual(step(initial(),p,c,bike,{rear:900,left:900,shoulderLeft:900},1000,'left').faults,[]));
+test('expired shoulder',()=>assert.deepEqual(step(initial(),p,c,bike,{rear:9000,left:9000,shoulderLeft:5000},10000,'left').faults,['CYCLIST_LOOK']));
+test('right turn conflict',()=>assert.ok(step(initial(),{...p,x:-2,z:0,yaw:-.3},{...c,x:-1.8,z:-.5,yaw:-.3},bike,{},1000,'right').faults.includes('CYCLIST_TURN_CONFLICT')));
+test('latch and reset',()=>{const r=step(initial(),p,c,bike,{},1000,null);assert.deepEqual(step(r.state,p,c,bike,{},1000,null).faults,[]);assert.deepEqual(step(r.state,p,{...c,reset:1},bike,{},1000,null).state,initial());});

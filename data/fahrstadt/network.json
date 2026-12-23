@@ -1,0 +1,3024 @@
+{
+  "junctions": [
+    {
+      "id": "A",
+      "place": "A",
+      "position": [
+        0,
+        0
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "A-M",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "L-A",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "place": "M",
+      "position": [
+        0,
+        180
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "A-M",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "M-B",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "place": "B",
+      "position": [
+        240,
+        180
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "M-B",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 35,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": true,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "B-B2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 35,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": true,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "B-Bnorth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": true,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "B-Bsouth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": true,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "place": "B",
+      "position": [
+        400,
+        180
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "B-B2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 25,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": true,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "B2-C",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 25,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": true,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "B2-B2north",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": true,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "B2-B2south",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": true,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "place": "C",
+      "position": [
+        620,
+        180
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "B2-C",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": true,
+            "width": 2,
+            "type": "refuge"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "C-C2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "C-Cnorth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "place": "C",
+      "position": [
+        780,
+        180
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "C-C2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "C2-D",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "C2-C2south",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "place": "D",
+      "position": [
+        980,
+        180
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "C2-D",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "D-E",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "D-N",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "D-Deast",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrt gew\u00e4hren",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "D-Dsouth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Stop",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "place": "E",
+      "position": [
+        1180,
+        180
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "D-E",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "E-F",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "N-E",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrt gew\u00e4hren",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "E-E1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "place": "F",
+      "position": [
+        1380,
+        180
+      ],
+      "kind": "mini-roundabout",
+      "approaches": [
+        {
+          "road": "E-F",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Mini-Kreisverkehr",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "F-G",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Mini-Kreisverkehr",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "E2-F",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Mini-Kreisverkehr",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "F-Fside",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Mini-Kreisverkehr",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "place": "G",
+      "position": [
+        1580,
+        180
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "F-G",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "G-H",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "G-Q",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrt gew\u00e4hren",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "place": "H",
+      "position": [
+        1780,
+        180
+      ],
+      "kind": "roundabout",
+      "approaches": [
+        {
+          "road": "G-H",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": true,
+            "width": 2,
+            "type": "splitter"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Kreisverkehr",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "H-I",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": true,
+            "width": 2,
+            "type": "splitter"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Kreisverkehr",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "H-O",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": true,
+            "width": 2,
+            "type": "splitter"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Kreisverkehr",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "Q-H",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": true,
+            "width": 2,
+            "type": "splitter"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Kreisverkehr",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        },
+        {
+          "road": "H-Hside",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": true,
+            "width": 2,
+            "type": "splitter"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Kreisverkehr",
+          "bikeLaneType": "none",
+          "hasCrosswalk": true
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "place": "I",
+      "position": [
+        2200,
+        420
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "H-I",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "I-J",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "O-I",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrt gew\u00e4hren",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "place": "J",
+      "position": [
+        2500,
+        850
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "I-J",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "J-Jmerge",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Jmerge",
+      "place": "J",
+      "position": [
+        2700,
+        1100
+      ],
+      "kind": "merge",
+      "approaches": [
+        {
+          "road": "J-Jmerge",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Jmerge-Jexit",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Jmerge-P",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Jexit",
+      "place": "J",
+      "position": [
+        1400,
+        1450
+      ],
+      "kind": "exit",
+      "approaches": [
+        {
+          "road": "Jmerge-Jexit",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Jexit-K",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "P-Jexit",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "place": "K",
+      "position": [
+        700,
+        1450
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "Jexit-K",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "K-L",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "place": "L",
+      "position": [
+        0,
+        950
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "K-L",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "Radfahrstreifen",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "L-A",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "Radfahrstreifen",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "place": "N",
+      "position": [
+        1080,
+        -100
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "D-N",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "N-E",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "O",
+      "place": "O",
+      "position": [
+        2200,
+        0
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "H-O",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "O-I",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "place": "P",
+      "position": [
+        2000,
+        1750
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "Jmerge-P",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "P-Jexit",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Q",
+      "place": "Q",
+      "position": [
+        1680,
+        -100
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "G-Q",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Q-H",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Bnorth",
+      "place": "B",
+      "position": [
+        240,
+        -20
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "B-Bnorth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Bnorth-B2north",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Bsouth",
+      "place": "B",
+      "position": [
+        240,
+        380
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "B-Bsouth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Bsouth-B2south",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "B2north",
+      "place": "B",
+      "position": [
+        400,
+        -20
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "B2-B2north",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Bnorth-B2north",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "B2north-Cnorth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "B2south",
+      "place": "B",
+      "position": [
+        400,
+        380
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "B2-B2south",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Bsouth-B2south",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "B2south-C2south",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Cnorth",
+      "place": "C",
+      "position": [
+        620,
+        -20
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "C-Cnorth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "B2north-Cnorth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Cnorth-Deast",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "C2south",
+      "place": "C",
+      "position": [
+        780,
+        380
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "C2-C2south",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "B2south-C2south",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "C2south-Dsouth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Deast",
+      "place": "D",
+      "position": [
+        980,
+        -20
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "D-Deast",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Cnorth-Deast",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Dsouth",
+      "place": "D",
+      "position": [
+        980,
+        380
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "D-Dsouth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "C2south-Dsouth",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "place": "E",
+      "position": [
+        1120,
+        420
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "E-E1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "E1-E2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "place": "E",
+      "position": [
+        1240,
+        420
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "E1-E2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "E2-F",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstra\u00dfe",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Fside",
+      "place": "F",
+      "position": [
+        1380,
+        -20
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "F-Fside",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Fside-Hside",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    },
+    {
+      "id": "Hside",
+      "place": "H",
+      "position": [
+        1780,
+        -20
+      ],
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "H-Hside",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Fside-Hside",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "id": "A-M",
+      "to": "M",
+      "spline": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          60.0
+        ],
+        [
+          0.0,
+          120.0
+        ],
+        [
+          0,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "A"
+    },
+    {
+      "id": "M-B",
+      "to": "B",
+      "spline": [
+        [
+          0,
+          180
+        ],
+        [
+          80.0,
+          180.0
+        ],
+        [
+          160.0,
+          180.0
+        ],
+        [
+          240,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "arterial",
+      "oneWay": false,
+      "from": "M"
+    },
+    {
+      "id": "B-B2",
+      "to": "B2",
+      "spline": [
+        [
+          240,
+          180
+        ],
+        [
+          293.3333333333333,
+          180.0
+        ],
+        [
+          346.6666666666667,
+          180.0
+        ],
+        [
+          400,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "arterial",
+      "oneWay": false,
+      "from": "B"
+    },
+    {
+      "id": "B2-C",
+      "to": "C",
+      "spline": [
+        [
+          400,
+          180
+        ],
+        [
+          473.3333333333333,
+          180.0
+        ],
+        [
+          546.6666666666666,
+          180.0
+        ],
+        [
+          620,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "arterial",
+      "oneWay": false,
+      "from": "B2"
+    },
+    {
+      "id": "C-C2",
+      "to": "C2",
+      "spline": [
+        [
+          620,
+          180
+        ],
+        [
+          673.3333333333334,
+          180.0
+        ],
+        [
+          726.6666666666666,
+          180.0
+        ],
+        [
+          780,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "C"
+    },
+    {
+      "id": "C2-D",
+      "to": "D",
+      "spline": [
+        [
+          780,
+          180
+        ],
+        [
+          846.6666666666666,
+          180.0
+        ],
+        [
+          913.3333333333334,
+          180.0
+        ],
+        [
+          980,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "C2"
+    },
+    {
+      "id": "D-E",
+      "to": "E",
+      "spline": [
+        [
+          980,
+          180
+        ],
+        [
+          1046.6666666666667,
+          180.0
+        ],
+        [
+          1113.3333333333333,
+          180.0
+        ],
+        [
+          1180,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "arterial",
+      "oneWay": false,
+      "from": "D"
+    },
+    {
+      "id": "E-F",
+      "to": "F",
+      "spline": [
+        [
+          1180,
+          180
+        ],
+        [
+          1246.6666666666667,
+          180.0
+        ],
+        [
+          1313.3333333333333,
+          180.0
+        ],
+        [
+          1380,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "arterial",
+      "oneWay": false,
+      "from": "E"
+    },
+    {
+      "id": "F-G",
+      "to": "G",
+      "spline": [
+        [
+          1380,
+          180
+        ],
+        [
+          1446.6666666666667,
+          180.0
+        ],
+        [
+          1513.3333333333333,
+          180.0
+        ],
+        [
+          1580,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "arterial",
+      "oneWay": false,
+      "from": "F"
+    },
+    {
+      "id": "G-H",
+      "to": "H",
+      "spline": [
+        [
+          1580,
+          180
+        ],
+        [
+          1646.6666666666667,
+          180.0
+        ],
+        [
+          1713.3333333333333,
+          180.0
+        ],
+        [
+          1780,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "arterial",
+      "oneWay": false,
+      "from": "G"
+    },
+    {
+      "id": "H-I",
+      "to": "I",
+      "spline": [
+        [
+          1780,
+          180
+        ],
+        [
+          1920.0,
+          260.0
+        ],
+        [
+          2060.0,
+          340.0
+        ],
+        [
+          2200,
+          420
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "country",
+      "oneWay": false,
+      "from": "H"
+    },
+    {
+      "id": "I-J",
+      "to": "J",
+      "spline": [
+        [
+          2200,
+          420
+        ],
+        [
+          2300.0,
+          563.3333333333334
+        ],
+        [
+          2400.0,
+          706.6666666666666
+        ],
+        [
+          2500,
+          850
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "country",
+      "oneWay": false,
+      "from": "I"
+    },
+    {
+      "id": "J-Jmerge",
+      "to": "Jmerge",
+      "spline": [
+        [
+          2500,
+          850
+        ],
+        [
+          2566.6666666666665,
+          933.3333333333334
+        ],
+        [
+          2633.3333333333335,
+          1016.6666666666666
+        ],
+        [
+          2700,
+          1100
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "ramp",
+      "oneWay": true,
+      "from": "J"
+    },
+    {
+      "id": "Jmerge-Jexit",
+      "to": "Jexit",
+      "spline": [
+        [
+          2700,
+          1100
+        ],
+        [
+          2266.6666666666665,
+          1216.6666666666667
+        ],
+        [
+          1833.3333333333333,
+          1333.3333333333333
+        ],
+        [
+          1400,
+          1450
+        ]
+      ],
+      "lanesPerDirection": 2,
+      "laneWidth": 3.5,
+      "kind": "motorway",
+      "oneWay": true,
+      "from": "Jmerge"
+    },
+    {
+      "id": "Jexit-K",
+      "to": "K",
+      "spline": [
+        [
+          1400,
+          1450
+        ],
+        [
+          1166.6666666666667,
+          1450.0
+        ],
+        [
+          933.3333333333334,
+          1450.0
+        ],
+        [
+          700,
+          1450
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "ramp",
+      "oneWay": true,
+      "from": "Jexit"
+    },
+    {
+      "id": "K-L",
+      "to": "L",
+      "spline": [
+        [
+          700,
+          1450
+        ],
+        [
+          466.6666666666667,
+          1283.3333333333333
+        ],
+        [
+          233.33333333333334,
+          1116.6666666666667
+        ],
+        [
+          0,
+          950
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "arterial",
+      "oneWay": false,
+      "from": "K",
+      "bikeLaneWidth": 1.85
+    },
+    {
+      "id": "L-A",
+      "to": "A",
+      "spline": [
+        [
+          0,
+          950
+        ],
+        [
+          -180,
+          650
+        ],
+        [
+          -180,
+          100
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "arterial",
+      "oneWay": false,
+      "from": "L",
+      "bikeLaneWidth": 1.85
+    },
+    {
+      "id": "D-N",
+      "to": "N",
+      "spline": [
+        [
+          980,
+          180
+        ],
+        [
+          1013.3333333333334,
+          86.66666666666667
+        ],
+        [
+          1046.6666666666667,
+          -6.666666666666667
+        ],
+        [
+          1080,
+          -100
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "D"
+    },
+    {
+      "id": "N-E",
+      "to": "E",
+      "spline": [
+        [
+          1080,
+          -100
+        ],
+        [
+          1113.3333333333333,
+          -6.666666666666667
+        ],
+        [
+          1146.6666666666667,
+          86.66666666666667
+        ],
+        [
+          1180,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "N"
+    },
+    {
+      "id": "H-O",
+      "to": "O",
+      "spline": [
+        [
+          1780,
+          180
+        ],
+        [
+          1920.0,
+          120.0
+        ],
+        [
+          2060.0,
+          60.0
+        ],
+        [
+          2200,
+          0
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "country",
+      "oneWay": false,
+      "from": "H"
+    },
+    {
+      "id": "O-I",
+      "to": "I",
+      "spline": [
+        [
+          2200,
+          0
+        ],
+        [
+          2200.0,
+          140.0
+        ],
+        [
+          2200.0,
+          280.0
+        ],
+        [
+          2200,
+          420
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 3,
+      "kind": "country",
+      "oneWay": false,
+      "from": "O"
+    },
+    {
+      "id": "Jmerge-P",
+      "to": "P",
+      "spline": [
+        [
+          2700,
+          1100
+        ],
+        [
+          2466.6666666666665,
+          1316.6666666666667
+        ],
+        [
+          2233.3333333333335,
+          1533.3333333333333
+        ],
+        [
+          2000,
+          1750
+        ]
+      ],
+      "lanesPerDirection": 2,
+      "laneWidth": 3.5,
+      "kind": "motorway",
+      "oneWay": true,
+      "from": "Jmerge"
+    },
+    {
+      "id": "P-Jexit",
+      "to": "Jexit",
+      "spline": [
+        [
+          2000,
+          1750
+        ],
+        [
+          1800.0,
+          1650.0
+        ],
+        [
+          1600.0,
+          1550.0
+        ],
+        [
+          1400,
+          1450
+        ]
+      ],
+      "lanesPerDirection": 2,
+      "laneWidth": 3.5,
+      "kind": "motorway",
+      "oneWay": true,
+      "from": "P"
+    },
+    {
+      "id": "G-Q",
+      "to": "Q",
+      "spline": [
+        [
+          1580,
+          180
+        ],
+        [
+          1613.3333333333333,
+          86.66666666666667
+        ],
+        [
+          1646.6666666666667,
+          -6.666666666666667
+        ],
+        [
+          1680,
+          -100
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "G"
+    },
+    {
+      "id": "Q-H",
+      "to": "H",
+      "spline": [
+        [
+          1680,
+          -100
+        ],
+        [
+          1713.3333333333333,
+          -6.666666666666667
+        ],
+        [
+          1746.6666666666667,
+          86.66666666666667
+        ],
+        [
+          1780,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "Q"
+    },
+    {
+      "id": "B-Bnorth",
+      "to": "Bnorth",
+      "spline": [
+        [
+          240,
+          180
+        ],
+        [
+          240.0,
+          113.33333333333333
+        ],
+        [
+          240.0,
+          46.666666666666664
+        ],
+        [
+          240,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "B"
+    },
+    {
+      "id": "B-Bsouth",
+      "to": "Bsouth",
+      "spline": [
+        [
+          240,
+          180
+        ],
+        [
+          240.0,
+          246.66666666666666
+        ],
+        [
+          240.0,
+          313.3333333333333
+        ],
+        [
+          240,
+          380
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "B"
+    },
+    {
+      "id": "B2-B2north",
+      "to": "B2north",
+      "spline": [
+        [
+          400,
+          180
+        ],
+        [
+          400.0,
+          113.33333333333333
+        ],
+        [
+          400.0,
+          46.666666666666664
+        ],
+        [
+          400,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "B2"
+    },
+    {
+      "id": "B2-B2south",
+      "to": "B2south",
+      "spline": [
+        [
+          400,
+          180
+        ],
+        [
+          400.0,
+          246.66666666666666
+        ],
+        [
+          400.0,
+          313.3333333333333
+        ],
+        [
+          400,
+          380
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "B2"
+    },
+    {
+      "id": "C-Cnorth",
+      "to": "Cnorth",
+      "spline": [
+        [
+          620,
+          180
+        ],
+        [
+          620.0,
+          113.33333333333333
+        ],
+        [
+          620.0,
+          46.666666666666664
+        ],
+        [
+          620,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "C"
+    },
+    {
+      "id": "C2-C2south",
+      "to": "C2south",
+      "spline": [
+        [
+          780,
+          180
+        ],
+        [
+          780.0,
+          246.66666666666666
+        ],
+        [
+          780.0,
+          313.3333333333333
+        ],
+        [
+          780,
+          380
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "C2"
+    },
+    {
+      "id": "D-Deast",
+      "to": "Deast",
+      "spline": [
+        [
+          980,
+          180
+        ],
+        [
+          980.0,
+          113.33333333333333
+        ],
+        [
+          980.0,
+          46.666666666666664
+        ],
+        [
+          980,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "D"
+    },
+    {
+      "id": "D-Dsouth",
+      "to": "Dsouth",
+      "spline": [
+        [
+          980,
+          180
+        ],
+        [
+          980.0,
+          246.66666666666666
+        ],
+        [
+          980.0,
+          313.3333333333333
+        ],
+        [
+          980,
+          380
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "D"
+    },
+    {
+      "id": "E-E1",
+      "to": "E1",
+      "spline": [
+        [
+          1180,
+          180
+        ],
+        [
+          1160.0,
+          260.0
+        ],
+        [
+          1140.0,
+          340.0
+        ],
+        [
+          1120,
+          420
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": true,
+      "from": "E"
+    },
+    {
+      "id": "E1-E2",
+      "to": "E2",
+      "spline": [
+        [
+          1120,
+          420
+        ],
+        [
+          1160.0,
+          420.0
+        ],
+        [
+          1200.0,
+          420.0
+        ],
+        [
+          1240,
+          420
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "E1"
+    },
+    {
+      "id": "E2-F",
+      "to": "F",
+      "spline": [
+        [
+          1240,
+          420
+        ],
+        [
+          1286.6666666666667,
+          340.0
+        ],
+        [
+          1333.3333333333333,
+          260.0
+        ],
+        [
+          1380,
+          180
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": true,
+      "from": "E2"
+    },
+    {
+      "id": "F-Fside",
+      "to": "Fside",
+      "spline": [
+        [
+          1380,
+          180
+        ],
+        [
+          1380.0,
+          113.33333333333333
+        ],
+        [
+          1380.0,
+          46.666666666666664
+        ],
+        [
+          1380,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "F"
+    },
+    {
+      "id": "H-Hside",
+      "to": "Hside",
+      "spline": [
+        [
+          1780,
+          180
+        ],
+        [
+          1780.0,
+          113.33333333333333
+        ],
+        [
+          1780.0,
+          46.666666666666664
+        ],
+        [
+          1780,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false,
+      "from": "H"
+    },
+    {
+      "id": "Bnorth-B2north",
+      "from": "Bnorth",
+      "to": "B2north",
+      "spline": [
+        [
+          240,
+          -20
+        ],
+        [
+          293.3333333333333,
+          -20.0
+        ],
+        [
+          346.6666666666667,
+          -20.0
+        ],
+        [
+          400,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "B2north-Cnorth",
+      "from": "B2north",
+      "to": "Cnorth",
+      "spline": [
+        [
+          400,
+          -20
+        ],
+        [
+          473.3333333333333,
+          -20.0
+        ],
+        [
+          546.6666666666666,
+          -20.0
+        ],
+        [
+          620,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "Cnorth-Deast",
+      "from": "Cnorth",
+      "to": "Deast",
+      "spline": [
+        [
+          620,
+          -20
+        ],
+        [
+          740.0,
+          -20.0
+        ],
+        [
+          860.0,
+          -20.0
+        ],
+        [
+          980,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "Bsouth-B2south",
+      "from": "Bsouth",
+      "to": "B2south",
+      "spline": [
+        [
+          240,
+          380
+        ],
+        [
+          293.3333333333333,
+          380.0
+        ],
+        [
+          346.6666666666667,
+          380.0
+        ],
+        [
+          400,
+          380
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "B2south-C2south",
+      "from": "B2south",
+      "to": "C2south",
+      "spline": [
+        [
+          400,
+          380
+        ],
+        [
+          526.6666666666666,
+          380.0
+        ],
+        [
+          653.3333333333334,
+          380.0
+        ],
+        [
+          780,
+          380
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "C2south-Dsouth",
+      "from": "C2south",
+      "to": "Dsouth",
+      "spline": [
+        [
+          780,
+          380
+        ],
+        [
+          846.6666666666666,
+          380.0
+        ],
+        [
+          913.3333333333334,
+          380.0
+        ],
+        [
+          980,
+          380
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "Fside-Hside",
+      "from": "Fside",
+      "to": "Hside",
+      "spline": [
+        [
+          1380,
+          -20
+        ],
+        [
+          1380,
+          -320
+        ],
+        [
+          1780,
+          -320
+        ],
+        [
+          1780,
+          -20
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.75,
+      "kind": "local",
+      "oneWay": false
+    }
+  ],
+  "mainLoop": [
+    "A",
+    "M",
+    "B",
+    "B2",
+    "C",
+    "C2",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "Jmerge",
+    "Jexit",
+    "K",
+    "L",
+    "A"
+  ],
+  "branches": [
+    [
+      "D",
+      "N",
+      "E"
+    ],
+    [
+      "H",
+      "O",
+      "I"
+    ],
+    [
+      "Jmerge",
+      "P",
+      "Jexit"
+    ],
+    [
+      "G",
+      "Q",
+      "H"
+    ],
+    [
+      "B",
+      "Bnorth"
+    ],
+    [
+      "B",
+      "Bsouth"
+    ],
+    [
+      "B2",
+      "B2north"
+    ],
+    [
+      "B2",
+      "B2south"
+    ],
+    [
+      "C",
+      "Cnorth"
+    ],
+    [
+      "C2",
+      "C2south"
+    ],
+    [
+      "D",
+      "Deast"
+    ],
+    [
+      "D",
+      "Dsouth"
+    ],
+    [
+      "E",
+      "E1",
+      "E2",
+      "F"
+    ],
+    [
+      "F",
+      "Fside"
+    ],
+    [
+      "H",
+      "Hside"
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+package-lock.json
+next-env.d.ts
+public/maps/vechta/
+data/full/
+play-build/

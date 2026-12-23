@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {initialSpeed,speedStep,speedLocator} from '../src/rules/fahrstadtSpeed.ts';
+import {readFileSync} from 'node:fs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
+const network=read('../data/fahrstadt/network.json'), limits=read('../src/maps/data/practice-speed-limits.json');
+test('one fault per sustained episode, rearm below limit',()=>{let s=initialSpeed;for(let i=0;i<20;i++)s=speedStep(s,'A-M',30,40,.1);assert.equal(s.count,1);s=speedStep(s,'A-M',30,30,.1);for(let i=0;i<12;i++)s=speedStep(s,'A-M',30,40,.1);assert.equal(s.count,2);});
+test('unknown road and short excess do not count',()=>{let s=speedStep(initialSpeed,'A-M',30,40,.2);s=speedStep(s,null,null,90,.2);assert.equal(s.count,0);assert.equal(s.seconds,0);});
+test('road change resets pending episode',()=>{let s=initialSpeed;for(let i=0;i<8;i++)s=speedStep(s,'A-M',30,40,.1);s=speedStep(s,'M-B',50,60,.1);assert.equal(s.count,0);assert.equal(s.seconds,.1);});
+test('locator excludes junctions and off-map positions',()=>{const locate=speedLocator(network,limits);for(const j of network.junctions)assert.equal(locate(...j.position),null);assert.equal(locate(-9999,-9999),null);const r=network.roads.find(r=>r.id==='A-M');const [a,b,c,d]=r.spline;assert.deepEqual(locate(...a.map((v,i)=>(v+3*b[i]+3*c[i]+d[i])/8)),{road:'A-M',limit:30});});

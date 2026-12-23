@@ -1,0 +1,238 @@
+@import 'tailwindcss';
+
+body {
+  background: #f7f5ea;
+  color: #142a39;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.touch-help,
+[data-touch='true'] .keyboard-help {
+  display: none;
+}
+[data-touch='true'] .touch-help {
+  display: block;
+}
+[data-touch='true'] {
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+[data-touch='true'] button {
+  touch-action: manipulation;
+}
+[data-touch='true'] [aria-keyshortcuts],
+[data-touch='true'] .drive-pad {
+  touch-action: none;
+}
+[data-touch='true'] {
+  --edge: max(8px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --base: max(8px, env(safe-area-inset-bottom));
+  --pad: clamp(46px, 8.5vw, 78px);
+}
+.drive-pad {
+  position: absolute;
+  bottom: var(--base);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: var(--pad);
+  height: calc(var(--pad) + 10px);
+  border: 1px solid #ffffff80;
+  border-bottom-width: 4px;
+  border-radius: 20px;
+  color: white;
+  background: #102338ed;
+  font: bold 12px Arial;
+  box-shadow: 0 3px 8px #0003;
+}
+[data-pad='Left'] {
+  left: var(--edge);
+}
+[data-pad='Right'] {
+  left: calc(var(--edge) + var(--pad) + 7px);
+}
+[data-pad='Brake'] {
+  right: calc(var(--edge) + var(--pad) + 7px);
+  background: #932d37;
+}
+[data-pad='Accelerate'] {
+  right: var(--edge);
+  background: #08745d;
+}
+.drive-pad:active {
+  border-color: #ffcd41;
+  transform: translateY(2px);
+  filter: brightness(1.45);
+}
+[data-touch='true'] [data-dashboard] {
+  bottom: var(--base);
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+[data-touch='true'] [data-dashboard] section {
+  pointer-events: auto;
+}
+[data-touch='true'] [data-over] {
+  padding: 4px;
+  gap: 3px;
+}
+[data-touch='true'] [data-over] button {
+  width: 44px;
+}
+[data-touch='true'] [data-over] [role='group'] {
+  padding-left: 2px;
+}
+[data-touch='true'] [data-over] [role='meter'] {
+  width: 44px;
+  gap: 0;
+}
+[data-touch='true'] [data-over] [role='meter'] span:first-child {
+  font-size: 23px;
+}
+[data-touch='true'] [data-over] [role='img'] > div {
+  height: 36px;
+  width: 36px;
+  font-size: 16px;
+  border-width: 4px;
+}
+[data-touch='true'] [data-over] [role='img'] span,
+[data-touch='true'] [data-over] [role='meter'] > div {
+  display: none;
+}
+[data-touch='true'] [data-over] [role='status'] {
+  bottom: calc(100% + 50px);
+  margin: 0;
+}
+[data-touch='true'] aside {
+  margin-bottom: 3px;
+}
+[data-touch='true'] aside button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 3px;
+  font-size: 11px;
+}
+[data-touch='true'] kbd,
+[data-touch='true'] > select {
+  display: none;
+}
+[data-touch='true'] [data-home] {
+  top: 6px;
+  left: var(--edge);
+  font-size: 14px;
+  line-height: 24px;
+}
+[data-touch='true'] [data-score] {
+  top: 6px;
+  left: calc(var(--edge) + 108px);
+  width: 98px;
+  height: 36px;
+  padding: 4px;
+}
+[data-touch='true'] header {
+  padding: 6px var(--edge);
+}
+[data-touch='true'] header button {
+  min-height: 36px;
+}
+[data-touch='true'] header button span {
+  display: none;
+}
+[data-touch='true'] [data-map] {
+  top: 48px;
+  left: var(--edge);
+  width: clamp(60px, 19dvh, 110px);
+  height: auto;
+  aspect-ratio: 1;
+}
+[data-touch='true'] > div[role='status']:not([data-rotate]) {
+  top: 48px;
+  right: var(--edge);
+  font-size: 12px;
+  line-height: 15px;
+  max-width: min(32vw, 240px);
+  padding: 6px;
+}
+[data-touch='true'] [data-coach] {
+  position: fixed;
+  left: calc(var(--edge) + clamp(60px, 19dvh, 110px) + 4px);
+  top: 48px;
+  width: auto;
+  max-width: 100px;
+  padding: 2px;
+}
+[data-touch='true'] [data-coach] span,
+[data-touch='true'] [data-instructor] {
+  display: none;
+}
+[data-touch='true'] [data-coach] > div {
+  flex-direction: column;
+}
+[data-touch='true'] [data-coach] button {
+  min-height: 34px;
+}
+@media (max-width: 680px) {
+  [data-touch='true'] [data-score] {
+    width: 61px;
+    font-size: 0;
+  }
+  [data-touch='true'] [data-score] span:first-child {
+    font-size: 12px;
+    margin: auto;
+  }
+  [data-touch='true'] [data-over] button {
+    width: 39px;
+  }
+  [data-touch='true'] [data-over] [role='meter'] {
+    width: 36px;
+  }
+}
+.touch-look,
+[data-touch='true'] .key-look {
+  display: none;
+}
+[data-touch='true'] .touch-look,
+[data-touch='true'] .touch-look small {
+  display: block;
+}
+[data-touch='true'] .touch-look small {
+  font-size: 10px;
+  opacity: 0.85;
+}
+[data-touch='true'] aside button {
+  position: relative;
+  font-size: 0;
+  min-width: 47px;
+}
+[data-touch='true'] .touch-look {
+  font-size: 11px;
+  line-height: 14px;
+}
+[data-touch='true'] [data-check-state='recent'] {
+  background: #105148;
+}
+.coach-panel {
+  top: 76px;
+  left: 20px;
+  width: min(30vw, 310px);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.coach-panel button {cursor:pointer}
+[data-touch=true] svg[aria-label="Fahrstadt"] {
+  top: 54px; bottom: auto;
+  width: min(15vw, 106px);
+  right: 8px;
+}
+@media (max-height: 540px), (max-width: 800px) {
+  .coach-panel { top: 54px; left: 8px; width: min(33vw, 264px); padding: 5px 8px; font-size: 12px; max-height: 49vh; overflow-y:auto }
+  .coach-panel > div:first-child {gap: 5px; font-size: 11px; flex-wrap: wrap}
+  [data-touch=true] header {padding: 6px;}
+  [data-touch=true] header button {font-size:12px; padding: 6px 9px;}
+}

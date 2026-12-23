@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {advanceRoute,checkpoint,initialRoute,routeRoads} from '../src/rules/examRoute.ts';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
+const network=read('../data/fahrstadt/network.json'), cues=read('../src/maps/data/exam-route.json');
+const roads=routeRoads(network,cues);
+test('route follows the directed main loop and has bilingual cues',()=>{assert.equal(roads.length,network.mainLoop.length-1);assert.deepEqual(roads.map(r=>r.from),network.mainLoop.slice(0,-1));assert.ok(cues.every(c=>c.en&&c.de));});
+test('out of order checkpoint does not advance',()=>{const p=checkpoint(roads[2]);assert.equal(advanceRoute(initialRoute,roads,p.x,p.z),initialRoute);});
+test('ordered checkpoints complete route once',()=>{let s=initialRoute;for(const r of roads){const p=checkpoint(r);s=advanceRoute(s,roads,p.x,p.z);}assert.equal(s.complete,true);assert.equal(advanceRoute(s,roads,0,0),s);});
+test('disconnected route rejected',()=>assert.throws(()=>routeRoads(network,[cues[0],cues[3]])));

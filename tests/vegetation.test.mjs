@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const plants=JSON.parse(readFileSync('public/maps/fahrstadt/vegetation.json'));
+const catalog=JSON.parse(readFileSync('public/town/trees-catalog.json'));
+test('all 27 original summer varieties are planted',()=>{assert.equal(catalog.length,27);assert.equal(new Set(plants.map(p=>p.kind)).size,27);assert.ok(plants.length>3000)});
+test('planting uses varied sizes, rotations and four landscape zones',()=>{assert.equal(new Set(plants.map(p=>p.zone)).size,4);assert.ok(new Set(plants.map(p=>p.scale)).size>100);for(const p of plants){assert.ok(p.scale>0&&p.radius>0&&Number.isFinite(p.x)&&Number.isFinite(p.z));assert.ok(p.kind>=0&&p.kind<27)}});
+test('GLB contains 27 named roots and valid binary ranges',()=>{const b=readFileSync('public/town/trees.glb');assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);const n=b.readUInt32LE(12),d=JSON.parse(b.toString('utf8',20,20+n));assert.equal(d.scenes[0].nodes.length,27);for(const i of d.scenes[0].nodes)assert.match(d.nodes[i].name,/^tree_\d+$/);for(const v of d.bufferViews)assert.ok((v.byteOffset??0)+v.byteLength<=d.buffers[0].byteLength);for(const a of d.accessors)assert.ok(a.bufferView<d.bufferViews.length)});
+test('foliage vertex alpha preserves texture cutouts instead of hiding leaves',()=>{const b=readFileSync('public/town/trees.glb'),n=b.readUInt32LE(12),d=JSON.parse(b.toString('utf8',20,20+n));let count=0;for(const m of d.meshes)for(const p of m.primitives){if(d.materials[p.material].alphaMode!=='MASK')continue;const a=d.accessors[p.attributes.COLOR_0],v=d.bufferViews[a.bufferView];assert.equal(a.type,'VEC4');assert.equal(a.componentType,5126);for(let i=0;i<a.count;i++)assert.equal(b.readFloatLE(28+n+(v.byteOffset??0)+(a.byteOffset??0)+i*(v.byteStride??16)+12),1);count++}assert.ok(count>=20)});

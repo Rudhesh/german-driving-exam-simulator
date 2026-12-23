@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {newExam,stepExam,finishExam,recovery,locate,point} from '../src/rules/mockExam.ts';
+const n=JSON.parse(readFileSync(new URL('../data/fahrstadt/network.json',import.meta.url)));const route=n.mainLoop.slice(0,-1).map((v,i)=>n.roads.find(r=>r.from===v&&r.to===n.mainLoop[i+1]));const match=(i,t=.5)=>({leg:{road:route[i],reverse:false},t,distance:0});
+test('missed roads close and faults attach to entered road',()=>{let s=stepExam(newExam(),route,match(0),0);s=stepExam(s,route,match(3),2);assert.deepEqual(s.results.map(r=>r.status),['failed','missed','missed']);});
+test('loop finishes only on return to start midpoint',()=>{let s=newExam();for(let i=0;i<route.length;i++)s=stepExam(s,route,match(i),0);assert.equal(finishExam(s,route,match(0,.1),0).finished,false);assert.equal(finishExam(s,route,match(0),0).finished,true);});
+test('recovery respects one way roads',()=>{for(const a of n.junctions)for(const b of n.junctions){const p=recovery(n,a.id,b.id);assert.ok(p);assert.ok(p.every(l=>!l.reverse||!l.road.oneWay));}});
+test('position and heading identify road',()=>{const r=route[0],a=point(r,.49),b=point(r,.51),p=point(r,.5);assert.equal(locate(n,{x:p[0],z:p[1],yaw:Math.atan2(a[0]-b[0],a[1]-b[1])}).leg.road.id,r.id);});

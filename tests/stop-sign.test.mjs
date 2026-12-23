@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {initialStop,stopStep} from '../src/rules/stopSign.ts';
+import {readFileSync} from 'node:fs';
+const g={junction:'J',road:'r',group:'r',a:[-3,0],b:[3,0],outward:0};
+const s=(z,seconds,x=0,reset=0,yaw=0)=>({x,z,seconds,reset,yaw});
+const step=(state,p,q,speed=0)=>stopStep(state,p,q,g,speed);
+test('rolling through is a fault',()=>assert.equal(step(initialStop(),s(3,0),s(1,.1),2).fault,true));
+test('complete stop then proceed',()=>{let a=step(initialStop(),s(3,0),s(3,.1));a=step(a.state,s(3,.1),s(3,.2));assert.equal(a.state.stopped,true);assert.equal(step(a.state,s(3,.2),s(1,.3),2).fault,false);});
+test('stop too far away does not qualify',()=>{let a=step(initialStop(),s(8,0),s(8,.2));assert.equal(a.state.stopped,false);});
+test('outside lane, opposite direction, reset and duplicate crossing ignored',()=>{for(const [p,q] of [[s(3,0,4),s(1,.1,4)],[s(-3,0,0,0,Math.PI),s(-1,.1,0,0,Math.PI)],[s(3,0),s(1,.1,0,1)],[s(1,0),s(0,.1)]])assert.equal(step(initialStop(),p,q,2).fault,false);});
+test('creeping is not stopping',()=>assert.equal(step(initialStop(),s(3,0),s(3,.2),.2).state.stopped,false));
+test('generated stop sign has a matching gate',()=>{const d=JSON.parse(readFileSync(new URL('../public/maps/fahrstadt/infrastructure.json',import.meta.url)));assert.ok(d.stopGates.length);assert.equal(d.stopGates.length,d.signs.filter(s=>s.code==='206').length);for(const g of d.stopGates)assert.ok(d.signs.some(s=>s.code==='206'&&s.junction===g.junction&&s.road===g.road));});

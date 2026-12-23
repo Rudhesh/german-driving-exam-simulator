@@ -1,0 +1,1430 @@
+{
+  "name": "Fahrstadt",
+  "stage": "coverage only",
+  "scope": "All numbered StVO Anlage 2 entries, its unnumbered parking marking, direction and vehicle-class extensions and relevant Anlage 3 entries. Numeric values, physical layout variants and Zusatzzeichen combinations are not separate library entries.",
+  "sources": {
+    "A2": "https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html",
+    "A3": "https://www.gesetze-im-internet.de/stvo_2013/anlage_3.html",
+    "VK": "https://www.verwaltungsvorschriften-im-internet.de/pdf/BMVBW-S32-0001-KF10-BS-A003.pdf"
+  },
+  "design": {
+    "buildingBudget": [150, 200],
+    "fpsTarget": 60,
+    "style": "Independent Lower Saxony town. Brick houses, shop fronts, compact kerbs. One through lane each way on local roads, up to two on arterials. Short turn flares only.",
+    "timing": "Estimated traversal seconds per place including typical delays. Excludes parking drills, train holds and optional detours. Branches add intermediate places to the indicated main legs.",
+    "branchPolicy": "Each optional branch has an unrestricted through lane. Local bans apply to separate side gates. P has a parallel motorway link and rejoins before the common exit at K. J exit exercise is on the main path.",
+    "review": [
+      "Confirm winter-only 268 and simulated low-emission district before activation.",
+      "Check bus setback and visibility, signal phasing, island positions and lane-specific mounting against detailed site design.",
+      "Review 277.1 vehicle scope and 273 applicability before scoring."
+    ]
+  },
+  "places": {
+    "A": {
+      "name": "Marktforum",
+      "buildings": 20,
+      "driveSeconds": 55
+    },
+    "M": {
+      "name": "Parkhof",
+      "buildings": 10,
+      "driveSeconds": 55
+    },
+    "B": {
+      "name": "Rathausachse",
+      "buildings": 21,
+      "driveSeconds": 85
+    },
+    "C": {
+      "name": "Schulviertel",
+      "buildings": 27,
+      "driveSeconds": 95
+    },
+    "D": {
+      "name": "Lindenallee",
+      "buildings": 16,
+      "driveSeconds": 70
+    },
+    "E": {
+      "name": "Mühlenbogen",
+      "buildings": 18,
+      "driveSeconds": 70
+    },
+    "F": {
+      "name": "Brunnenplatz",
+      "buildings": 10,
+      "driveSeconds": 40
+    },
+    "G": {
+      "name": "Bahnhofsring",
+      "buildings": 12,
+      "driveSeconds": 70
+    },
+    "H": {
+      "name": "Nordtor",
+      "buildings": 6,
+      "driveSeconds": 50
+    },
+    "I": {
+      "name": "Heideweg",
+      "buildings": 2,
+      "driveSeconds": 85
+    },
+    "J": {
+      "name": "Auenautobahn",
+      "buildings": 0,
+      "driveSeconds": 110
+    },
+    "K": {
+      "name": "Südtor",
+      "buildings": 5,
+      "driveSeconds": 55
+    },
+    "L": {
+      "name": "Uferstraße",
+      "buildings": 12,
+      "driveSeconds": 60
+    },
+    "N": {
+      "name": "Radquartier",
+      "buildings": 6,
+      "driveSeconds": 80
+    },
+    "O": {
+      "name": "Wehrbrücke",
+      "buildings": 2,
+      "driveSeconds": 110
+    },
+    "P": {
+      "name": "Talviadukt",
+      "buildings": 0,
+      "driveSeconds": 100
+    },
+    "Q": {
+      "name": "Güterhof",
+      "buildings": 3,
+      "driveSeconds": 65
+    }
+  },
+  "mainLoop": ["A", "M", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "A"],
+  "branches": [
+    ["D", "N", "E"],
+    ["H", "O", "I"],
+    ["J", "P", "K"],
+    ["G", "Q", "H"]
+  ],
+  "scenarios": [
+    {
+      "id": "signals",
+      "place": "B",
+      "exercise": "Two signalised junctions with an offset between them",
+      "signs": ["294"]
+    },
+    {
+      "id": "left-lane",
+      "place": "B",
+      "exercise": "Left pocket and opposing through flow",
+      "signs": ["297", "295"]
+    },
+    {
+      "id": "right-lane",
+      "place": "B",
+      "exercise": "Short right flare at second light",
+      "signs": ["297", "295"]
+    },
+    {
+      "id": "arrows",
+      "place": "B",
+      "exercise": "Painted lane-specific directional arrows",
+      "signs": ["297"]
+    },
+    {
+      "id": "left-wait",
+      "place": "B",
+      "exercise": "Enter on permissive green with clear exit, wait inside for opposing traffic and pedestrians, then clear",
+      "signs": ["294"]
+    },
+    {
+      "id": "right-before-left",
+      "place": "C",
+      "exercise": "Two local junctions, first unmarked, second highlighted",
+      "signs": ["342"]
+    },
+    {
+      "id": "priority",
+      "place": "D",
+      "exercise": "Follow the priority road through a side junction",
+      "signs": ["306", "307"]
+    },
+    {
+      "id": "yield",
+      "place": "D",
+      "exercise": "Minor east arm gives way",
+      "signs": ["205", "341"]
+    },
+    {
+      "id": "stop",
+      "place": "D",
+      "exercise": "Blind south arm, full stop then sight check",
+      "signs": ["206", "294"]
+    },
+    {
+      "id": "mini",
+      "place": "F",
+      "exercise": "Mini roundabout with traversable central apron",
+      "signs": ["205", "215"]
+    },
+    {
+      "id": "normal",
+      "place": "H",
+      "exercise": "Full roundabout with raised centre and entry splitters",
+      "signs": ["205", "215", "222"]
+    },
+    {
+      "id": "rail",
+      "place": "G",
+      "exercise": "Level crossing with train conflict",
+      "signs": ["201"]
+    },
+    {
+      "id": "rail-lights",
+      "place": "G",
+      "exercise": "Rail warning lights activate before arrival",
+      "signs": ["201", "294"]
+    },
+    {
+      "id": "rail-barriers",
+      "place": "G",
+      "exercise": "Lower, hold and reopen both barriers",
+      "signs": ["201", "294"]
+    },
+    {
+      "id": "zebra",
+      "place": "A",
+      "exercise": "Unobstructed market crossing",
+      "signs": ["293", "350"]
+    },
+    {
+      "id": "hidden-zebra",
+      "place": "C",
+      "exercise": "Pedestrian appears from behind a parked bus in a legal inset bay upstream, outside the 5 m exclusion, maintain stopping sight distance",
+      "signs": ["293", "350"]
+    },
+    {
+      "id": "one-way-mill",
+      "place": "E",
+      "exercise": "Mühlgasse permitted entry and far-end prohibition",
+      "signs": ["220", "267"]
+    },
+    {
+      "id": "one-way-post",
+      "place": "E",
+      "exercise": "Postgasse permitted entry and far-end prohibition",
+      "signs": ["220", "267"]
+    },
+    {
+      "id": "side-entry",
+      "place": "E",
+      "exercise": "Postgasse prohibited end joins the approach from the side",
+      "signs": ["267"]
+    },
+    {
+      "id": "reverse",
+      "place": "E",
+      "exercise": "Check wrong-way movement and reversing to turn, allow an ordinary stop",
+      "signs": ["220", "267"]
+    },
+    {
+      "id": "left-only",
+      "place": "E",
+      "exercise": "Mandatory left at the end of Mühlgasse",
+      "signs": ["209-10"]
+    },
+    {
+      "id": "straight-only",
+      "place": "B",
+      "exercise": "Through lane with compulsory straight movement",
+      "signs": ["209-30", "297"]
+    },
+    {
+      "id": "side-park",
+      "place": "M",
+      "exercise": "Forward kerbside parking on open edge",
+      "signs": ["314", "bay"]
+    },
+    {
+      "id": "perpendicular",
+      "place": "M",
+      "exercise": "Forward into a 90 degree stall",
+      "signs": ["314", "bay"]
+    },
+    {
+      "id": "parallel",
+      "place": "M",
+      "exercise": "Parallel parking between two occupied bays",
+      "signs": ["314", "bay"]
+    },
+    {
+      "id": "reverse-bay",
+      "place": "M",
+      "exercise": "Reverse into a marked bay, check blind spots",
+      "signs": ["314", "bay"]
+    },
+    {
+      "id": "no-parking",
+      "place": "M",
+      "exercise": "Restricted kerb plus restricted parking zone",
+      "signs": ["286", "290.1", "290.2"]
+    },
+    {
+      "id": "no-stopping",
+      "place": "M",
+      "exercise": "Signed absolute stopping ban on the fire lane",
+      "signs": ["283"]
+    },
+    {
+      "id": "zone-start",
+      "place": "C",
+      "exercise": "Enter the residential 30 zone",
+      "signs": ["274.1"]
+    },
+    {
+      "id": "zone-end",
+      "place": "C",
+      "exercise": "Exit the 30 zone before the priority road",
+      "signs": ["274.2"]
+    },
+    {
+      "id": "town-out",
+      "place": "H",
+      "exercise": "Leave town after the full roundabout",
+      "signs": ["311"]
+    },
+    {
+      "id": "town-in",
+      "place": "K",
+      "exercise": "Re-enter after motorway exit",
+      "signs": ["310"]
+    },
+    {
+      "id": "country",
+      "place": "I",
+      "exercise": "Rural bends with signed speed and passing changes",
+      "signs": ["274", "278", "276", "280"]
+    },
+    {
+      "id": "bike-lanes",
+      "place": "L",
+      "exercise": "Exclusive cycle lane then advisory strip on separate sections",
+      "signs": ["237", "295", "340"]
+    },
+    {
+      "id": "cyclist",
+      "place": "L",
+      "exercise": "Cyclist alongside at a right turn and ahead in the narrow section",
+      "signs": ["277.1", "281.1"]
+    },
+    {
+      "id": "autobahn",
+      "place": "J",
+      "exercise": "Short access-controlled link with two through lanes",
+      "signs": ["330.1"]
+    },
+    {
+      "id": "slip",
+      "place": "J",
+      "exercise": "Enter via curved slip road",
+      "signs": ["330.1"]
+    },
+    {
+      "id": "merge",
+      "place": "J",
+      "exercise": "Accelerate, check blind spot and merge into a gap",
+      "signs": ["340"]
+    },
+    {
+      "id": "exit",
+      "place": "J",
+      "exercise": "Use the deceleration lane, avoid the gore and leave the motorway",
+      "signs": ["333", "298"]
+    },
+    {
+      "id": "motorway-end",
+      "place": "K",
+      "exercise": "Resume ordinary road rules before entering town",
+      "signs": ["330.2"]
+    },
+    {
+      "id": "pull-out",
+      "place": "A",
+      "exercise": "Pull out from a parking position with passing traffic",
+      "signs": ["314"]
+    },
+    {
+      "id": "shoulder",
+      "place": "P",
+      "exercise": "Managed shoulder exercise on optional motorway section",
+      "signs": ["223.1", "223.3", "223.2"]
+    },
+    {
+      "id": "bridge",
+      "place": "O",
+      "exercise": "Opposing traffic on a single-width bridge",
+      "signs": ["208", "308"]
+    },
+    {
+      "id": "cycle-district",
+      "place": "N",
+      "exercise": "Read access restrictions from the through route",
+      "signs": ["244.1", "244.3"]
+    },
+    {
+      "id": "freight",
+      "place": "Q",
+      "exercise": "Choose the passenger-car bypass at the depot",
+      "signs": ["257-55"]
+    }
+  ],
+  "signs": [
+    {
+      "id": "201",
+      "stvoNumber": "201",
+      "reference": "Zeichen 201",
+      "source": "A2",
+      "de": "Andreaskreuz – Schienenverkehr hat Vorrang",
+      "en": "Give trains priority",
+      "places": ["G"],
+      "placement": "On both approaches immediately before the tracks."
+    },
+    {
+      "id": "205",
+      "stvoNumber": "205",
+      "reference": "Zeichen 205",
+      "source": "A2",
+      "de": "Vorfahrt gewähren",
+      "en": "Give way",
+      "places": ["D", "F", "H"],
+      "placement": "D minor arm and each roundabout entry, above 215 at F and H."
+    },
+    {
+      "id": "206",
+      "stvoNumber": "206",
+      "reference": "Zeichen 206",
+      "source": "A2",
+      "de": "Halt und Vorfahrt gewähren",
+      "en": "Stop, then yield",
+      "places": ["D"],
+      "placement": "Blind south arm at 294, separate from the yield arm."
+    },
+    {
+      "id": "208",
+      "stvoNumber": "208",
+      "reference": "Zeichen 208",
+      "source": "A2",
+      "de": "Gegenverkehr durchlassen",
+      "en": "Yield to oncoming traffic",
+      "places": ["O"],
+      "placement": "Narrow bridge east approach, before the pinch."
+    },
+    {
+      "id": "209",
+      "stvoNumber": "209",
+      "reference": "Zeichen 209",
+      "source": "A2",
+      "de": "Rechts abbiegen",
+      "en": "Turn right ahead",
+      "places": ["B"],
+      "placement": "Before the right-only feeder turn."
+    },
+    {
+      "id": "209-10",
+      "stvoNumber": "209",
+      "reference": "Zeichen 209",
+      "source": "VK",
+      "de": "Links abbiegen",
+      "en": "Turn left ahead",
+      "places": ["E"],
+      "placement": "Before the mill street left-only junction."
+    },
+    {
+      "id": "209-30",
+      "stvoNumber": "209",
+      "reference": "Zeichen 209",
+      "source": "VK",
+      "de": "Nur geradeaus",
+      "en": "Straight ahead only",
+      "places": ["B"],
+      "placement": "Above the through lane, aligned with its painted arrow."
+    },
+    {
+      "id": "211",
+      "stvoNumber": "211",
+      "reference": "Zeichen 211",
+      "source": "A2",
+      "de": "Hier rechts fahren",
+      "en": "Turn right here",
+      "places": ["M"],
+      "placement": "At the compulsory right turn out of the parking court."
+    },
+    {
+      "id": "211-10",
+      "stvoNumber": "211",
+      "reference": "Zeichen 211",
+      "source": "VK",
+      "de": "Hier links fahren",
+      "en": "Turn left here",
+      "places": ["Q"],
+      "placement": "At the left bend leaving the depot."
+    },
+    {
+      "id": "214",
+      "stvoNumber": "214",
+      "reference": "Zeichen 214",
+      "source": "A2",
+      "de": "Geradeaus oder rechts",
+      "en": "Straight or right",
+      "places": ["A"],
+      "placement": "Approach to the east fork, before lane choice."
+    },
+    {
+      "id": "214-10",
+      "stvoNumber": "214",
+      "reference": "Zeichen 214",
+      "source": "VK",
+      "de": "Geradeaus oder links",
+      "en": "Straight or left",
+      "places": ["E"],
+      "placement": "Approach to the west fork."
+    },
+    {
+      "id": "214-30",
+      "stvoNumber": "214",
+      "reference": "Zeichen 214",
+      "source": "VK",
+      "de": "Links oder rechts abbiegen",
+      "en": "Turn either left or right",
+      "places": ["G"],
+      "placement": "At the station frontage T junction."
+    },
+    {
+      "id": "215",
+      "stvoNumber": "215",
+      "reference": "Zeichen 215",
+      "source": "A2",
+      "de": "Kreisverkehr in Pfeilrichtung",
+      "en": "Follow the roundabout arrows",
+      "places": ["F", "H"],
+      "placement": "Under 205 on all entry arms of both circles."
+    },
+    {
+      "id": "220",
+      "stvoNumber": "220",
+      "reference": "Zeichen 220",
+      "source": "A2",
+      "de": "Einbahnstraße in Pfeilrichtung",
+      "en": "One-way street in arrow direction",
+      "places": ["E"],
+      "placement": "At both permitted entrances and repeat at side junctions."
+    },
+    {
+      "id": "222",
+      "stvoNumber": "222",
+      "reference": "Zeichen 222",
+      "source": "A2",
+      "de": "Rechts vorbeifahren",
+      "en": "Pass on the right",
+      "places": ["B", "H"],
+      "placement": "Face arrivals on the noses of refuge and splitter islands."
+    },
+    {
+      "id": "222-10",
+      "stvoNumber": "222",
+      "reference": "Zeichen 222",
+      "source": "VK",
+      "de": "Links vorbeifahren",
+      "en": "Pass on the left",
+      "places": ["Q"],
+      "placement": "At a right-side obstruction on the depot bypass."
+    },
+    {
+      "id": "223.1",
+      "stvoNumber": "223.1",
+      "reference": "Zeichen 223.1",
+      "source": "A2",
+      "de": "Seitenstreifen als Fahrstreifen benutzen",
+      "en": "Use the opened shoulder as a lane",
+      "places": ["P"],
+      "placement": "Managed motorway branch, first active gantry."
+    },
+    {
+      "id": "223.2",
+      "stvoNumber": "223.2",
+      "reference": "Zeichen 223.2",
+      "source": "A2",
+      "de": "Freigabe des Seitenstreifens endet",
+      "en": "Shoulder use ends",
+      "places": ["P"],
+      "placement": "Final gantry after the shoulder clearance section."
+    },
+    {
+      "id": "223.3",
+      "stvoNumber": "223.3",
+      "reference": "Zeichen 223.3",
+      "source": "A2",
+      "de": "Seitenstreifen räumen",
+      "en": "Leave the shoulder",
+      "places": ["P"],
+      "placement": "Clearance gantry before 223.2, allow a safe merge."
+    },
+    {
+      "id": "224",
+      "stvoNumber": "224",
+      "reference": "Zeichen 224",
+      "source": "A2",
+      "de": "Haltestelle für Bus oder Bahn",
+      "en": "Transit stop",
+      "places": ["C"],
+      "placement": "Stop bay on the separate school frontage, clear of the zebra."
+    },
+    {
+      "id": "229",
+      "stvoNumber": "229",
+      "reference": "Zeichen 229",
+      "source": "A2",
+      "de": "Taxenstand",
+      "en": "Taxi rank only",
+      "places": ["G"],
+      "placement": "At the station taxi queue boundary."
+    },
+    {
+      "id": "230",
+      "stvoNumber": "230",
+      "reference": "Zeichen 230",
+      "source": "A2",
+      "de": "Ladebereich – nur Ladetätigkeit",
+      "en": "Loading and unloading only",
+      "places": ["A"],
+      "placement": "Mark the market delivery bay limits."
+    },
+    {
+      "id": "237",
+      "stvoNumber": "237",
+      "reference": "Zeichen 237",
+      "source": "A2",
+      "de": "Radweg benutzen",
+      "en": "Compulsory cycle facility",
+      "places": ["L"],
+      "placement": "At the exclusive cycle lane start, repeat after intersections."
+    },
+    {
+      "id": "238",
+      "stvoNumber": "238",
+      "reference": "Zeichen 238",
+      "source": "A2",
+      "de": "Reitweg benutzen",
+      "en": "Compulsory bridleway",
+      "places": ["O"],
+      "placement": "At the stable trail entrance."
+    },
+    {
+      "id": "239",
+      "stvoNumber": "239",
+      "reference": "Zeichen 239",
+      "source": "A2",
+      "de": "Gehweg für Fußgänger",
+      "en": "Footway for pedestrians",
+      "places": ["C"],
+      "placement": "At the school walking path entrance."
+    },
+    {
+      "id": "240",
+      "stvoNumber": "240",
+      "reference": "Zeichen 240",
+      "source": "A2",
+      "de": "Gemeinsamer Geh- und Radweg",
+      "en": "Shared compulsory walking and cycling path",
+      "places": ["O"],
+      "placement": "At the start of the undivided riverside path."
+    },
+    {
+      "id": "241",
+      "stvoNumber": "241",
+      "reference": "Zeichen 241",
+      "source": "A2",
+      "de": "Getrennter Geh- und Radweg",
+      "en": "Use the indicated separate cycle and walking sides",
+      "places": ["L"],
+      "placement": "At the segregated path entrance, pictograms matching sides."
+    },
+    {
+      "id": "242.1",
+      "stvoNumber": "242.1",
+      "reference": "Zeichen 242.1",
+      "source": "A2",
+      "de": "Fußgängerzone beginnt",
+      "en": "Pedestrian zone starts",
+      "places": ["A"],
+      "placement": "Every entrance to the pedestrian arcade off the car route."
+    },
+    {
+      "id": "242.2",
+      "stvoNumber": "242.2",
+      "reference": "Zeichen 242.2",
+      "source": "A2",
+      "de": "Fußgängerzone endet",
+      "en": "Pedestrian zone ends",
+      "places": ["A"],
+      "placement": "Every exit from the arcade."
+    },
+    {
+      "id": "244.1",
+      "stvoNumber": "244.1",
+      "reference": "Zeichen 244.1",
+      "source": "A2",
+      "de": "Fahrradstraße beginnt",
+      "en": "Bicycle street starts",
+      "places": ["N"],
+      "placement": "Canal street entrance, keep cars on parallel road."
+    },
+    {
+      "id": "244.2",
+      "stvoNumber": "244.2",
+      "reference": "Zeichen 244.2",
+      "source": "A2",
+      "de": "Fahrradstraße endet",
+      "en": "Bicycle street ends",
+      "places": ["N"],
+      "placement": "Opposite end of canal street."
+    },
+    {
+      "id": "244.3",
+      "stvoNumber": "244.3",
+      "reference": "Zeichen 244.3",
+      "source": "A2",
+      "de": "Fahrradzone beginnt",
+      "en": "Cycle zone starts",
+      "places": ["N"],
+      "placement": "At all entrances to the bicycle district."
+    },
+    {
+      "id": "244.4",
+      "stvoNumber": "244.4",
+      "reference": "Zeichen 244.4",
+      "source": "A2",
+      "de": "Fahrradzone endet",
+      "en": "Cycle zone ends",
+      "places": ["N"],
+      "placement": "At every exit from the district."
+    },
+    {
+      "id": "245",
+      "stvoNumber": "245",
+      "reference": "Zeichen 245",
+      "source": "A2",
+      "de": "Sonderfahrstreifen für Linienbusse",
+      "en": "Reserved scheduled bus lane",
+      "places": ["G"],
+      "placement": "Over the station bus lane only."
+    },
+    {
+      "id": "250",
+      "stvoNumber": "250",
+      "reference": "Zeichen 250",
+      "source": "A2",
+      "de": "Fahrzeugverkehr gesperrt",
+      "en": "Vehicles prohibited, statutory exceptions apply",
+      "places": ["A"],
+      "placement": "At the closed courtyard entrance."
+    },
+    {
+      "id": "251",
+      "stvoNumber": "251",
+      "reference": "Zeichen 251",
+      "source": "A2",
+      "de": "Keine mehrspurigen Kraftfahrzeuge",
+      "en": "No multi-track motor vehicles",
+      "places": ["N"],
+      "placement": "At the orchard access spur."
+    },
+    {
+      "id": "253",
+      "stvoNumber": "253",
+      "reference": "Zeichen 253",
+      "source": "A2",
+      "de": "Keine Kfz über 3,5 t zulässiger Gesamtmasse oder Zugmaschinen, ausgenommen Pkw und Busse",
+      "en": "No motor vehicles over 3.5 t authorised mass including trailers, or tractors, except cars and buses",
+      "places": ["O"],
+      "placement": "Before bridge diversion decision, repeat at restricted approach."
+    },
+    {
+      "id": "254",
+      "stvoNumber": "254",
+      "reference": "Zeichen 254",
+      "source": "A2",
+      "de": "Radverkehr verboten",
+      "en": "No cycling",
+      "places": ["I"],
+      "placement": "At bypass entrance after alternative path branches off."
+    },
+    {
+      "id": "255",
+      "stvoNumber": "255",
+      "reference": "Zeichen 255",
+      "source": "A2",
+      "de": "Keine Krafträder, Kleinkrafträder oder Mofas",
+      "en": "No motorcycles including sidecars, mopeds or low-speed mopeds",
+      "places": ["N"],
+      "placement": "At the quiet clinic spur."
+    },
+    {
+      "id": "257-50",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Keine Mofas",
+      "en": "No low-speed mopeds",
+      "places": ["N"],
+      "placement": "At the garden path spur."
+    },
+    {
+      "id": "257-51",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Keine Reiter",
+      "en": "No riders on horseback",
+      "places": ["O"],
+      "placement": "At the paved riverside ramp."
+    },
+    {
+      "id": "257-52",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Keine Gespannfuhrwerke",
+      "en": "No animal-drawn vehicles",
+      "places": ["O"],
+      "placement": "At the woodland access road."
+    },
+    {
+      "id": "257-53",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Kein Viehtrieb",
+      "en": "No livestock driving",
+      "places": ["O"],
+      "placement": "At the cattle track junction towards the village."
+    },
+    {
+      "id": "257-54",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Keine Kraftomnibusse",
+      "en": "No buses",
+      "places": ["Q"],
+      "placement": "At the low canopy approach."
+    },
+    {
+      "id": "257-55",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Keine Personenkraftwagen",
+      "en": "No passenger cars",
+      "places": ["Q"],
+      "placement": "At the freight-only gate."
+    },
+    {
+      "id": "257-56",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Keine Pkw mit Anhänger",
+      "en": "No cars towing trailers",
+      "places": ["M"],
+      "placement": "At the short-bay garage entrance."
+    },
+    {
+      "id": "257-57",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Keine Lkw mit Anhänger",
+      "en": "No trucks towing trailers",
+      "places": ["Q"],
+      "placement": "At the turning court entrance."
+    },
+    {
+      "id": "257-58",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Keine Kfz oder Züge mit Höchstgeschwindigkeit bis 25 km/h",
+      "en": "No motor vehicles or combinations incapable of exceeding 25 km/h",
+      "places": ["I"],
+      "placement": "After the farm-road diversion."
+    },
+    {
+      "id": "257-59",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 26, §39(7)",
+      "source": "VK",
+      "de": "Keine Elektrokleinstfahrzeuge",
+      "en": "No eKFV small electric vehicles",
+      "places": ["N"],
+      "placement": "At the library footbridge approach."
+    },
+    {
+      "id": "259",
+      "stvoNumber": "259",
+      "reference": "Zeichen 259",
+      "source": "A2",
+      "de": "Fußgängerverkehr verboten",
+      "en": "No pedestrians",
+      "places": ["I"],
+      "placement": "Before the bypass tunnel with a separate pedestrian route."
+    },
+    {
+      "id": "260",
+      "stvoNumber": "260",
+      "reference": "Zeichen 260",
+      "source": "A2",
+      "de": "Keine Kraftwagen, Krafträder, Kleinkrafträder oder Mofas",
+      "en": "No multi-track motor vehicles, motorcycles or mopeds",
+      "places": ["N"],
+      "placement": "At the greenway vehicle entrance."
+    },
+    {
+      "id": "261",
+      "stvoNumber": "261",
+      "reference": "Zeichen 261",
+      "source": "A2",
+      "de": "Keine kennzeichnungspflichtigen Gefahrgutfahrzeuge",
+      "en": "No vehicles requiring dangerous-goods placards",
+      "places": ["Q"],
+      "placement": "At tunnel approach after freight diversion."
+    },
+    {
+      "id": "262",
+      "stvoNumber": "262",
+      "reference": "Zeichen 262",
+      "source": "A2",
+      "de": "Tatsächliche Masse höchstens 5,5 t",
+      "en": "Actual mass limit 5.5 t",
+      "places": ["O"],
+      "placement": "At the light bridge, after an escape turn."
+    },
+    {
+      "id": "263",
+      "stvoNumber": "263",
+      "reference": "Zeichen 263",
+      "source": "A2",
+      "de": "Tatsächliche Achslast höchstens 8 t",
+      "en": "Actual axle load limit 8 t",
+      "places": ["Q"],
+      "placement": "At the weighbridge ramp."
+    },
+    {
+      "id": "264",
+      "stvoNumber": "264",
+      "reference": "Zeichen 264",
+      "source": "A2",
+      "de": "Breite einschließlich Ladung höchstens 2 m",
+      "en": "Actual width including load at most 2 m",
+      "places": ["Q"],
+      "placement": "Before the narrow inspection gate."
+    },
+    {
+      "id": "265",
+      "stvoNumber": "265",
+      "reference": "Zeichen 265",
+      "source": "A2",
+      "de": "Höhe einschließlich Ladung höchstens 2 m",
+      "en": "Actual height including load at most 2 m",
+      "places": ["M"],
+      "placement": "Before garage clearance beam with space to divert."
+    },
+    {
+      "id": "266",
+      "stvoNumber": "266",
+      "reference": "Zeichen 266",
+      "source": "A2",
+      "de": "Länge einschließlich Ladung höchstens 10 m",
+      "en": "Length including load at most 10 m",
+      "places": ["Q"],
+      "placement": "Before the tight warehouse bend."
+    },
+    {
+      "id": "267",
+      "stvoNumber": "267",
+      "reference": "Zeichen 267",
+      "source": "A2",
+      "de": "Einfahrt verboten",
+      "en": "No entry from this end",
+      "places": ["E"],
+      "placement": "Face traffic approaching each prohibited end, including the side junction."
+    },
+    {
+      "id": "268",
+      "stvoNumber": "268",
+      "reference": "Zeichen 268",
+      "source": "A2",
+      "de": "Schneeketten benutzen",
+      "en": "Snow chains required",
+      "places": ["O"],
+      "placement": "Winter-only hill spur after fitting area, never on main loop."
+    },
+    {
+      "id": "269",
+      "stvoNumber": "269",
+      "reference": "Zeichen 269",
+      "source": "A2",
+      "de": "Keine wassergefährdende Ladung über 20 l",
+      "en": "No water-polluting cargo over 20 litres",
+      "places": ["O"],
+      "placement": "At reservoir access after diversion."
+    },
+    {
+      "id": "270.1",
+      "stvoNumber": "270.1",
+      "reference": "Zeichen 270.1",
+      "source": "A2",
+      "de": "Umweltzone beginnt",
+      "en": "Low-emission zone starts",
+      "places": ["N"],
+      "placement": "Boundary of optional eco district with matching exemption plate."
+    },
+    {
+      "id": "270.2",
+      "stvoNumber": "270.2",
+      "reference": "Zeichen 270.2",
+      "source": "A2",
+      "de": "Umweltzone endet",
+      "en": "Low-emission zone ends",
+      "places": ["N"],
+      "placement": "District exits facing outbound traffic."
+    },
+    {
+      "id": "272",
+      "stvoNumber": "272",
+      "reference": "Zeichen 272",
+      "source": "A2",
+      "de": "Wenden verboten",
+      "en": "No U-turn",
+      "places": ["B"],
+      "placement": "At the signal median break facing the relevant approach."
+    },
+    {
+      "id": "273",
+      "stvoNumber": "273",
+      "reference": "Zeichen 273",
+      "source": "A2",
+      "de": "Mindestabstand 50 m für betroffene schwere Fahrzeuge",
+      "en": "Heavy vehicles and tractors keep 50 m from like vehicles, cars and buses exempt",
+      "places": ["P"],
+      "placement": "Before the viaduct on the heavy-vehicle approach."
+    },
+    {
+      "id": "274",
+      "stvoNumber": "274",
+      "reference": "Zeichen 274",
+      "source": "A2",
+      "de": "Höchstgeschwindigkeit 70 km/h",
+      "en": "Maximum 70 km/h",
+      "places": ["I"],
+      "placement": "At the start of the rural bend restriction."
+    },
+    {
+      "id": "274.1",
+      "stvoNumber": "274.1",
+      "reference": "Zeichen 274.1",
+      "source": "A2",
+      "de": "Tempo-30-Zone beginnt",
+      "en": "30 km/h zone begins",
+      "places": ["C"],
+      "placement": "Every entry to the residential grid."
+    },
+    {
+      "id": "274.2",
+      "stvoNumber": "274.2",
+      "reference": "Zeichen 274.2",
+      "source": "A2",
+      "de": "Tempo-30-Zone endet",
+      "en": "30 km/h zone ends",
+      "places": ["C"],
+      "placement": "Every exit before reaching priority road D."
+    },
+    {
+      "id": "275",
+      "stvoNumber": "275",
+      "reference": "Zeichen 275",
+      "source": "A2",
+      "de": "Mindestgeschwindigkeit 60 km/h, soweit sicher",
+      "en": "Minimum 60 km/h when conditions allow",
+      "places": ["P"],
+      "placement": "Over the designated test lane after the merge."
+    },
+    {
+      "id": "276",
+      "stvoNumber": "276",
+      "reference": "Zeichen 276",
+      "source": "A2",
+      "de": "Kfz dürfen mehrspurige Kfz und Motorräder mit Beiwagen nicht überholen",
+      "en": "Motor vehicles must not pass multi-track motor vehicles or sidecar motorcycles",
+      "places": ["I"],
+      "placement": "Before the blind bend."
+    },
+    {
+      "id": "277",
+      "stvoNumber": "277",
+      "reference": "Zeichen 277",
+      "source": "A2",
+      "de": "Überholverbot für schwere Kfz und Zugmaschinen, Pkw und Busse ausgenommen",
+      "en": "Passing restriction for vehicles over 3.5 t authorised mass and tractors, excluding cars and buses",
+      "places": ["P"],
+      "placement": "On the climb, applying to passing multi-track motor vehicles and sidecar motorcycles."
+    },
+    {
+      "id": "277.1",
+      "stvoNumber": "277.1",
+      "reference": "Zeichen 277.1",
+      "source": "A2",
+      "de": "Mehrspurige Kfz dürfen auch Einspurige nicht überholen",
+      "en": "Multi-track motor vehicles must not overtake single- or multi-track vehicles",
+      "places": ["L"],
+      "placement": "Before the narrow cycle corridor."
+    },
+    {
+      "id": "278",
+      "stvoNumber": "278",
+      "reference": "Zeichen 278",
+      "source": "A2",
+      "de": "Ende der 70-km/h-Begrenzung",
+      "en": "End of the 70 km/h cap",
+      "places": ["I"],
+      "placement": "After the bend where only the speed cap ends."
+    },
+    {
+      "id": "279",
+      "stvoNumber": "279",
+      "reference": "Zeichen 279",
+      "source": "A2",
+      "de": "Ende der Mindestgeschwindigkeit",
+      "en": "Minimum speed ends",
+      "places": ["P"],
+      "placement": "Over the same lane before the split."
+    },
+    {
+      "id": "280",
+      "stvoNumber": "280",
+      "reference": "Zeichen 280",
+      "source": "A2",
+      "de": "Allgemeines Überholverbot endet",
+      "en": "End of the motor vehicle passing restriction",
+      "places": ["I"],
+      "placement": "At restored sight distance beyond 278."
+    },
+    {
+      "id": "281",
+      "stvoNumber": "281",
+      "reference": "Zeichen 281",
+      "source": "A2",
+      "de": "Überholverbot für schwere Fahrzeuge endet",
+      "en": "End of heavy-vehicle passing restriction",
+      "places": ["P"],
+      "placement": "After the climb."
+    },
+    {
+      "id": "281.1",
+      "stvoNumber": "281.1",
+      "reference": "Zeichen 281.1",
+      "source": "A2",
+      "de": "Ende des Überholverbots nach 277.1",
+      "en": "End of the 277.1 passing restriction",
+      "places": ["L"],
+      "placement": "After the cycle bottleneck."
+    },
+    {
+      "id": "282",
+      "stvoNumber": "282",
+      "reference": "Zeichen 282",
+      "source": "A2",
+      "de": "Alle streckenbezogenen Geschwindigkeits- und Überholverbote enden",
+      "en": "End of all section-specific speed and passing restrictions",
+      "places": ["P"],
+      "placement": "After a second signed speed and passing test section."
+    },
+    {
+      "id": "283",
+      "stvoNumber": "283",
+      "reference": "Zeichen 283",
+      "source": "A2",
+      "de": "Absolutes Haltverbot",
+      "en": "No voluntary stopping",
+      "places": ["M"],
+      "placement": "On the fire lane side, arrows delimiting the section."
+    },
+    {
+      "id": "286",
+      "stvoNumber": "286",
+      "reference": "Zeichen 286",
+      "source": "A2",
+      "de": "Eingeschränktes Haltverbot",
+      "en": "No parking, brief stops and genuine loading or boarding allowed",
+      "places": ["M"],
+      "placement": "Along the pick-up kerb with beginning and end arrows."
+    },
+    {
+      "id": "290.1",
+      "stvoNumber": "290.1",
+      "reference": "Zeichen 290.1",
+      "source": "A2",
+      "de": "Eingeschränktes Haltverbot für eine Zone beginnt",
+      "en": "Restricted parking zone begins",
+      "places": ["M"],
+      "placement": "All entry roads to the service block, separate from bays."
+    },
+    {
+      "id": "290.2",
+      "stvoNumber": "290.2",
+      "reference": "Zeichen 290.2",
+      "source": "A2",
+      "de": "Ende der Haltverbotszone",
+      "en": "Restricted parking zone ends",
+      "places": ["M"],
+      "placement": "All exits from the service block."
+    },
+    {
+      "id": "293",
+      "stvoNumber": "293",
+      "reference": "Zeichen 293",
+      "source": "A2",
+      "de": "Fußgängerüberweg, Haltverbot darauf und davor",
+      "en": "Zebra crossing, no stopping on it or within 5 m before it",
+      "places": ["A", "C"],
+      "placement": "Across both crossing sites with clear approaches."
+    },
+    {
+      "id": "294",
+      "stvoNumber": "294",
+      "reference": "Zeichen 294",
+      "source": "A2",
+      "de": "Haltlinie bei Haltgebot",
+      "en": "Stop here when required",
+      "places": ["B", "D", "G"],
+      "placement": "Across controlled lanes at signals, stop arm and rail barrier."
+    },
+    {
+      "id": "295",
+      "stvoNumber": "295",
+      "reference": "Zeichen 295",
+      "source": "A2",
+      "de": "Durchgezogene Begrenzung",
+      "en": "Continuous lane or road boundary",
+      "places": ["B", "L"],
+      "placement": "Between committed turn lanes and along exclusive cycle lane."
+    },
+    {
+      "id": "296",
+      "stvoNumber": "296",
+      "reference": "Zeichen 296",
+      "source": "A2",
+      "de": "Einseitige Fahrstreifenbegrenzung",
+      "en": "One-sided solid and broken lane boundary",
+      "places": ["I"],
+      "placement": "Solid line on the restricted side of the crest."
+    },
+    {
+      "id": "297",
+      "stvoNumber": "297",
+      "reference": "Zeichen 297",
+      "source": "A2",
+      "de": "Fahrtrichtungspfeile",
+      "en": "Lane direction arrows",
+      "places": ["B"],
+      "placement": "Paint per lane before stop lines, bounded by lane markings."
+    },
+    {
+      "id": "297.1",
+      "stvoNumber": "297.1",
+      "reference": "Zeichen 297.1",
+      "source": "A2",
+      "de": "Vorankündigungspfeil",
+      "en": "Advance arrow warning of lane change or solid line",
+      "places": ["B"],
+      "placement": "Before the short auxiliary lane ends."
+    },
+    {
+      "id": "298",
+      "stvoNumber": "298",
+      "reference": "Zeichen 298",
+      "source": "A2",
+      "de": "Sperrfläche freihalten",
+      "en": "Keep out of hatched area",
+      "places": ["H", "J"],
+      "placement": "At the splitter taper and motorway gore."
+    },
+    {
+      "id": "299",
+      "stvoNumber": "299",
+      "reference": "Zeichen 299",
+      "source": "A2",
+      "de": "Grenzmarkierung für Halt- oder Parkverbote",
+      "en": "Zigzag indicating extent of a stopping or parking ban",
+      "places": ["M"],
+      "placement": "Along the signed restricted kerb."
+    },
+    {
+      "id": "bay",
+      "stvoNumber": null,
+      "reference": "Anlage 2 Nr. 74",
+      "source": "A2",
+      "de": "Vorgegebene Parkaufstellung einhalten",
+      "en": "Park in the marked orientation",
+      "places": ["M"],
+      "placement": "Outline all four practice layouts."
+    },
+    {
+      "id": "301",
+      "stvoNumber": "301",
+      "reference": "Zeichen 301",
+      "source": "A3",
+      "de": "Vorfahrt an der nächsten Kreuzung",
+      "en": "Priority at the next junction only",
+      "places": ["D"],
+      "placement": "At a separate single-priority crossing beyond the priority road."
+    },
+    {
+      "id": "306",
+      "stvoNumber": "306",
+      "reference": "Zeichen 306",
+      "source": "A3",
+      "de": "Vorfahrtstraße",
+      "en": "Priority road",
+      "places": ["D"],
+      "placement": "On the through road at priority junctions."
+    },
+    {
+      "id": "307",
+      "stvoNumber": "307",
+      "reference": "Zeichen 307",
+      "source": "A3",
+      "de": "Ende der Vorfahrtstraße",
+      "en": "Priority road ends",
+      "places": ["D"],
+      "placement": "Before returning to ordinary junction rules."
+    },
+    {
+      "id": "308",
+      "stvoNumber": "308",
+      "reference": "Zeichen 308",
+      "source": "A3",
+      "de": "Vorrang vor dem Gegenverkehr",
+      "en": "Priority over oncoming traffic",
+      "places": ["O"],
+      "placement": "Opposite 208 at the narrow bridge."
+    },
+    {
+      "id": "310",
+      "stvoNumber": "310",
+      "reference": "Zeichen 310",
+      "source": "A3",
+      "de": "Geschlossene Ortschaft beginnt",
+      "en": "Built-up area begins",
+      "places": ["K"],
+      "placement": "At inbound edge of continuous development."
+    },
+    {
+      "id": "311",
+      "stvoNumber": "311",
+      "reference": "Zeichen 311",
+      "source": "A3",
+      "de": "Geschlossene Ortschaft endet",
+      "en": "Built-up area ends",
+      "places": ["H"],
+      "placement": "At outbound edge after the roundabout."
+    },
+    {
+      "id": "314",
+      "stvoNumber": "314",
+      "reference": "Zeichen 314",
+      "source": "A3",
+      "de": "Parken erlaubt",
+      "en": "Parking permitted",
+      "places": ["A", "M"],
+      "placement": "At market start and public practice bay entrance."
+    },
+    {
+      "id": "330.1",
+      "stvoNumber": "330.1",
+      "reference": "Zeichen 330.1",
+      "source": "A3",
+      "de": "Autobahn beginnt",
+      "en": "Motorway begins",
+      "places": ["J"],
+      "placement": "At start of motorway access before acceleration lane."
+    },
+    {
+      "id": "330.2",
+      "stvoNumber": "330.2",
+      "reference": "Zeichen 330.2",
+      "source": "A3",
+      "de": "Autobahn endet",
+      "en": "Motorway ends",
+      "places": ["K"],
+      "placement": "At end of exit ramp before town entry."
+    },
+    {
+      "id": "333",
+      "stvoNumber": "333",
+      "reference": "Zeichen 333",
+      "source": "A3",
+      "de": "Autobahnausfahrt",
+      "en": "Motorway exit",
+      "places": ["J"],
+      "placement": "At diverging exit lane."
+    },
+    {
+      "id": "340",
+      "stvoNumber": "340",
+      "reference": "Zeichen 340",
+      "source": "A3",
+      "de": "Leitlinie",
+      "en": "Broken lane guide line",
+      "places": ["B", "J", "L"],
+      "placement": "Separate through lanes, the acceleration lane and the advisory cycle strip."
+    },
+    {
+      "id": "341",
+      "stvoNumber": "341",
+      "reference": "Zeichen 341",
+      "source": "A3",
+      "de": "Wartelinie",
+      "en": "Yield waiting line",
+      "places": ["D", "F", "H"],
+      "placement": "At yield approaches and roundabout entries."
+    },
+    {
+      "id": "342",
+      "stvoNumber": "342",
+      "reference": "Zeichen 342",
+      "source": "A3",
+      "de": "Haifischzähne betonen Wartepflicht",
+      "en": "Shark teeth highlight an existing duty to yield",
+      "places": ["C"],
+      "placement": "Only at the second eligible local right-before-left junction."
+    },
+    {
+      "id": "350",
+      "stvoNumber": "350",
+      "reference": "Zeichen 350",
+      "source": "A3",
+      "de": "Hinweis auf Fußgängerüberweg",
+      "en": "Pedestrian crossing ahead at this location",
+      "places": ["A", "C"],
+      "placement": "Face both directions at each zebra crossing."
+    }
+  ]
+}

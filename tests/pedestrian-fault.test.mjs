@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {initialPed,pedestrianFaultStep} from '../src/rules/pedestrians.ts';
+const r={id:'a',kind:'waiting',points:[[-3,0],[3,0]]};
+const h={waiting:true,crossing:false,visible:true};
+const s=(z,seconds,extra={})=>({x:0,z,yaw:0,seconds,...extra});
+const step=(p,q,status=h,state=initialPed())=>pedestrianFaultStep(state,p,q,r,status);
+test('waiting pedestrian priority',()=>assert.equal(step(s(4,0),s(3,.1)).fault,true));
+test('clear crossing',()=>assert.equal(step(s(4,0),s(3,.1),{...h,waiting:false}).fault,false));
+test('stop before crossing',()=>assert.equal(step(s(5,0),s(5,.1,{braking:true})).fault,false));
+test('reaction measured from visible hazard',()=>{const a=step(s(10,0),s(9,.1));const b=step(s(9,.1),s(8,.2,{braking:true}),h,a);assert.equal(b.reaction,.1);});
+test('hidden hazard does not start clock',()=>assert.equal(step(s(10,0),s(9,.1),{...h,visible:false}).seen,null));
+test('reset ignored',()=>assert.equal(step(s(4,0),s(3,.1,{reset:1})).fault,false));
+test('parallel traffic ignored',()=>assert.equal(step(s(4,0,{yaw:Math.PI/2}),s(3,.1,{yaw:Math.PI/2})).fault,false));

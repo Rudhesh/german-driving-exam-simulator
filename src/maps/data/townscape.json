@@ -1,0 +1,6 @@
+{
+  "market":{"x":62,"z":215,"w":20,"d":32,"h":6.2},
+  "park":{"x":166,"z":150,"w":68,"d":43},
+  "frontageSpacing":18,
+  "woodlandSpacing":32
+}

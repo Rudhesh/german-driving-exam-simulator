@@ -1,0 +1,87 @@
+[
+  {
+    "road": "A-M",
+    "en": "Continue along the road.",
+    "de": "Folgen Sie dem Straßenverlauf."
+  },
+  {
+    "road": "M-B",
+    "en": "At the next junction, turn left.",
+    "de": "An der nächsten Kreuzung links abbiegen."
+  },
+  {
+    "road": "B-B2",
+    "en": "Continue along the road.",
+    "de": "Folgen Sie dem Straßenverlauf."
+  },
+  {
+    "road": "B2-C",
+    "en": "Continue along the road.",
+    "de": "Folgen Sie dem Straßenverlauf."
+  },
+  {
+    "road": "C-C2",
+    "en": "Continue along the road.",
+    "de": "Folgen Sie dem Straßenverlauf."
+  },
+  {
+    "road": "C2-D",
+    "en": "Continue along the road.",
+    "de": "Folgen Sie dem Straßenverlauf."
+  },
+  {
+    "road": "D-E",
+    "en": "Continue along the road.",
+    "de": "Folgen Sie dem Straßenverlauf."
+  },
+  {
+    "road": "E-F",
+    "en": "At the roundabout, follow the main route.",
+    "de": "Im Kreisverkehr der Hauptstrecke folgen."
+  },
+  {
+    "road": "F-G",
+    "en": "At the roundabout, follow the main route.",
+    "de": "Im Kreisverkehr der Hauptstrecke folgen."
+  },
+  {
+    "road": "G-H",
+    "en": "Continue along the road.",
+    "de": "Folgen Sie dem Straßenverlauf."
+  },
+  {
+    "road": "H-I",
+    "en": "At the next junction, turn right.",
+    "de": "An der nächsten Kreuzung rechts abbiegen."
+  },
+  {
+    "road": "I-J",
+    "en": "Continue along the road.",
+    "de": "Folgen Sie dem Straßenverlauf."
+  },
+  {
+    "road": "J-Jmerge",
+    "en": "Follow the motorway entrance.",
+    "de": "Folgen Sie der Autobahnauffahrt."
+  },
+  {
+    "road": "Jmerge-Jexit",
+    "en": "Merge onto the motorway when safe.",
+    "de": "Fädeln Sie sich sicher auf die Autobahn ein."
+  },
+  {
+    "road": "Jexit-K",
+    "en": "Take the motorway exit.",
+    "de": "Nehmen Sie die Autobahnausfahrt."
+  },
+  {
+    "road": "K-L",
+    "en": "At the next junction, turn right.",
+    "de": "An der nächsten Kreuzung rechts abbiegen."
+  },
+  {
+    "road": "L-A",
+    "en": "Continue along the road.",
+    "de": "Folgen Sie dem Straßenverlauf."
+  }
+]

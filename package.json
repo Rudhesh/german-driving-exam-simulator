@@ -1,0 +1,54 @@
+{
+  "name": "fahrstadt",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck",
+    "test": "vitest run src/rules scripts && node --test tests/*.mjs",
+    "map:vechta": "node --experimental-strip-types scripts/build-vechta.mts && npm run map:practice",
+    "map:practice": "python3 -B scripts/trim.py",
+    "map:validate": "python3 -B scripts/validate-junctions.py",
+    "map:fahrstadt": "cp data/fahrstadt/network.json public/maps/fahrstadt/network.json && python3 -B scripts/build-road-geometry.py && python3 -B scripts/build-junction-signals.py && npm run map:validate && npm run map:environment && npm run map:traffic && npm run map:cyclists && npm run map:pedestrians",
+    "map:environment": "python3 -B scripts/build-environment.py",
+    "map:traffic": "python3 -B scripts/build-traffic.py",
+    "map:cyclists": "python3 -B scripts/build-cyclists.py",
+    "map:pedestrians": "python3 -B scripts/build-pedestrians.py"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/rapier": "^2.2.0",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.188.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@next/eslint-plugin-next": "16.5.3",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.0.0",
+    "eslint-plugin-react-hooks": "^7.1.0",
+    "prettier": "^3.6.0",
+    "saxes": "^6.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.58.0",
+    "vitest": "^4.1.12"
+  }
+}

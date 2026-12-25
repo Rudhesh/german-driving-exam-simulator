@@ -1,9 +1,10 @@
 import { useWorld } from '@/maps/world';
 import site from '@/maps/data/rail-crossing.json';
 import { newRail } from '@/vehicle/rail';
-import { useRef, type RefObject } from 'react';
+import { useRef, useMemo, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Group, MeshBasicMaterial } from 'three';
+import { useGLTF } from '@react-three/drei';
+import { Group, Mesh, MeshBasicMaterial } from 'three';
 import { railZ, railMotion, type RailState } from '@/vehicle/rail';
 
 function Gate({ clock }: { clock: RefObject<RailState> }) {
@@ -76,56 +77,28 @@ function Gate({ clock }: { clock: RefObject<RailState> }) {
   );
 }
 
-function Coach() {
+function TrainModel() {
+  const { scene } = useGLTF('/models/train.glb');
+  const model = useMemo(() => {
+    scene.traverse((node) => {
+      if (node instanceof Mesh) node.castShadow = true;
+    });
+    return scene;
+  }, [scene]);
+  // train.glb is a complete two-coach train modelled at site scale: 40.08
+  // long along its own Z axis (headlights at +Z), 3.03 wide, wheel bottoms
+  // at y=0.43. Rotate it so the length lies along X with the front facing
+  // +X (the direction trainX increases) and lower it so the wheels rest
+  // where the old box coaches' wheels did, with their bottoms at y=0.03.
   return (
-    <>
-      <mesh position={[0, 1.94, 0]} castShadow>
-        <boxGeometry args={[13, 2.99, 2.88]} />
-        <meshStandardMaterial color="#d52637" />
-      </mesh>
-      <mesh position={[0, 3.47, 0]}>
-        <boxGeometry args={[12.85, 0.2, 2.8]} />
-        <meshStandardMaterial color="#ced7da" />
-      </mesh>
-      <mesh position={[0, 1.01, 0]}>
-        <boxGeometry args={[13.01, 0.23, 2.91]} />
-        <meshStandardMaterial color="#f4ebe1" />
-      </mesh>
-      <mesh position={[0, 2.45, 0]}>
-        <boxGeometry args={[13.02, 1.01, 2.9]} />
-        <meshStandardMaterial color="#182e40" />
-      </mesh>
-      {[-1, 1].map((side) => (
-        <group key={side}>
-          <mesh position={[side * 4.76, 1.92, 0]}>
-            <boxGeometry args={[1.32, 2.78, 2.94]} />
-            <meshStandardMaterial color="#ebedf0" />
-          </mesh>
-          <mesh position={[side * 4.76, 2.39, 0]}>
-            <boxGeometry args={[0.94, 1.22, 2.97]} />
-            <meshStandardMaterial color="#294b63" />
-          </mesh>
-          {[-0.86, 0.86].map((offset) => (
-            <mesh
-              key={offset}
-              position={[side * 4.55 + offset, 0.43, 0]}
-              rotation={[Math.PI / 2, 0, 0]}
-            >
-              <cylinderGeometry args={[0.4, 0.4, 2.36, 16]} />
-              <meshStandardMaterial color="#232a35" />
-            </mesh>
-          ))}
-        </group>
-      ))}
-      {[-3, -1, 1, 3].map((x) => (
-        <mesh key={x} position={[x, 2.45, 0]}>
-          <boxGeometry args={[0.15, 1.05, 2.93]} />
-          <meshStandardMaterial color="#d52637" />
-        </mesh>
-      ))}
-    </>
+    <primitive
+      object={model}
+      position={[0, -0.4, 0]}
+      rotation={[0, Math.PI / 2, 0]}
+    />
   );
 }
+
 export function Railway({ clock }: { clock: RefObject<RailState> }) {
   const train = useRef<Group>(null);
   useFrame(() => {
@@ -160,11 +133,7 @@ export function Railway({ clock }: { clock: RefObject<RailState> }) {
         </group>
       ))}
       <group ref={train} visible={false}>
-        {[-13.35, 0, 13.35].map((x) => (
-          <group key={x} position={[x, 0, 0]}>
-            <Coach />
-          </group>
-        ))}
+        <TrainModel />
       </group>
     </group>
   );

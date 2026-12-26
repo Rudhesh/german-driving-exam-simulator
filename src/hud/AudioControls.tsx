@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLanguage } from '@/i18n/language';
-import { horn } from '@/vehicle/sound';
+import { enableSound, horn } from '@/vehicle/sound';
 import { usePreferences } from './preferences';
 
 export function Horn() {
@@ -80,6 +80,7 @@ export function AudioControls() {
             onChange={(e) => {
               const value = e.target.valueAsNumber;
               usePreferences.setState({ [key]: value });
+              enableSound();
               try {
                 localStorage.setItem(
                   'fahrstadt-audio',

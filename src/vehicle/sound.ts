@@ -286,7 +286,14 @@ function createMotor(ctx: AudioContext) {
 }
 let sound: ReturnType<typeof createMotor> | undefined;
 export function enableSound() {
-  if (!usePreferences.getState().volume) return;
+  try {
+    const session = (
+      navigator as Navigator & { audioSession?: { type: string } }
+    ).audioSession;
+    if (session) session.type = 'playback';
+  } catch {
+    /* Older browsers have no audio session API. */
+  }
   try {
     sound ??= createMotor(new AudioContext());
     if (sound.ctx.state === 'suspended')

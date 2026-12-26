@@ -195,6 +195,16 @@ export default function Home() {
         useWorld.setState({ open: false, hasDriven: true });
         useReview.setState({ open: false });
         startDrive(i >= 0);
+        try {
+          const synth = window.speechSynthesis;
+          if (synth) {
+            const unlock = new SpeechSynthesisUtterance('');
+            unlock.volume = 0;
+            synth.speak(unlock);
+          }
+        } catch {
+          /* Voice stays text-only on this browser. */
+        }
         if (i >= 0) {
           useWorld.setState({ mockExam: i === 13 });
           if (i === 13) i = 0;

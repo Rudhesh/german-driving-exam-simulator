@@ -1,3 +1,4 @@
+import {motorText} from '@/rules/motorway';
 import {turnText} from '@/rules/turning';
 import {decisions} from '@/rules/residential';
 import { mapData } from '@/maps/startup';
@@ -561,7 +562,8 @@ export function FahrstadtExaminer({
  const lesson=start===7||start===15
  const last=Object.values(results).at(-1)
  const turn=useWorld(s=>s.turn), turnError=useWorld(s=>s.turnError)
- const line = start===14?(turnError?turnText[turnError][+de]+' ':'')+turnText[turn][+de]:lesson && !speedState.latched ? (last?decisions[last][+de]+' ':'')+(done===3||start===15&&done?'':de?'Geradeaus weiterfahren und auf Verkehr von rechts achten.':'Continue straight and watch for traffic from the right.') : mock
+ const motor=useWorld(s=>s.motor),issues=useWorld(s=>s.motorIssues)
+ const line = start===5?(issues.length?motorText[issues[issues.length-1]][+de]+' ':'')+motorText[motor][+de]:start===14?(turnError?turnText[turnError][+de]+' ':'')+turnText[turn][+de]:lesson && !speedState.latched ? (last?decisions[last][+de]+' ':'')+(done===3||start===15&&done?'':de?'Geradeaus weiterfahren und auf Verkehr von rechts achten.':'Continue straight and watch for traffic from the right.') : mock
     ? guidance || (de ? 'Bitte fahren Sie los.' : 'Please drive off.')
     : practiceLine;
   useEffect(() => {

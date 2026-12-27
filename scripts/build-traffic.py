@@ -13,6 +13,9 @@ def lane(r,reverse):
  def sample(d):
   c=line.interpolate(d); u=line.interpolate(max(0,d-.1)); v=line.interpolate(min(L,d+.1)); dx=v.x-u.x; dz=v.y-u.y; h=math.hypot(dx,dz)
   off=(r['lanesPerDirection']-.5)*r['laneWidth'] if not r['oneWay'] else (r['lanesPerDirection']-1)*r['laneWidth']/2
+  if r['id']=='Jmerge-Jexit':
+   f=min(1,max(0,(min(d,L-d)-105)/95))
+   off=-3.5*f*f*(3-2*f)
   for node,dist in [(nodes[r['to' if reverse else 'from']],d),(nodes[r['from' if reverse else 'to']],L-d)]:
    ap=next(x for x in node['approaches'] if x['road']==r['id']); isl=ap['medianIsland']; start=17 if node['kind']=='roundabout' else 12
    if isl['enabled']: off+=isl['width']/2*max(0,min(1,(dist-start+5)/5,(start+15-dist)/7))

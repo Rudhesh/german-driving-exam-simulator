@@ -1,3 +1,4 @@
+import {Motorway} from './Motorway';
 import {Residential} from './Residential';
 import { useMapData } from '@/maps/startup';
 import { clearance } from './clearance';
@@ -210,7 +211,7 @@ export function FahrstadtEnvironment({
   if (!data || !clear) return null;
   return (
     <>
-      <MarketPark /><Residential physics={physics}/>
+      <MarketPark /><Motorway physics={physics}/><Residential physics={physics}/>
       <Verge clear={clear} data={data} />
       <FahrstadtVegetation clear={clear} physics={physics} />
       {batches.map((b, i) =>

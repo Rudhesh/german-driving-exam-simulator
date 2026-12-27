@@ -1,3 +1,5 @@
+import {project} from './motorway.ts';
+import motor from '../maps/data/motorway.json' with {type:'json'};
 import zone from '../maps/data/residential.json' with {type:'json'};
 import type { RoadNetwork } from '../maps/junctionSchema';
 export const speedFault = {code:'SPEED_LIMIT', severity:'serious', en:'You exceeded the practice speed limit. Slow down.', de:'Du hast das Übungstempo überschritten. Fahre langsamer.'} as const;
@@ -18,6 +20,8 @@ export function speedLocator(network:RoadNetwork, limits:Record<string,number>) 
     return points.slice(1).map((p,i)=>({road:r.id,a:points[i],b:p,width:r.laneWidth*r.lanesPerDirection+(r.bikeLaneWidth??0)}));
   });
   return (x:number,z:number)=>{
+    const {s:chain,t}=project(x,z);
+    if(chain>=0&&chain<=motor.length&&t>=-3&&t<23)return {road:'Jmerge-Jexit',limit:120};
     const [west,north,east,south]=zone.bounds;
     if(x>=west&&x<=east&&z>=north&&z<=south)return {road:'Rosenhöhe',limit:30};
     if(network.junctions.some(j=>Math.hypot(x-j.position[0],z-j.position[1])<35))return null;

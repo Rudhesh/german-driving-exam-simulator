@@ -10,6 +10,30 @@ def generate_markings(network, asphalt):
     def add(key,shape):
         if not shape.is_empty: groups[key].append(shape.buffer(0))
     for r in network['roads']:
+        if r['id'] in ['Jmerge-Jexit','Jmerge-P','P-Jexit']:
+            import json
+            from pathlib import Path
+            m=json.loads((Path(__file__).resolve().parents[1]/'src/maps/data/motorway.json').read_text())
+            if r['id']!='Jmerge-Jexit': continue
+            L=m['length']; a=m['aux']; taper=m['taper']
+            def pos(d,o):
+                x,z=m['origin'];u,v=m['u']
+                return x+u*d+v*o,z+v*d-u*o
+            def stripe(d,e,o,w=.08,key='solidLines'):
+                add(key,LineString([pos(d,o),pos(e,o)]).buffer(w,cap_style='flat'))
+            for o in [8.75,14,21]:stripe(0,L,o)
+            stripe(a+taper,L-a-taper,1.75)
+            for i in range(0,int(L)-6,12):
+                for o in [5.25,17.5]:stripe(i,i+6,o,.08,'dashedLines')
+            for i in range(0,a+int(taper),6):
+                for d in [i,L-i-3]:stripe(d,d+3,1.75,.15,'dashedLines')
+            for sign in [1,-1]:
+                path=[]
+                for i in range(a+int(taper)+1):
+                    t=max(0,(i-a)/taper)
+                    path.append(pos(i if sign==1 else L-i,-1.75+3.5*t*t*(3-2*t)))
+                add('solidLines',LineString(path).buffer(.08))
+            continue
         p=r['spline']; line=LineString([tuple((1-t)**3*p[0][j]+3*(1-t)**2*t*p[1][j]+3*(1-t)*t*t*p[2][j]+t**3*p[3][j] for j in range(2)) for t in (i/400 for i in range(401))]); L=line.length; w=r['laneWidth']; lanes=r['lanesPerDirection']; half=w*lanes*(.5 if r['oneWay'] else 1)
         def xy(d,o):
             d=max(0,min(L,d)); c=line.interpolate(d); a=line.interpolate(max(0,d-.1)); b=line.interpolate(min(L,d+.1)); dx=b.x-a.x; dz=b.y-a.y; h=math.hypot(dx,dz); return (c.x-dz/h*o,c.y+dx/h*o)

@@ -47,6 +47,7 @@ function signSource(code: string, limit?: number) {
     code === '274'
       ? `<circle cx="50" cy="50" r="44" stroke="#c51f30" stroke-width="10" fill="white"/><text x="50" y="65" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" textLength="${(limit ?? 0) > 99 ? 66 : 57}" lengthAdjust="spacingAndGlyphs" font-weight="bold" font-size="46">${limit}</text>`
       : shapes[code];
+  if(['330.1','330.2','448'].includes(code))return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100"><rect width="100" height="100" rx="6" fill="#07539c" stroke="white" stroke-width="5"/>'+(code==='448'?'<text x="50" y="75" fill="white" text-anchor="middle" font-family="Arial" font-size="18">Fahrstadt</text><path d="M30 50L66 18H42M66 18V44" fill="none" stroke="white" stroke-width="6"/>':'<path fill="white" d="M20 88L41 12H47L38 88M80 88L59 12H53L62 88M9 35H91V44H9Z"/>')+(code==='330.2'?'<path d="M4 96L96 4" stroke="red" stroke-width="7"/>':'')+'</svg>')
   if(code.startsWith('274.')){
     const end=code==='274.2';
     const bars=end?Array.from({length:5},(_,i)=>'<path d="M'+(4+i*5)+' 112l76 -104" stroke="#333" stroke-width="2.4"/>').join(''):'';

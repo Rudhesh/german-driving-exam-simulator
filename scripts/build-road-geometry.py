@@ -63,6 +63,15 @@ def generate(network):
                 zones.append(zone)
                 for k in range(math.ceil(d),math.floor(end)+1):
                     stripes.append(LineString([xy(k,width/2-.2),xy(k+1.5,width/2+r['laneWidth'])]).buffer(.14,cap_style='flat').intersection(zone))
+        if r['id']=='Jmerge-Jexit':
+            m=json.loads((ROOT/'src/maps/data/motorway.json').read_text())
+            def edge(d):
+                t=max(0,min(1,(min(d,length-d)-m['aux'])/m['taper']))
+                return -4+3.5*t*t*(3-2*t)
+            def pt(d,w):return (samples[0][0]+d*m['u'][0]+w*m['u'][1],samples[0][1]+d*m['u'][1]-w*m['u'][0])
+            surfaces.append(Polygon([pt(d,edge(d)) for d in [length*k/400 for k in range(401)]]+[pt(length,9.5),pt(0,9.5)]))
+            continue
+        if r['id'] in ['Jmerge-P','P-Jexit']: width=11
         asphalt=line.buffer(width/2,cap_style='flat',join_style='round'); surfaces.append(asphalt)
         if r['kind'] in ('local','arterial'):
             walks.append(line.buffer(width/2+1.8,cap_style='flat',join_style='round'))

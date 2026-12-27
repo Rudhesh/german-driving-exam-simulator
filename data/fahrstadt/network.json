@@ -807,8 +807,8 @@
       "id": "Jmerge",
       "place": "J",
       "position": [
-        2700,
-        1100
+        2500,
+        1160
       ],
       "kind": "merge",
       "approaches": [
@@ -843,7 +843,7 @@
           "hasCrosswalk": false
         },
         {
-          "road": "Jmerge-P",
+          "road": "Ost-Jmerge",
           "lanesPerDirection": 2,
           "leftTurnPocketLength": 0,
           "rightTurnFlareLength": 0,
@@ -853,7 +853,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstraße",
+          "priorityRule": "Rechts vor links",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -899,7 +899,7 @@
           "hasCrosswalk": false
         },
         {
-          "road": "P-Jexit",
+          "road": "Jexit-West",
           "lanesPerDirection": 2,
           "leftTurnPocketLength": 0,
           "rightTurnFlareLength": 0,
@@ -909,7 +909,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstraße",
+          "priorityRule": "Rechts vor links",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -1113,8 +1113,8 @@
       "id": "P",
       "place": "P",
       "position": [
-        2000,
-        1750
+        1954.4612,
+        1321.92181
       ],
       "kind": "ordinary",
       "approaches": [
@@ -2444,6 +2444,88 @@
         924,
         850
       ]
+    },
+    {
+      "id": "Ost",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "Jmerge-P",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstraße",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Ost-Jmerge",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        2504.4612,
+        1176.92181
+      ]
+    },
+    {
+      "id": "West",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "P-Jexit",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstraße",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Jexit-West",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        1404.4612,
+        1466.92181
+      ]
     }
   ],
   "roads": [
@@ -2780,20 +2862,20 @@
           850
         ],
         [
-          2566.6666666666665,
-          933.3333333333334
+          2620,
+          1022
         ],
         [
-          2633.3333333333335,
-          1016.6666666666666
+          2703.06172,
+          1106.46555
         ],
         [
-          2700,
-          1100
+          2500,
+          1160
         ]
       ],
       "lanesPerDirection": 1,
-      "laneWidth": 3,
+      "laneWidth": 3.5,
       "kind": "ramp",
       "oneWay": true,
       "from": "J"
@@ -2803,16 +2885,16 @@
       "to": "Jexit",
       "spline": [
         [
-          2700,
-          1100
+          2500,
+          1160
         ],
         [
-          2266.6666666666665,
-          1216.6666666666667
+          2133.33333,
+          1256.66667
         ],
         [
-          1833.3333333333333,
-          1333.3333333333333
+          1766.66667,
+          1353.33333
         ],
         [
           1400,
@@ -2834,12 +2916,12 @@
           1450
         ],
         [
-          1166.6666666666667,
-          1450.0
+          1196.93828,
+          1503.53445
         ],
         [
-          933.3333333333334,
-          1450.0
+          860,
+          1450
         ],
         [
           700,
@@ -2847,7 +2929,7 @@
         ]
       ],
       "lanesPerDirection": 1,
-      "laneWidth": 3,
+      "laneWidth": 3.5,
       "kind": "ramp",
       "oneWay": true,
       "from": "Jexit"
@@ -3018,50 +3100,23 @@
     },
     {
       "id": "Jmerge-P",
-      "to": "P",
+      "to": "Ost",
       "spline": [
         [
-          2700,
-          1100
+          1954.4612,
+          1321.92181
         ],
         [
-          2466.6666666666665,
-          1316.6666666666667
+          2137.79454,
+          1273.58848
         ],
         [
-          2233.3333333333335,
-          1533.3333333333333
+          2321.12787,
+          1225.25514
         ],
         [
-          2000,
-          1750
-        ]
-      ],
-      "lanesPerDirection": 2,
-      "laneWidth": 3.5,
-      "kind": "motorway",
-      "oneWay": true,
-      "from": "Jmerge"
-    },
-    {
-      "id": "P-Jexit",
-      "to": "Jexit",
-      "spline": [
-        [
-          2000,
-          1750
-        ],
-        [
-          1800.0,
-          1650.0
-        ],
-        [
-          1600.0,
-          1550.0
-        ],
-        [
-          1400,
-          1450
+          2504.4612,
+          1176.92181
         ]
       ],
       "lanesPerDirection": 2,
@@ -3069,6 +3124,33 @@
       "kind": "motorway",
       "oneWay": true,
       "from": "P"
+    },
+    {
+      "id": "P-Jexit",
+      "to": "P",
+      "spline": [
+        [
+          1404.4612,
+          1466.92181
+        ],
+        [
+          1587.79454,
+          1418.58848
+        ],
+        [
+          1771.12787,
+          1370.25514
+        ],
+        [
+          1954.4612,
+          1321.92181
+        ]
+      ],
+      "lanesPerDirection": 2,
+      "laneWidth": 3.5,
+      "kind": "motorway",
+      "oneWay": true,
+      "from": "West"
     },
     {
       "id": "G-Q",
@@ -4203,6 +4285,60 @@
       "laneWidth": 2.8,
       "kind": "local",
       "oneWay": false
+    },
+    {
+      "id": "Jexit-West",
+      "from": "Jexit",
+      "to": "West",
+      "spline": [
+        [
+          1400,
+          1450
+        ],
+        [
+          1098.96759,
+          1524.19225
+        ],
+        [
+          1124.46019,
+          1620.8883
+        ],
+        [
+          1404.4612,
+          1466.92181
+        ]
+      ],
+      "lanesPerDirection": 2,
+      "laneWidth": 3.5,
+      "kind": "motorway",
+      "oneWay": true
+    },
+    {
+      "id": "Ost-Jmerge",
+      "from": "Ost",
+      "to": "Jmerge",
+      "spline": [
+        [
+          2504.4612,
+          1176.92181
+        ],
+        [
+          2823.97574,
+          1172.8342
+        ],
+        [
+          2798.48315,
+          1076.13815
+        ],
+        [
+          2500,
+          1160
+        ]
+      ],
+      "lanesPerDirection": 2,
+      "laneWidth": 3.5,
+      "kind": "motorway",
+      "oneWay": true
     }
   ],
   "mainLoop": [
@@ -4235,11 +4371,6 @@
       "H",
       "O",
       "I"
-    ],
-    [
-      "Jmerge",
-      "P",
-      "Jexit"
     ],
     [
       "G",
@@ -4371,6 +4502,21 @@
     [
       "K",
       "R3"
+    ],
+    [
+      "Jexit",
+      "West",
+      "P",
+      "Ost",
+      "Jmerge"
+    ],
+    [
+      "Jexit",
+      "West"
+    ],
+    [
+      "Ost",
+      "Jmerge"
     ]
   ]
 }

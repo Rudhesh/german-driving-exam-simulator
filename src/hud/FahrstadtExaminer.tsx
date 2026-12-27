@@ -376,8 +376,11 @@ export function FahrstadtExaminer({
                             : 'Route completed.'
                           : cues[state.index][lang];
   const de = lang === 'de';
+  const turningResult=useWorld(s=>s.turn),error=useWorld(s=>s.turnError)
+ const motorwayErrors=useWorld(s=>s.motorIssues)
+ const motorCount=motorwayErrors.length
   const total =
-    events.parking +
+    (mock||start===7||start===15?done-correct:0)+(error?1:0)+(mock||start===5?motorCount:0)+events.parking +
     events.priority +
     events.circle +
     events.rail +
@@ -398,8 +401,6 @@ export function FahrstadtExaminer({
  const result=results[i]
  if(result&&result!=='pass')assessment[districtLegs[i+1]]=[decisions[result][+de]]
  }
- const turningResult=useWorld(s=>s.turn),error=useWorld(s=>s.turnError)
- const motorwayErrors=useWorld(s=>s.motorIssues)
  if(error||turningResult!=='pass')assessment['R2-R3']=[turnText[error??'wrong'][+de]]
  if(motorwayErrors.length)assessment['Jmerge-Jexit']=motorwayErrors.map(k=>motorText[k][+de])
  const rows=reviewRows(exam,bay,log).map(row=>{
@@ -580,8 +581,8 @@ export function FahrstadtExaminer({
   ]);
  const lesson=start===7||start===15
  const last=Object.values(results).at(-1)
- const turn=useWorld(s=>s.turn), turnError=useWorld(s=>s.turnError)
- const motor=useWorld(s=>s.motor),issues=useWorld(s=>s.motorIssues)
+ const turn=turningResult, turnError=error
+ const motor=useWorld(s=>s.motor),issues=motorwayErrors
  const line = start===5?(issues.length?motorText[issues[issues.length-1]][+de]+' ':'')+motorText[motor][+de]:start===14?(turnError?turnText[turnError][+de]+' ':'')+turnText[turn][+de]:lesson && !speedState.latched ? (last?decisions[last][+de]+' ':'')+(done===3||start===15&&done?'':de?'Geradeaus weiterfahren und auf Verkehr von rechts achten.':'Continue straight and watch for traffic from the right.') : mock
     ? guidance || (de ? 'Bitte fahren Sie los.' : 'Please drive off.')
     : practiceLine;

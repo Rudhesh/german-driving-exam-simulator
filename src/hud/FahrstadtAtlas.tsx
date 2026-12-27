@@ -1,3 +1,7 @@
+import {districtLegs} from '@/rules/advancedRoute';
+import district from '@/maps/data/residential.json';
+import m from '@/maps/data/motorway.json';
+import {motorwayPoint} from '@/rules/motorway';
 import { AudioControls } from './AudioControls';
 import lot from '@/maps/data/parking.json';
 import { parkingStarts } from '@/maps/parking';
@@ -26,7 +30,7 @@ const topics = {
     'Cyclists & passing',
     'One-way street',
     'Open road',
-    'Motorway exit',
+    'Motorway entry & exit',
     'Railway crossing',
     'Right before left',
   ],
@@ -36,7 +40,7 @@ const topics = {
     'Radverkehr & Überholen',
     'Einbahnstraße',
     'Überlandfahrt',
-    'Autobahnausfahrt',
+    'Autobahnauf- und -ausfahrt',
     'Bahnübergang',
     'Rechts vor links',
   ],
@@ -49,7 +53,7 @@ const path = (r: Road) =>
     .slice(1)
     .map((p) => p.join(','))
     .join(' ');
-const loop = new Set(route.map((r) => r.road));
+const loop = new Set([...districtLegs,...route.map((r) => r.road)]);
 const Roads = memo(function Roads({
   network,
   mini = false,
@@ -77,6 +81,10 @@ const Roads = memo(function Roads({
           strokeWidth={mini ? 7 : 13}
         />
       ))}
+      {[0,m.length-m.aux].map(d=>{
+ const a=motorwayPoint(d,-7), b=motorwayPoint(d+m.aux,-7)
+ return <path key={d} d={'M'+a.x+' '+a.z+'L'+b.x+' '+b.z} stroke="#266fa6" strokeWidth={mini?3:6}/>
+ })}
       {mini && (
         <g>
           <path
@@ -274,7 +282,7 @@ export function FahrstadtAtlas({
         <rect x="-500" y="-800" width="4300" height="4000" fill="url(#grid)" />
         <Roads network={network} />
         <g fill="#48655f" fontSize="40" fontWeight="bold" letterSpacing="6">
-          <text x="260" y="630">
+          <text x="170" y="620">
             STADTMITTE
           </text>
           <text x="1510" y="750">
@@ -284,7 +292,7 @@ export function FahrstadtAtlas({
             AUSFAHRT
           </text>
         </g>
-        <g transform="translate(480 900)" fontSize="48" fill="#123545">
+        <g transform="translate(1260 910)" fontSize="48" fill="#123545">
           <path d="M0 0H130" stroke="#087b70" strokeWidth="16" />
           <text x="165" y="15">
             {de ? 'Prüfungsrunde' : 'Guided loop'}
@@ -300,7 +308,13 @@ export function FahrstadtAtlas({
             N
           </text>
         </g>
-        {starts.map((r, i) => {
+        <g transform={'translate('+district.axis+' '+district.bay[1]+')'} className="cursor-pointer" onClick={()=>go(14)}>
+ <path d="M0 0L340 40" stroke="#173c4a" strokeWidth="5"/>
+ <circle r="42" fill="#102638" stroke="white" strokeWidth="6"/>
+ <text y="19" fontSize="56" textAnchor="middle" fill="#95f4d8">9</text>
+ <text x="340" y="52" fontSize="45" fill="#123545" fontWeight="bold">{de?'Umkehren':'Turning around'}</text>
+ </g>
+ {starts.map((r, i) => {
           const p = roadSpawn(r).position;
           const [dx, dz] = [
             [-20, -267],
@@ -310,7 +324,7 @@ export function FahrstadtAtlas({
             [240, 150],
             [0, 230],
             [0, -356],
-            [-115, 305],
+            [360, 140],
           ][i];
           return (
             <g

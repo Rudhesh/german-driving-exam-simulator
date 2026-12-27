@@ -126,7 +126,7 @@ export function Car({
       restart(),
     );
     if (resetting) {
-      resetEpoch.current++;
+      resetEpoch.current++;useWorld.setState({decisions:{}});
       ticks.current = 0;
       resetLooks();
       const mode = parkingMode(useWorld.getState().start);

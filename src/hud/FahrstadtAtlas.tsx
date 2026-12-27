@@ -215,6 +215,7 @@ export function FahrstadtAtlas({
               {de ? 'Mini-Kreisel' : 'Mini roundabout'}
             </button>
           </div>
+          {Object.entries(useWorld.getState().decisions).map(([k,r])=>r==='pass'?null:<button key={k} className="p-3" onClick={()=>{useWorld.setState({retry:+k});go(15)}}>↻ Rechts vor Links · {+k+1}</button>)}
           {starts.map((r, i) => (
             <button
               key={r.id}

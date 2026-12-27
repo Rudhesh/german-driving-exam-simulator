@@ -556,11 +556,30 @@ export function FahrstadtExaminer({
     ? guidance || (de ? 'Bitte fahren Sie los.' : 'Please drive off.')
     : practiceLine;
   useEffect(() => {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    const load = () => synth.getVoices();
+    load();
+    synth.addEventListener?.('voiceschanged', load);
+    return () => synth.removeEventListener?.('voiceschanged', load);
+  }, []);
+  useEffect(
+    () => () => {
+      window.speechSynthesis?.cancel();
+    },
+    [],
+  );
+  useEffect(() => {
     if (!voice || paused) return;
     const synth = window.speechSynthesis;
     if (!synth) return;
     const msg = new SpeechSynthesisUtterance(line);
     msg.lang = lang === 'de' ? 'de-DE' : 'en-US';
+    const voices = synth.getVoices();
+    const match =
+      voices.find((v) => v.lang === msg.lang) ??
+      voices.find((v) => v.lang.startsWith(msg.lang.slice(0, 2)));
+    if (match) msg.voice = match;
     let active = true;
     msg.onerror = () => {
       if (active) setFailed(true);
@@ -568,7 +587,6 @@ export function FahrstadtExaminer({
     synth.speak(msg);
     return () => {
       active = false;
-      synth.cancel();
     };
   }, [line, lang, voice, repeat, paused]);
   const warning =
@@ -624,6 +642,13 @@ export function FahrstadtExaminer({
               return;
             }
             setFailed(false);
+            if (!voice) {
+              const unlock = new SpeechSynthesisUtterance('');
+              unlock.volume = 0;
+              window.speechSynthesis.speak(unlock);
+            } else {
+              window.speechSynthesis.cancel();
+            }
             setVoice((v) => !v);
           }}
           aria-label={de ? 'Sprache' : 'Voice'}

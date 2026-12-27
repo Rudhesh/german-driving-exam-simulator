@@ -307,15 +307,14 @@ function createMotor(ctx: AudioContext) {
 }
 let sound: ReturnType<typeof createMotor> | undefined;
 export function enableSound() {
-  if (!usePreferences.getState().volume) return;
-  if (!sound && useReview.getState().touch) {
+  if (!sound) {
     try {
-      const session = (navigator as Navigator & { audioSession?: { type: string } })
-        .audioSession;
+      const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
       if (session) session.type = 'playback';
     } catch {
       // Some mobile browsers expose a read-only audio session.
     }
+
   }
   try {
     sound ??= createMotor(new AudioContext());

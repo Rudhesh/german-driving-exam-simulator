@@ -17,6 +17,7 @@ import { useReview } from '@/hud/reviewClock';
 import { CockpitReadout, DrivingHud } from '@/hud/DrivingHud';
 import { CockpitIcon, MobileDrivingControls } from '@/hud/MobileDrivingControls';
 import { views, type View } from '@/scene/cameras';
+import { useProgress } from '@react-three/drei';
 import { useSignalControls } from '@/vehicle/signals';
 import dynamic from 'next/dynamic';
 import { useDriverInput, type Gear } from '@/vehicle/controls';
@@ -62,6 +63,40 @@ function LoadError() {
         >
           {t('Reload scene')}
         </button>
+      </div>
+    </div>
+  );
+}
+function LoadingOverlay() {
+  const t = useText();
+  const { progress } = useProgress();
+  const percent = Math.round(progress);
+  return (
+    <div
+      role="status"
+      className="absolute inset-0 z-10 grid place-items-center bg-sky-100"
+    >
+      <div className="flex flex-col items-center gap-3 px-6 text-center">
+        <h2 className="text-3xl font-bold text-slate-900">Fahrstadt</h2>
+        <p className="font-semibold text-slate-700">{t('Loading the road…')}</p>
+        <div
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+          aria-label={t('Loading the road…')}
+          className="h-2.5 w-64 max-w-[70vw] overflow-hidden rounded-full bg-slate-300"
+        >
+          {progress > 0 ? (
+            <div
+              className="h-full rounded-full bg-slate-900 transition-[width] duration-300 ease-out"
+              style={{ width: `${percent}%` }}
+            />
+          ) : (
+            <div className="h-full w-2/5 animate-pulse rounded-full bg-slate-900" />
+          )}
+        </div>
+        <p className="text-sm font-semibold text-slate-500">{percent}%</p>
       </div>
     </div>
   );
@@ -146,7 +181,14 @@ export default function Home() {
     if (note) timer.current = window.setTimeout(() => setMessage(''), 2000);
   }, []);
   const onReady = useCallback(() => setReady(true), []);
-  if (!network || !geometry) return failed ? <LoadError /> : <p>Loading Fahrstadt…</p>;
+  if (!network || !geometry)
+    return failed ? (
+      <LoadError />
+    ) : (
+      <p className="grid h-dvh place-items-center bg-sky-100 font-semibold text-slate-900">
+        Loading Fahrstadt…
+      </p>
+    );
   const atlas = open && (
     <FahrstadtAtlas
       network={network}
@@ -155,6 +197,16 @@ export default function Home() {
         useWorld.setState({ open: false, hasDriven: true });
         useReview.setState({ open: false });
         startDrive(i >= 0);
+        try {
+          const synth = window.speechSynthesis;
+          if (synth) {
+            const unlock = new SpeechSynthesisUtterance('');
+            unlock.volume = 0;
+            synth.speak(unlock);
+          }
+        } catch {
+          /* Voice stays text-only on this browser. */
+        }
         if (i >= 0) {
           useWorld.setState({ mockExam: i === 13 });
           if (i === 13) i = 0;
@@ -175,14 +227,7 @@ export default function Home() {
     >
       {atlas}
       <SceneBoundary>
-        {!ready && (
-          <div
-            role="status"
-            className="absolute inset-0 grid place-items-center font-semibold"
-          >
-            {t('Loading the road…')}
-          </div>
-        )}
+        {!ready && <LoadingOverlay />}
         <RoadScene
           geometry={geometry}
           view={showing}

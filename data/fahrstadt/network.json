@@ -20,7 +20,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         },
@@ -35,7 +35,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         }
@@ -61,7 +61,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -76,7 +76,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -102,7 +102,7 @@
             "type": "none"
           },
           "hasTrafficSignals": true,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         },
@@ -117,7 +117,7 @@
             "type": "none"
           },
           "hasTrafficSignals": true,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         },
@@ -132,7 +132,7 @@
             "type": "none"
           },
           "hasTrafficSignals": true,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         },
@@ -147,7 +147,7 @@
             "type": "none"
           },
           "hasTrafficSignals": true,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         }
@@ -173,7 +173,7 @@
             "type": "none"
           },
           "hasTrafficSignals": true,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         },
@@ -188,7 +188,7 @@
             "type": "none"
           },
           "hasTrafficSignals": true,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         },
@@ -203,7 +203,7 @@
             "type": "none"
           },
           "hasTrafficSignals": true,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         },
@@ -218,7 +218,7 @@
             "type": "none"
           },
           "hasTrafficSignals": true,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": true
         }
@@ -356,7 +356,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -371,7 +371,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -386,7 +386,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -401,7 +401,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrt gew\u00e4hren",
+          "priorityRule": "Vorfahrt gewähren",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -442,7 +442,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -457,7 +457,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -472,7 +472,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrt gew\u00e4hren",
+          "priorityRule": "Vorfahrt gewähren",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -487,7 +487,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -584,7 +584,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -599,7 +599,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -614,7 +614,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrt gew\u00e4hren",
+          "priorityRule": "Vorfahrt gewähren",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -726,7 +726,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -741,7 +741,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -756,7 +756,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrt gew\u00e4hren",
+          "priorityRule": "Vorfahrt gewähren",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -782,7 +782,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -797,7 +797,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -823,7 +823,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -838,7 +838,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -853,7 +853,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -879,7 +879,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -894,7 +894,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -909,7 +909,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -935,7 +935,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -950,7 +950,22 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "K-R3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -976,7 +991,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "Radfahrstreifen",
           "hasCrosswalk": false
         },
@@ -991,8 +1006,23 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "Radfahrstreifen",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "L-W2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
           "hasCrosswalk": false
         }
       ]
@@ -1017,7 +1047,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -1032,7 +1062,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -1058,7 +1088,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -1073,7 +1103,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -1099,7 +1129,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -1114,7 +1144,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -1140,7 +1170,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -1155,7 +1185,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -1464,6 +1494,21 @@
           "priorityRule": "Rechts vor links",
           "bikeLaneType": "none",
           "hasCrosswalk": false
+        },
+        {
+          "road": "C2south-R0",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
         }
       ]
     },
@@ -1569,7 +1614,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -1584,7 +1629,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -1610,7 +1655,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         },
@@ -1625,7 +1670,7 @@
             "type": "none"
           },
           "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstra\u00dfe",
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -1711,6 +1756,693 @@
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
+      ]
+    },
+    {
+      "id": "W0",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "W0-R0",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "W0-W1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        652,
+        540
+      ]
+    },
+    {
+      "id": "R0",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "W0-R0",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R0-V0",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R0-R1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "C2south-R0",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        780,
+        540
+      ]
+    },
+    {
+      "id": "V0",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "R0-V0",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "V0-V1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        903,
+        540
+      ]
+    },
+    {
+      "id": "W1",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "W1-R1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "W0-W1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "W1-W2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        646,
+        635
+      ]
+    },
+    {
+      "id": "R1",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "W1-R1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R1-V1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R0-R1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R1-R2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        780,
+        635
+      ]
+    },
+    {
+      "id": "V1",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "R1-V1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "V0-V1",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "V1-V2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        910,
+        635
+      ]
+    },
+    {
+      "id": "W2",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "W2-R2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "W1-W2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "W2-W3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "L-W2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        640,
+        740
+      ]
+    },
+    {
+      "id": "R2",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "W2-R2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R2-V2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R1-R2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R2-R3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        780,
+        740
+      ]
+    },
+    {
+      "id": "V2",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "R2-V2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "V1-V2",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "V2-V3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        917,
+        740
+      ]
+    },
+    {
+      "id": "W3",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "W3-R3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "W2-W3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        634,
+        850
+      ]
+    },
+    {
+      "id": "R3",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "W3-R3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R3-V3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "R2-R3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "K-R3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        780,
+        850
+      ]
+    },
+    {
+      "id": "V3",
+      "place": "Rosenhöhe",
+      "kind": "ordinary",
+      "approaches": [
+        {
+          "road": "R3-V3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "V2-V3",
+          "lanesPerDirection": 1,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        }
+      ],
+      "position": [
+        924,
+        850
       ]
     }
   ],
@@ -2931,6 +3663,546 @@
       "laneWidth": 2.75,
       "kind": "local",
       "oneWay": false
+    },
+    {
+      "id": "W0-R0",
+      "from": "W0",
+      "to": "R0",
+      "spline": [
+        [
+          652,
+          540
+        ],
+        [
+          694.6667,
+          540.0
+        ],
+        [
+          737.3333,
+          540.0
+        ],
+        [
+          780,
+          540
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "R0-V0",
+      "from": "R0",
+      "to": "V0",
+      "spline": [
+        [
+          780,
+          540
+        ],
+        [
+          821.0,
+          540.0
+        ],
+        [
+          862.0,
+          540.0
+        ],
+        [
+          903,
+          540
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "W1-R1",
+      "from": "W1",
+      "to": "R1",
+      "spline": [
+        [
+          646,
+          635
+        ],
+        [
+          690.6667,
+          635.0
+        ],
+        [
+          735.3333,
+          635.0
+        ],
+        [
+          780,
+          635
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "R1-V1",
+      "from": "R1",
+      "to": "V1",
+      "spline": [
+        [
+          780,
+          635
+        ],
+        [
+          823.3333,
+          635.0
+        ],
+        [
+          866.6667,
+          635.0
+        ],
+        [
+          910,
+          635
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "W0-W1",
+      "from": "W0",
+      "to": "W1",
+      "spline": [
+        [
+          652,
+          540
+        ],
+        [
+          650.0,
+          571.6667
+        ],
+        [
+          648.0,
+          603.3333
+        ],
+        [
+          646,
+          635
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.6,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "R0-R1",
+      "from": "R0",
+      "to": "R1",
+      "spline": [
+        [
+          780,
+          540
+        ],
+        [
+          780.0,
+          571.6667
+        ],
+        [
+          780.0,
+          603.3333
+        ],
+        [
+          780,
+          635
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "V0-V1",
+      "from": "V0",
+      "to": "V1",
+      "spline": [
+        [
+          903,
+          540
+        ],
+        [
+          905.3333,
+          571.6667
+        ],
+        [
+          907.6667,
+          603.3333
+        ],
+        [
+          910,
+          635
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "W2-R2",
+      "from": "W2",
+      "to": "R2",
+      "spline": [
+        [
+          640,
+          740
+        ],
+        [
+          686.6667,
+          740.0
+        ],
+        [
+          733.3333,
+          740.0
+        ],
+        [
+          780,
+          740
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "R2-V2",
+      "from": "R2",
+      "to": "V2",
+      "spline": [
+        [
+          780,
+          740
+        ],
+        [
+          825.6667,
+          740.0
+        ],
+        [
+          871.3333,
+          740.0
+        ],
+        [
+          917,
+          740
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "W1-W2",
+      "from": "W1",
+      "to": "W2",
+      "spline": [
+        [
+          646,
+          635
+        ],
+        [
+          644.0,
+          670.0
+        ],
+        [
+          642.0,
+          705.0
+        ],
+        [
+          640,
+          740
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.6,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "R1-R2",
+      "from": "R1",
+      "to": "R2",
+      "spline": [
+        [
+          780,
+          635
+        ],
+        [
+          780.0,
+          670.0
+        ],
+        [
+          780.0,
+          705.0
+        ],
+        [
+          780,
+          740
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "V1-V2",
+      "from": "V1",
+      "to": "V2",
+      "spline": [
+        [
+          910,
+          635
+        ],
+        [
+          912.3333,
+          670.0
+        ],
+        [
+          914.6667,
+          705.0
+        ],
+        [
+          917,
+          740
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "W3-R3",
+      "from": "W3",
+      "to": "R3",
+      "spline": [
+        [
+          634,
+          850
+        ],
+        [
+          682.6667,
+          850.0
+        ],
+        [
+          731.3333,
+          850.0
+        ],
+        [
+          780,
+          850
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "R3-V3",
+      "from": "R3",
+      "to": "V3",
+      "spline": [
+        [
+          780,
+          850
+        ],
+        [
+          828.0,
+          850.0
+        ],
+        [
+          876.0,
+          850.0
+        ],
+        [
+          924,
+          850
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "W2-W3",
+      "from": "W2",
+      "to": "W3",
+      "spline": [
+        [
+          640,
+          740
+        ],
+        [
+          638.0,
+          776.6667
+        ],
+        [
+          636.0,
+          813.3333
+        ],
+        [
+          634,
+          850
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.6,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "R2-R3",
+      "from": "R2",
+      "to": "R3",
+      "spline": [
+        [
+          780,
+          740
+        ],
+        [
+          780.0,
+          776.6667
+        ],
+        [
+          780.0,
+          813.3333
+        ],
+        [
+          780,
+          850
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "V2-V3",
+      "from": "V2",
+      "to": "V3",
+      "spline": [
+        [
+          917,
+          740
+        ],
+        [
+          919.3333,
+          776.6667
+        ],
+        [
+          921.6667,
+          813.3333
+        ],
+        [
+          924,
+          850
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "C2south-R0",
+      "from": "C2south",
+      "to": "R0",
+      "spline": [
+        [
+          780,
+          380
+        ],
+        [
+          780.0,
+          433.3333
+        ],
+        [
+          780.0,
+          486.6667
+        ],
+        [
+          780,
+          540
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "L-W2",
+      "from": "L",
+      "to": "W2",
+      "spline": [
+        [
+          0,
+          950
+        ],
+        [
+          170,
+          950
+        ],
+        [
+          450,
+          740
+        ],
+        [
+          640,
+          740
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
+    },
+    {
+      "id": "K-R3",
+      "from": "K",
+      "to": "R3",
+      "spline": [
+        [
+          700,
+          1450
+        ],
+        [
+          745,
+          1200
+        ],
+        [
+          780,
+          1100
+        ],
+        [
+          780,
+          850
+        ]
+      ],
+      "lanesPerDirection": 1,
+      "laneWidth": 2.8,
+      "kind": "local",
+      "oneWay": false
     }
   ],
   "mainLoop": [
@@ -3019,6 +4291,86 @@
     [
       "H",
       "Hside"
+    ],
+    [
+      "W0",
+      "R0"
+    ],
+    [
+      "R0",
+      "V0"
+    ],
+    [
+      "W1",
+      "R1"
+    ],
+    [
+      "R1",
+      "V1"
+    ],
+    [
+      "W0",
+      "W1"
+    ],
+    [
+      "R0",
+      "R1"
+    ],
+    [
+      "V0",
+      "V1"
+    ],
+    [
+      "W2",
+      "R2"
+    ],
+    [
+      "R2",
+      "V2"
+    ],
+    [
+      "W1",
+      "W2"
+    ],
+    [
+      "R1",
+      "R2"
+    ],
+    [
+      "V1",
+      "V2"
+    ],
+    [
+      "W3",
+      "R3"
+    ],
+    [
+      "R3",
+      "V3"
+    ],
+    [
+      "W2",
+      "W3"
+    ],
+    [
+      "R2",
+      "R3"
+    ],
+    [
+      "V2",
+      "V3"
+    ],
+    [
+      "C2south",
+      "R0"
+    ],
+    [
+      "L",
+      "W2"
+    ],
+    [
+      "K",
+      "R3"
     ]
   ]
 }

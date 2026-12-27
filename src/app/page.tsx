@@ -234,8 +234,8 @@ export default function Home() {
                 Fahrstadt · Map / Karte
               </button>
               {ready && (
-                <div className="pointer-events-auto flex items-center gap-2">
-                  <Horn />
+                <div className="mobile-camera-tools pointer-events-auto flex items-center gap-2">
+                  <Horn icon={touch ? <CockpitIcon name="horn" /> : undefined} />
                   <button
                     type="button"
                     aria-label={t('Change camera, current view') + ' ' + t(view)}
@@ -246,6 +246,7 @@ export default function Home() {
                     <kbd className="rounded border border-white/30 bg-white/10 px-1.5 py-0.5 text-xs">
                       C
                     </kbd>
+                    {touch && <CockpitIcon name="camera" />}
                     {t(view)}
                   </button>
                   <button
@@ -279,7 +280,7 @@ export default function Home() {
         </header>
         {ready && (
           <>
-            {touch && <Touch input={input} compact={compact} />}
+            {touch && <Touch input={input} />}
             {compact && <CockpitReadout gear={gear} />}
             {showing !== 'Driver' && <MiniMap network={network} />}
             <FahrstadtExaminer

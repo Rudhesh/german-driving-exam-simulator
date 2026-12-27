@@ -21,6 +21,7 @@ function IndicatorLamp({ side }: { side: Side }) {
       aria-pressed={active}
       aria-keyshortcuts={key}
       data-lit={lit}
+      data-mobile-indicator
       onClick={() => toggleSignal(side)}
       className="grid h-11 w-8 shrink-0 cursor-pointer place-items-center rounded-lg text-[#7993a6] hover:bg-white/10 data-[lit=true]:text-[#69edc4] sm:w-10"
     >

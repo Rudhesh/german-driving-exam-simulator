@@ -26,13 +26,7 @@ export function useTouchLayout() {
   return touch;
 }
 
-export function Touch({
-  input,
-  compact = false,
-}: {
-  input: RefObject<DriverInput>;
-  compact?: boolean;
-}) {
+export function Touch({ input }: { input: RefObject<DriverInput> }) {
   const t = useText();
   const portrait = useReview((s) => s.portrait);
   const pad = useRef<ReturnType<typeof touchInput> | null>(null);
@@ -109,7 +103,7 @@ export function Touch({
               className={i ? 'rotate-180' : ''}
             >
               <path
-                d={compact ? 'M19 5 9 15l10 10' : 'M25 15H5m9-9-9 9 9 9'}
+                d="M19 5 9 15l10 10"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="4"
@@ -135,9 +129,9 @@ export function Touch({
                   height="20"
                   rx="4"
                 />
-                <path d={compact && i === 2 ? 'M6 9h18M6 15h18' : 'M13 6v12m4-12v12'} />
+                <path d={i === 2 ? 'M6 9h18M6 15h18' : 'M13 6v12m4-12v12'} />
               </svg>
-              {t(i === 2 ? 'Brake' : compact ? 'Accel.' : 'Gas')}
+              {t(i === 2 ? 'Brake' : 'Accel.')}
             </>
           )}
         </button>

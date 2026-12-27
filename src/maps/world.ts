@@ -1,3 +1,4 @@
+import type {TurnKey} from '../rules/turning';
 import district from './data/residential.json';
 import { parkingMode, parkingSpawn } from './parking';
 import type { Sample } from '../rules/redLight';
@@ -28,6 +29,7 @@ export const useWorld = create(() => ({
   x: 0,
   z: 0,
   decisions:{} as Record<number,import('../rules/residential').Decision>,
+  turn:"find" as TurnKey,turnError:null as TurnKey|null,
   retry:0,
   faults: 0,
   voice: true,
@@ -55,6 +57,7 @@ export function restart() {
       },
       rotation: { x: 0, y: -Math.SQRT1_2, z: 0, w: Math.SQRT1_2 },
     };
+  if(network&&start===14)return {position:{x:district.axis-1.4,y:.62,z:district.bay[1]-34},rotation:{x:0,y:1,z:0,w:0}};
   if(network&&(start===7||start===15))return {position:{x:district.axis-1.4,y:.62,z:start===7?district.bounds[1]-35:district.rows[useWorld.getState().retry]-48},rotation:{x:0,y:1,z:0,w:0}};
   if (network && start === 10)
     return {

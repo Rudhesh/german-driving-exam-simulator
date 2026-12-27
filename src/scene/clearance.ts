@@ -1,3 +1,4 @@
+import district from '../maps/data/residential.json' with { type: 'json' };
 import type { RoadGeometry } from './FahrstadtSurfaces';
 import type { Environment } from './FahrstadtEnvironment';
 
@@ -18,6 +19,17 @@ export function clearance(g: RoadGeometry, env: Environment, entrance: number[])
   function box(l: number, t: number, r: number, b: number) {
     index(l, t, r, b, (x, z, d) => x + d >= l && x - d <= r && z + d >= t && z - d <= b);
   }
+  for (const [x, z, f] of district.plots)
+    box(x - 12, z + f * 16 - 11, x + 12, z + f * 16 + 11);
+  for (const [x, z, f] of district.sidePlots)
+    box(x + f * 16 - 11, z - 12, x + f * 16 + 11, z + 12);
+  box(844, 643, 867, 666);
+  for (const [x, z] of [
+    [780, 475],
+    [584, 745],
+    [779, 921],
+  ])
+    box(x - 8, z - 8, x + 8, z + 8);
   for (const p of [...env.parking, ...env.stops])
     box(p.x - p.w / 2, p.z - p.d / 2, p.x + p.w / 2, p.z + p.d / 2);
   const [left, start, right, end] = entrance;

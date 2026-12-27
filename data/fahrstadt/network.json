@@ -2451,21 +2451,6 @@
       "kind": "ordinary",
       "approaches": [
         {
-          "road": "Jmerge-P",
-          "lanesPerDirection": 2,
-          "leftTurnPocketLength": 0,
-          "rightTurnFlareLength": 0,
-          "medianIsland": {
-            "enabled": false,
-            "width": 0,
-            "type": "none"
-          },
-          "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstraße",
-          "bikeLaneType": "none",
-          "hasCrosswalk": false
-        },
-        {
           "road": "Ost-Jmerge",
           "lanesPerDirection": 2,
           "leftTurnPocketLength": 0,
@@ -2477,6 +2462,21 @@
           },
           "hasTrafficSignals": false,
           "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "Jmerge-P",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -2492,21 +2492,6 @@
       "kind": "ordinary",
       "approaches": [
         {
-          "road": "P-Jexit",
-          "lanesPerDirection": 2,
-          "leftTurnPocketLength": 0,
-          "rightTurnFlareLength": 0,
-          "medianIsland": {
-            "enabled": false,
-            "width": 0,
-            "type": "none"
-          },
-          "hasTrafficSignals": false,
-          "priorityRule": "Vorfahrtstraße",
-          "bikeLaneType": "none",
-          "hasCrosswalk": false
-        },
-        {
           "road": "Jexit-West",
           "lanesPerDirection": 2,
           "leftTurnPocketLength": 0,
@@ -2518,6 +2503,21 @@
           },
           "hasTrafficSignals": false,
           "priorityRule": "Rechts vor links",
+          "bikeLaneType": "none",
+          "hasCrosswalk": false
+        },
+        {
+          "road": "P-Jexit",
+          "lanesPerDirection": 2,
+          "leftTurnPocketLength": 0,
+          "rightTurnFlareLength": 0,
+          "medianIsland": {
+            "enabled": false,
+            "width": 0,
+            "type": "none"
+          },
+          "hasTrafficSignals": false,
+          "priorityRule": "Vorfahrtstraße",
           "bikeLaneType": "none",
           "hasCrosswalk": false
         }
@@ -4296,8 +4296,8 @@
           1450
         ],
         [
-          1098.96759,
-          1524.19225
+          1101.77178,
+          1534.82881
         ],
         [
           1124.46019,
@@ -4327,8 +4327,8 @@
           1172.8342
         ],
         [
-          2798.48315,
-          1076.13815
+          2801.28733,
+          1086.77471
         ],
         [
           2500,
@@ -4507,14 +4507,6 @@
       "Jexit",
       "West",
       "P",
-      "Ost",
-      "Jmerge"
-    ],
-    [
-      "Jexit",
-      "West"
-    ],
-    [
       "Ost",
       "Jmerge"
     ]

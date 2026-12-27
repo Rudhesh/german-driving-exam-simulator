@@ -67,9 +67,15 @@ function pose(p: ReturnType<typeof path>, distance: number) {
 }
 export function FahrstadtTraffic() {
   const routes = useMapData<Route[]>('traffic');
-  const districtRoutes=useMapData<Route[]>('district-traffic')
-  const training=useWorld(s=>s.start===7||s.start===15||s.mockExam)
-  const districts=useMemo(()=>training?districtRoutes.filter(r=>!r.sections.some(s=>s.road==='R0-R1')):districtRoutes,[training,districtRoutes])
+  const districtRoutes = useMapData<Route[]>('district-traffic');
+  const training = useWorld((s) => s.start === 7 || s.start === 15 || s.mockExam);
+  const districts = useMemo(
+    () =>
+      training
+        ? districtRoutes.filter((r) => !r.sections.some((s) => s.road === 'R0-R1'))
+        : districtRoutes,
+    [training, districtRoutes],
+  );
   const shuttles = useMapData<Route[]>('cross-town');
   const lessons = useMapData<PrioritySite[]>('priority-traffic');
   const { plans } = useMapData<{ plans: Record<string, SignalPlan> }>('infrastructure');
@@ -218,6 +224,9 @@ function Fleet({
       carPositions.set(key, { ...p, road: r.id, speedMps: stopped ? 0 : r.speed });
     });
     const roadUsers = [
+      ...Array.from(carPositions.entries())
+        .filter(([id]) => id < 0)
+        .map(([, pose]) => pose),
       ...ringPositions,
       ...pedestrianPositions.values(),
       ...cyclistPositions.values(),
@@ -331,13 +340,23 @@ function Fleet({
             Math.hypot(o.x - exit[0], o.z - exit[1]) < 5.5 &&
             Math.cos(o.yaw - pose(s.turn, s.turn.length).yaw) > 0.6,
         );
-      const fromRight=s.priority==='Rechts vor links'&&!c.turning&&remaining<15&&roadUsers.some(other=>{
- const {x,z,yaw}=positions[i]
- const dx=other.x-x,dz=other.z-z
- const right=dx*Math.cos(yaw)-dz*Math.sin(yaw)
- return right>3&&right<19&&Math.abs(-dx*Math.sin(yaw)-dz*Math.cos(yaw)-remaining-10)<3
- })
-      const blocked = fromRight||
+      const fromRight =
+        s.priority === 'Rechts vor links' &&
+        !c.turning &&
+        remaining < 15 &&
+        roadUsers.some((other) => {
+          const { x, z, yaw } = positions[i];
+          const dx = other.x - x,
+            dz = other.z - z;
+          const right = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+          return (
+            right > 3 &&
+            right < 19 &&
+            Math.abs(-dx * Math.sin(yaw) - dz * Math.cos(yaw) - remaining - 10) < 3
+          );
+        });
+      const blocked =
+        fromRight ||
         exitBusy ||
         terminal ||
         yielding ||

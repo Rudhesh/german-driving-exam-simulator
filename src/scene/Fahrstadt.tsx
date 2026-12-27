@@ -1,5 +1,5 @@
-import {ThroughTraffic} from './ThroughTraffic';
-import {PracticeTraffic} from './PracticeTraffic';
+import { ThroughTraffic } from './ThroughTraffic';
+import { PracticeTraffic } from './PracticeTraffic';
 import { PracticeParking } from './PracticeParking';
 import { TownRailway } from './Railway';
 import { useWorld } from '@/maps/world';
@@ -34,7 +34,9 @@ export function Fahrstadt({ data }: { data: RoadGeometry }) {
       <TownRailway />
       <FahrstadtEnvironment roads={data} physics />
       <group key={epoch}>
-        <FahrstadtTraffic /><PracticeTraffic/><ThroughTraffic/>
+        <FahrstadtTraffic />
+        <PracticeTraffic />
+        <ThroughTraffic />
         <FahrstadtCyclists />
         <FahrstadtPedestrians />
       </group>

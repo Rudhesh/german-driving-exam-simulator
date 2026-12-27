@@ -45,6 +45,7 @@ for i,z in enumerate(rows):
             if (i,side,x) in [(1,1,842),(1,1,871)]: continue
             plots.append([x,z,side,(len(plots)+i)%7,rng.randrange(12)])
 district['plots']=plots
+district['sidePlots']=[[780,z,d,idx%7,idx+1] for idx,(z,d) in enumerate([(586,-1),(589,1),(687,-1),(687,1),(797,1)])]
 info=read(root/'infrastructure.json')
 signs=[s for s in info['signs'] if not s['code'].startswith('274.') and s['code'] not in ['330.1','330.2','448']]
 for k,(x,z,angle) in enumerate([(780,475,math.pi),(584,745.25,-1.37),(779,921,0)]):
@@ -77,11 +78,12 @@ for key,a,b,lo,hi in [('Jmerge-P','P','Ost',length/2,0),('P-Jexit','West','P',le
     reshape(key,a,b,[at((2*lo+hi)/3,17.5),at((lo+2*hi)/3,17.5)],3.5)
     for name in [a,b]:
         nodes[name]['approaches'].append({**nodes['Jmerge']['approaches'][1],'road':key})
-n['branches']=[b for b in n['branches'] if 'P' not in b]
+n['branches']=[b for b in n['branches'] if 'P' not in b and 'West' not in b and 'Ost' not in b]
 n['branches'].append(['Jexit','West','P','Ost','Jmerge'])
 for a,b,s,d in [('Jexit','West',length,1),('Ost','Jmerge',0,-1)]:
     key=road(a,b,[at(s+d*310,-5 if d>0 else 95),at(s+d*310,95 if d>0 else -5)],3.5)
     r=next(r for r in n['roads'] if r['id']==key)
+    r['spline']=[nodes[a]['position'],at(s+d*310,6 if d>0 else 95),at(s+d*310,95 if d>0 else 6),nodes[b]['position']]
     r.update(kind='motorway',oneWay=True,lanesPerDirection=2)
     for name in [a,b]:
         for approach in nodes[name]['approaches']:

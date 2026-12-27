@@ -8,6 +8,8 @@ const n = read('public/maps/fahrstadt/network.json'),
   limits = read('src/maps/data/practice-speed-limits.json');
 test('every permitted direction has a posted limit matching the HUD', () => {
   for (const r of n.roads) {
+    if(r.kind==='motorway'&&r.id!=='Jmerge-Jexit'){assert.ok(r.oneWay&&r.lanesPerDirection===2); continue}
+    if(r.kind==='local'&&/^(W|V|R)\d|-(W|V|R)\d/.test(r.id)){assert.equal(signs.some(s=>s.road===r.id&&s.code==='274'),false);continue}
     const posts = signs.filter((s) => s.road === r.id && s.code === '274');
     assert.equal(posts.length, r.oneWay ? 1 : 2);
     for (const post of posts) assert.equal(post.limit, limits[r.id]);

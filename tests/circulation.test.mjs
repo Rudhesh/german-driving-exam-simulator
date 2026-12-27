@@ -37,7 +37,9 @@ for (const r of circles) {
 test('local loops and through routes are connected and respect one-way roads', () => {
   const n = read('network');
   const loops = [...read('traffic'), ...read('district-traffic')];
-  assert.equal(loops.length, 10);
+  assert.equal(loops.length, 13);
+  for (const id of ['C2south-R0', 'L-W2', 'K-R3'])
+    assert.ok(loops.some(r => r.sections.some(s => s.road === id)), id);
   for (const route of [...loops, ...read('cross-town')]) {
     assert.deepEqual(route.warnings, []);
     route.sections.forEach((s, i) => {

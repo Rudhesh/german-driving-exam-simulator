@@ -21,6 +21,12 @@ def generate(network):
         for i in range(101):
             t=i/100; s=1-t
             samples.append(tuple(s**3*p[0][j]+3*s*s*t*p[1][j]+3*s*t*t*p[2][j]+t**3*p[3][j] for j in range(2)))
+        if r['id'] in ('Jexit-West','Ost-Jmerge'):
+            # Portal roads join the through carriageway, while the training
+            # graph references the outermost lane at each interchange.
+            m=json.loads((ROOT/'src/maps/data/motorway.json').read_text())
+            u,v=m['u']
+            samples=[(x+v*m['main']*t**3,z-u*m['main']*t**3) for i,(x,z) in enumerate(samples) for t in [(i if r['id']=='Ost-Jmerge' else 100-i)/100]]
         line=LineString(samples); length=line.length
         for n in (a,b):
             ap=next(x for x in n['approaches'] if x['road']==r['id'])
@@ -91,6 +97,8 @@ def generate(network):
         bay=box(*district['bay'])
         walks.append(bay.buffer(1.8))
         surfaces.append(bay)
+        for x,z,d,_a,_b in district['sidePlots']:
+            surfaces.append(box(min(x,x+9*d),z+5.5,max(x,x+9*d),z+9.5))
         for x,z,d,_a,_b in district['plots']:
             surfaces.append(box(x+5.5,min(z,z+9*d),x+9.5,max(z,z+9*d)))
     asphalt=unary_union(surfaces).buffer(1.2).buffer(-1.2)

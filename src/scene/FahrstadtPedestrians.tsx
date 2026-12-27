@@ -26,13 +26,21 @@ type Route = {
   kind: string;
 };
 type Data = { routes: Route[]; bus: { x: number; z: number; w: number; d: number } };
-const neighbours:Route={id:'rosen',kind:'waiting',trigger:24,points:[[776.4,777],[783.6,777]]}
+const neighbours: Route = {
+  id: 'rosen',
+  kind: 'waiting',
+  trigger: 24,
+  points: [
+    [776.4, 777],
+    [783.6, 777],
+  ],
+};
 export function FahrstadtPedestrians() {
   const data = useMapData<Data>('pedestrians');
   const b = data.bus;
   return (
     <>
-      <Crowd route={neighbours}/>
+      <Crowd route={neighbours} />
       {data.routes.map((r) => (
         <Crowd key={r.id} route={r} />
       ))}

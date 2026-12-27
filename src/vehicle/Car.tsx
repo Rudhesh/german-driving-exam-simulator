@@ -1,8 +1,8 @@
-import {newMotor,motorway,project} from '@/rules/motorway';
-import {newTurn,turning} from '@/rules/turning';
-import {assess} from './observation';
-import {carPositions,cyclistPositions} from '@/scene/cyclistPositions';
-import {pedestrianPositions} from '@/scene/pedestrianPositions';
+import { newMotor, motorway, project } from '@/rules/motorway';
+import { newTurn, turning } from '@/rules/turning';
+import { assess } from './observation';
+import { carPositions, cyclistPositions } from '@/scene/cyclistPositions';
+import { pedestrianPositions } from '@/scene/pedestrianPositions';
 import { inDriveway } from '@/rules/examReview';
 import { inLot } from '@/maps/parking';
 import {
@@ -104,8 +104,8 @@ export function Car({
   const resetEpoch = useRef(0);
   const crossing = useRef(initialCrossing());
   const session = useRef<ReturnType<typeof beginParking> | null>(null);
-  const motor=useRef(newMotor());
-  const turn=useRef(newTurn());
+  const motor = useRef(newMotor());
+  const turn = useRef(newTurn());
   const ticks = useRef(0);
   const sun = useRef<DirectionalLight>(null);
 
@@ -133,7 +133,11 @@ export function Car({
       restart(),
     );
     if (resetting) {
-      resetEpoch.current++;motor.current=newMotor();useWorld.setState({motor:'join',motorIssues:[]});turn.current=newTurn();useWorld.setState({decisions:{},turn:"find",turnError:null});
+      resetEpoch.current++;
+      motor.current = newMotor();
+      useWorld.setState({ motor: 'join', motorIssues: [] });
+      turn.current = newTurn();
+      useWorld.setState({ decisions: {}, turn: 'find', turnError: null });
       ticks.current = 0;
       resetLooks();
       const mode = parkingMode(useWorld.getState().start);
@@ -158,25 +162,77 @@ export function Car({
           drivingNow(),
         )
       : null;
-    const worldState=useWorld.getState()
-    if((worldState.start===5||worldState.mockExam)&&z>1000&&x>1100){
- const history=useObservation.getState().history, time=drivingNow()
- const pos=project(x,z)
- let front=Infinity,back=Infinity
- for(const c of carPositions.values()){
- const q=project(c.x,c.z)
- if(Math.abs(q.t-(pos.t>5.25?7:3.5))>1.6)continue
- if(q.s>pos.s)front=Math.min(front,q.s-pos.s);else back=Math.min(back,pos.s-q.s)
- }
- motorway(motor.current,{x,z,speed:Math.hypot(v.x,v.z),side:useSignal.getState().side,left:assess('left',history,time)==='Checks complete',right:assess('right',history,time)==='Checks complete',front,back},step)
- if(worldState.motor!==motor.current.phase||worldState.motorIssues.length!==motor.current.issues.length)useWorld.setState({motor:motor.current.phase,motorIssues:[...motor.current.issues]})
- }
-    if(worldState.start===14||worldState.mockExam){
-      const history=useObservation.getState().history, time=drivingNow()
-      const near=(p:{x:number;z:number})=>Math.hypot(x-p.x,z-p.z)<6
-      const danger=z>749&&z<830&&[...carPositions.values(),...pedestrianPositions.values(),...cyclistPositions.values()].some(near)
-      turning(turn.current,{x,z,yaw,speed:Math.hypot(v.x,v.z),reverse:state.current.gear==='R',signal:useSignal.getState().side==='right',checked:assess('reverse',history,time)==='Checks complete',rechecked:(history.shoulderLeft??0)>turn.current.checkedAt&&(history.left??0)>turn.current.checkedAt,danger,time},step)
-      if(worldState.turn!==turn.current.phase||worldState.turnError!==turn.current.error)useWorld.setState({turn:turn.current.phase,turnError:turn.current.error})
+    const worldState = useWorld.getState();
+    if ((worldState.start === 5 || worldState.mockExam) && z > 1000 && x > 1100) {
+      const history = useObservation.getState().history,
+        time = drivingNow();
+      const pos = project(x, z);
+      let front = Infinity,
+        back = Infinity;
+      for (const c of carPositions.values()) {
+        const q = project(c.x, c.z);
+        if (Math.abs(q.t - (pos.t > 5.25 ? 7 : 3.5)) > 1.6) continue;
+        if (q.s > pos.s) front = Math.min(front, q.s - pos.s);
+        else back = Math.min(back, pos.s - q.s);
+      }
+      motorway(
+        motor.current,
+        {
+          x,
+          z,
+          speed: Math.hypot(v.x, v.z),
+          side: useSignal.getState().side,
+          left: assess('left', history, time) === 'Checks complete',
+          right: assess('right', history, time) === 'Checks complete',
+          front,
+          back,
+        },
+        step,
+      );
+      if (
+        worldState.motor !== motor.current.phase ||
+        worldState.motorIssues.length !== motor.current.issues.length
+      )
+        useWorld.setState({
+          motor: motor.current.phase,
+          motorIssues: [...motor.current.issues],
+        });
+    }
+    if (worldState.start === 14 || worldState.mockExam) {
+      const history = useObservation.getState().history,
+        time = drivingNow();
+      const near = (p: { x: number; z: number }) => Math.hypot(x - p.x, z - p.z) < 6;
+      const danger =
+        z > 749 &&
+        z < 830 &&
+        [
+          ...carPositions.values(),
+          ...pedestrianPositions.values(),
+          ...cyclistPositions.values(),
+        ].some(near);
+      turning(
+        turn.current,
+        {
+          x,
+          z,
+          yaw,
+          speed: Math.hypot(v.x, v.z),
+          reverse: state.current.gear === 'R',
+          signal: useSignal.getState().side === 'right',
+          checked: assess('reverse', history, time) === 'Checks complete',
+          rechecked:
+            (history.shoulderLeft ?? 0) > turn.current.checkedAt &&
+            (history.left ?? 0) > turn.current.checkedAt,
+          danger,
+          time,
+        },
+        step,
+      );
+      if (
+        worldState.turn !== turn.current.phase ||
+        worldState.turnError !== turn.current.error
+      )
+        useWorld.setState({ turn: turn.current.phase, turnError: turn.current.error });
     }
     const { early, stopped } = crossing.current;
     const rail = crossingStep(crossing.current, x, z, v.x, step);
@@ -344,7 +400,8 @@ export function Car({
             return;
           }
           if (!other.rigidBody?.isKinematic()) return;
- if(turn.current.phase!=='find'&&turn.current.phase!=='pass')turn.current.error??='hit';
+          if (turn.current.phase !== 'find' && turn.current.phase !== 'pass')
+            turn.current.error ??= 'hit';
           useWorld.setState({
             incident: {
               kind: 'collision',

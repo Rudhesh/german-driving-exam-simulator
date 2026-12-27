@@ -10,6 +10,14 @@ def generate_markings(network, asphalt):
     def add(key,shape):
         if not shape.is_empty: groups[key].append(shape.buffer(0))
     for r in network['roads']:
+        if r['id'] in ('Jexit-West','Ost-Jmerge'):
+            import json
+            from pathlib import Path
+            m=json.loads((Path(__file__).resolve().parents[1]/'src/maps/data/motorway.json').read_text())
+            u,v=m['u']; p=list(r['spline'])
+            i=0 if r['id']=='Jexit-West' else 3
+            x,z=p[i];p[i]=[x+v*m['main'],z-u*m['main']]
+            r={**r,'spline':p}
         if r['id'] in ['Jmerge-Jexit','Jmerge-P','P-Jexit']:
             import json
             from pathlib import Path

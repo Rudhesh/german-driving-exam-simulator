@@ -1,5 +1,9 @@
-import {Motorway} from './Motorway';
-import {Residential} from './Residential';
+import { useFrame } from '@react-three/fiber';
+import { useRef } from 'react';
+import district from '@/maps/data/residential.json';
+import motorway from '@/maps/data/motorway.json';
+import { Motorway } from './Motorway';
+import { Residential } from './Residential';
 import { useMapData } from '@/maps/startup';
 import { clearance } from './clearance';
 import { entrance } from '@/maps/data/parking.json';
@@ -38,14 +42,19 @@ type Instance = [number, number, number, number, number, number];
 export type GroupData = {
   items: Instance[];
   color: string;
-  shape?: 'gable'|'box' | 'roof' | 'tree' | 'trunk' | 'crown';
+  shape?: 'gable' | 'box' | 'roof' | 'tree' | 'trunk' | 'crown';
   texture?: string;
 };
 export function Painted(props: GroupData) {
   const map = useTownTexture(props.texture!);
   return <Batch {...props} map={map} />;
 }
-export function Batch({ items, color, shape = 'box', map }: GroupData & { map?: Texture }) {
+export function Batch({
+  items,
+  color,
+  shape = 'box',
+  map,
+}: GroupData & { map?: Texture }) {
   const mesh = useMemo(() => {
     const geometry =
       shape === 'roof'
@@ -57,11 +66,11 @@ export function Batch({ items, color, shape = 'box', map }: GroupData & { map?: 
             : shape === 'trunk'
               ? new CylinderGeometry(0.5, 0.5, 1, 6)
               : new BoxGeometry(1, 1, 1);
-    if(shape==='gable'){
-const pos=geometry.getAttribute('position')
-for(let i=0;i<pos.count;i++)if(pos.getY(i)>0)pos.setZ(i,0)
-geometry.computeVertexNormals()
-}
+    if (shape === 'gable') {
+      const pos = geometry.getAttribute('position');
+      for (let i = 0; i < pos.count; i++) if (pos.getY(i) > 0) pos.setZ(i, 0);
+      geometry.computeVertexNormals();
+    }
     if (shape === 'roof') geometry.rotateY(Math.PI / 4);
     const tiles = new Map<string, Instance[]>();
     for (const item of items) {
@@ -112,13 +121,30 @@ export function FahrstadtEnvironment({
   physics?: boolean;
   roads: RoadGeometry;
 }) {
+  const neighbourhood = useRef<Group>(null);
+  const interchange = useRef<Group>(null);
+  useFrame(({ camera }) => {
+    if (!physics) return;
+    const { x, z } = camera.position;
+    const padding = camera.far + 20;
+    const [west, north, east, south] = district.bounds;
+    if (neighbourhood.current)
+      neighbourhood.current.visible =
+        x >= west - padding &&
+        x <= east + padding &&
+        z >= north - padding &&
+        z <= south + padding;
+    if (interchange.current)
+      interchange.current.visible =
+        z >= motorway.origin[1] - padding &&
+        x >= motorway.origin[0] + motorway.u[0] * motorway.length - padding;
+  });
   const eco = usePreferences((s) => s.eco);
   const data = useMapData<Environment>('environment');
   useEffect(() => {
     useWorld.setState({ footprints: data.buildings });
   }, [data]);
   const batches = useMemo(() => {
-    if (!data) return [];
     const b = data.buildings.filter((v) => v.style !== 'market');
     const groups: GroupData[] = [];
     for (let i = 0; i < 6; i++)
@@ -207,11 +233,17 @@ export function FahrstadtEnvironment({
     });
     return groups;
   }, [data]);
-  const clear = useMemo(() => data && clearance(roads, data, entrance), [roads, data]);
-  if (!data || !clear) return null;
+  const clear = useMemo(() => clearance(roads, data, entrance), [roads, data]);
+
   return (
     <>
-      <MarketPark /><Motorway physics={physics}/><Residential physics={physics}/>
+      <MarketPark />
+      <group ref={interchange}>
+        <Motorway physics={physics} />
+      </group>
+      <group ref={neighbourhood}>
+        <Residential physics={physics} />
+      </group>
       <Verge clear={clear} data={data} />
       <FahrstadtVegetation clear={clear} physics={physics} />
       {batches.map((b, i) =>

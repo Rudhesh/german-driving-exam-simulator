@@ -1,7 +1,7 @@
 'use client';
 import { mapData, useMapData } from '@/maps/startup';
-import {usePreferences} from '@/hud/preferences'
-import {AdditiveBlending} from 'three'
+import { usePreferences } from '@/hud/preferences';
+import { AdditiveBlending } from 'three';
 import { useWorld } from '@/maps/world';
 import { useFrame, useLoader } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
@@ -40,18 +40,56 @@ const shapes: Record<string, string> = {
       .join('') +
     '</g>',
 };
-import { BufferGeometry, Float32BufferAttribute, TextureLoader, SRGBColorSpace, LinearMipmapLinearFilter } from 'three';
+import {
+  BufferGeometry,
+  Float32BufferAttribute,
+  TextureLoader,
+  SRGBColorSpace,
+  LinearMipmapLinearFilter,
+} from 'three';
 import { useMemo } from 'react';
 function signSource(code: string, limit?: number) {
   const shape =
     code === '274'
       ? `<circle cx="50" cy="50" r="44" stroke="#c51f30" stroke-width="10" fill="white"/><text x="50" y="65" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" textLength="${(limit ?? 0) > 99 ? 66 : 57}" lengthAdjust="spacingAndGlyphs" font-weight="bold" font-size="46">${limit}</text>`
       : shapes[code];
-  if(['330.1','330.2','448'].includes(code))return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100"><rect width="100" height="100" rx="6" fill="#07539c" stroke="white" stroke-width="5"/>'+(code==='448'?'<text x="50" y="75" fill="white" text-anchor="middle" font-family="Arial" font-size="18">Fahrstadt</text><path d="M30 50L66 18H42M66 18V44" fill="none" stroke="white" stroke-width="6"/>':'<path fill="white" d="M20 88L41 12H47L38 88M80 88L59 12H53L62 88M9 35H91V44H9Z"/>')+(code==='330.2'?'<path d="M4 96L96 4" stroke="red" stroke-width="7"/>':'')+'</svg>')
-  if(code.startsWith('274.')){
-    const end=code==='274.2';
-    const bars=end?Array.from({length:5},(_,i)=>'<path d="M'+(4+i*5)+' 112l76 -104" stroke="#333" stroke-width="2.4"/>').join(''):'';
-    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="640" viewBox="0 0 100 120"><rect x="1" y="1" width="98" height="118" rx="6" fill="white" stroke="black" stroke-width="2"/><circle cx="50" cy="45" r="36" fill="white" stroke="'+(end?'#aaa':'#cd1328')+'" stroke-width="8"/><g text-anchor="middle" font-family="Arial" font-weight="bold" fill="'+(end?'#888':'black')+'"><text x="50" y="61" font-size="46">30</text><text x="50" y="110" font-size="25">ZONE</text></g>'+bars+'</svg>');
+  if (['330.1', '330.2', '448'].includes(code))
+    return (
+      'data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100"><rect width="100" height="100" rx="6" fill="#07539c" stroke="white" stroke-width="5"/>' +
+          (code === '448'
+            ? '<text x="50" y="75" fill="white" text-anchor="middle" font-family="Arial" font-size="18">Fahrstadt</text><path d="M30 50L66 18H42M66 18V44" fill="none" stroke="white" stroke-width="6"/>'
+            : '<path fill="white" d="M20 88L41 12H47L38 88M80 88L59 12H53L62 88M9 35H91V44H9Z"/>') +
+          (code === '330.2'
+            ? '<path d="M4 96L96 4" stroke="red" stroke-width="7"/>'
+            : '') +
+          '</svg>',
+      )
+    );
+  if (code.startsWith('274.')) {
+    const end = code === '274.2';
+    const bars = end
+      ? Array.from(
+          { length: 5 },
+          (_, i) =>
+            '<path d="M' +
+            (4 + i * 5) +
+            ' 112l76 -104" stroke="#333" stroke-width="2.4"/>',
+        ).join('')
+      : '';
+    return (
+      'data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="640" viewBox="0 0 100 120"><rect x="1" y="1" width="98" height="118" rx="6" fill="white" stroke="black" stroke-width="2"/><circle cx="50" cy="45" r="36" fill="white" stroke="' +
+          (end ? '#aaa' : '#cd1328') +
+          '" stroke-width="8"/><g text-anchor="middle" font-family="Arial" font-weight="bold" fill="' +
+          (end ? '#888' : 'black') +
+          '"><text x="50" y="61" font-size="46">30</text><text x="50" y="110" font-size="25">ZONE</text></g>' +
+          bars +
+          '</svg>',
+      )
+    );
   }
   const wide = code === '220';
   const src =
@@ -88,7 +126,9 @@ function Sign({ code, height, limit }: { code: string; height: number; limit?: n
   return (
     <group position={[0, height, 0.065]}>
       <mesh position={[0, 0, 0.022]}>
-        <planeGeometry args={[scale, wide ? 0.54 : code.startsWith("274.") ? 1.2 : scale]} />
+        <planeGeometry
+          args={[scale, wide ? 0.54 : code.startsWith('274.') ? 1.2 : scale]}
+        />
         <meshBasicMaterial
           map={surface}
           alphaTest={0.45}
@@ -97,10 +137,16 @@ function Sign({ code, height, limit }: { code: string; height: number; limit?: n
         />
       </mesh>
       <mesh
-        rotation={wide || code.startsWith("274.") ? [0, 0, 0] : [Math.PI / 2, code === '206' ? Math.PI / 8 : 0, 0]}
+        rotation={
+          wide || code.startsWith('274.')
+            ? [0, 0, 0]
+            : [Math.PI / 2, code === '206' ? Math.PI / 8 : 0, 0]
+        }
         position={[0, triangle ? 0.115 : 0, 0]}
       >
-        {code.startsWith("274.") ? <boxGeometry args={[.98,1.2,.035]}/> : wide ? (
+        {code.startsWith('274.') ? (
+          <boxGeometry args={[0.98, 1.2, 0.035]} />
+        ) : wide ? (
           <boxGeometry args={[2.15, 0.53, 0.035]} />
         ) : (
           <cylinderGeometry
@@ -119,18 +165,22 @@ function Sign({ code, height, limit }: { code: string; height: number; limit?: n
 }
 import lightModel from './traffic-light-model.json';
 function TrafficLightModel({ state }: { state: string }) {
-  const eco=usePreferences(s=>s.eco);
+  const eco = usePreferences((s) => s.eco);
   const source = useLoader(TextureLoader, '/town/traffic-light/BaseColor.webp');
   const normal = useLoader(TextureLoader, '/town/traffic-light/Normal.webp');
   const rough = useLoader(TextureLoader, '/town/traffic-light/Roughness.webp');
   const metal = useLoader(TextureLoader, '/town/traffic-light/Metallic.webp');
-  const geometry = useMemo(() => lightModel.map(part => {
-    const g = new BufferGeometry();
-    g.setAttribute('position', new Float32BufferAttribute(part.position, 3));
-    g.setAttribute('normal', new Float32BufferAttribute(part.normal, 3));
-    g.setAttribute('uv', new Float32BufferAttribute(part.uv, 2));
-    return g;
-  }), []);
+  const geometry = useMemo(
+    () =>
+      lightModel.map((part) => {
+        const g = new BufferGeometry();
+        g.setAttribute('position', new Float32BufferAttribute(part.position, 3));
+        g.setAttribute('normal', new Float32BufferAttribute(part.normal, 3));
+        g.setAttribute('uv', new Float32BufferAttribute(part.uv, 2));
+        return g;
+      }),
+    [],
+  );
   const base = useMemo(() => {
     const copy = source.clone();
     copy.colorSpace = SRGBColorSpace;
@@ -138,18 +188,49 @@ function TrafficLightModel({ state }: { state: string }) {
     return copy;
   }, [source]);
   useEffect(() => () => base.dispose(), [base]);
-  useEffect(() => () => geometry.forEach(g => g.dispose()), [geometry]);
-  return <group>
-    {!eco && (['red', 'amber', 'green'] as const).map((c,k)=>
-      (state===c || (state==='redAmber' && k<2)) && <mesh key={'halo'+c} position={[0,3.275-k*.2235,.034]}>
-        <planeGeometry args={[.53,.53]}/>
-        <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending}
-          vertexShader="varying vec2 p;void main(){p=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}"
-          fragmentShader={`varying vec2 p;void main(){gl_FragColor=vec4(vec3(${['1.,.07,.02', '1.,.57,.01', '.02,1.,.24'][k]}),.46*pow(max(0.,1.-2.*length(p)),2.));}`}/>
-      </mesh>)}
-    <mesh geometry={geometry[0]}><meshStandardMaterial map={base} normalMap={normal} roughnessMap={rough} metalnessMap={metal} metalness={1} roughness={1}/></mesh>
-    {(['red', 'amber', 'green'] as const).map((c,k) => <mesh key={c} geometry={geometry[k+1]}><meshBasicMaterial toneMapped={false} color={state === c || (state === 'redAmber' && c !== 'green') ? {red:'#ff2020',amber:'#ffb500',green:'#00df48'}[c] : {red:'#391010',amber:'#392a0c',green:'#10351a'}[c]}/></mesh>)}
-  </group>;
+  useEffect(() => () => geometry.forEach((g) => g.dispose()), [geometry]);
+  return (
+    <group>
+      {!eco &&
+        (['red', 'amber', 'green'] as const).map(
+          (c, k) =>
+            (state === c || (state === 'redAmber' && k < 2)) && (
+              <mesh key={'halo' + c} position={[0, 3.275 - k * 0.2235, 0.034]}>
+                <planeGeometry args={[0.53, 0.53]} />
+                <shaderMaterial
+                  transparent
+                  depthWrite={false}
+                  blending={AdditiveBlending}
+                  vertexShader="varying vec2 p;void main(){p=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}"
+                  fragmentShader={`varying vec2 p;void main(){gl_FragColor=vec4(vec3(${['1.,.07,.02', '1.,.57,.01', '.02,1.,.24'][k]}),.46*pow(max(0.,1.-2.*length(p)),2.));}`}
+                />
+              </mesh>
+            ),
+        )}
+      <mesh geometry={geometry[0]}>
+        <meshStandardMaterial
+          map={base}
+          normalMap={normal}
+          roughnessMap={rough}
+          metalnessMap={metal}
+          metalness={1}
+          roughness={1}
+        />
+      </mesh>
+      {(['red', 'amber', 'green'] as const).map((c, k) => (
+        <mesh key={c} geometry={geometry[k + 1]}>
+          <meshBasicMaterial
+            toneMapped={false}
+            color={
+              state === c || (state === 'redAmber' && c !== 'green')
+                ? { red: '#ff2020', amber: '#ffb500', green: '#00df48' }[c]
+                : { red: '#391010', amber: '#392a0c', green: '#10351a' }[c]
+            }
+          />
+        </mesh>
+      ))}
+    </group>
+  );
 }
 export default function Infrastructure() {
   const data = useMapData<Data>('infrastructure');

@@ -47,6 +47,11 @@ function signSource(code: string, limit?: number) {
     code === '274'
       ? `<circle cx="50" cy="50" r="44" stroke="#c51f30" stroke-width="10" fill="white"/><text x="50" y="65" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" textLength="${(limit ?? 0) > 99 ? 66 : 57}" lengthAdjust="spacingAndGlyphs" font-weight="bold" font-size="46">${limit}</text>`
       : shapes[code];
+  if(code.startsWith('274.')){
+    const end=code==='274.2';
+    const bars=end?Array.from({length:5},(_,i)=>'<path d="M'+(4+i*5)+' 112l76 -104" stroke="#333" stroke-width="2.4"/>').join(''):'';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="640" viewBox="0 0 100 120"><rect x="1" y="1" width="98" height="118" rx="6" fill="white" stroke="black" stroke-width="2"/><circle cx="50" cy="45" r="36" fill="white" stroke="'+(end?'#aaa':'#cd1328')+'" stroke-width="8"/><g text-anchor="middle" font-family="Arial" font-weight="bold" fill="'+(end?'#888':'black')+'"><text x="50" y="61" font-size="46">30</text><text x="50" y="110" font-size="25">ZONE</text></g>'+bars+'</svg>');
+  }
   const wide = code === '220';
   const src =
     'data:image/svg+xml;charset=utf-8,' +
@@ -82,7 +87,7 @@ function Sign({ code, height, limit }: { code: string; height: number; limit?: n
   return (
     <group position={[0, height, 0.065]}>
       <mesh position={[0, 0, 0.022]}>
-        <planeGeometry args={[scale, wide ? 0.54 : scale]} />
+        <planeGeometry args={[scale, wide ? 0.54 : code.startsWith("274.") ? 1.2 : scale]} />
         <meshBasicMaterial
           map={surface}
           alphaTest={0.45}
@@ -91,10 +96,10 @@ function Sign({ code, height, limit }: { code: string; height: number; limit?: n
         />
       </mesh>
       <mesh
-        rotation={wide ? [0, 0, 0] : [Math.PI / 2, code === '206' ? Math.PI / 8 : 0, 0]}
+        rotation={wide || code.startsWith("274.") ? [0, 0, 0] : [Math.PI / 2, code === '206' ? Math.PI / 8 : 0, 0]}
         position={[0, triangle ? 0.115 : 0, 0]}
       >
-        {wide ? (
+        {code.startsWith("274.") ? <boxGeometry args={[.98,1.2,.035]}/> : wide ? (
           <boxGeometry args={[2.15, 0.53, 0.035]} />
         ) : (
           <cylinderGeometry

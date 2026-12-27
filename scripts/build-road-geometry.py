@@ -77,6 +77,13 @@ def generate(network):
             surfaces.append(center.buffer(half))
     lot=json.loads((ROOT/'src/maps/data/parking.json').read_text())
     surfaces.append(box(*lot['entrance']))
+    if 'R0' in nodes:
+        district=json.loads((ROOT/'src/maps/data/residential.json').read_text())
+        bay=box(*district['bay'])
+        walks.append(bay.buffer(1.8))
+        surfaces.append(bay)
+        for x,z,d,_a,_b in district['plots']:
+            surfaces.append(box(x+5.5,min(z,z+9*d),x+9.5,max(z,z+9*d)))
     asphalt=unary_union(surfaces).buffer(1.2).buffer(-1.2)
     islands=unary_union(rings); apron=unary_union(aprons); refuge_shape=unary_union(refuge); splitter_shape=unary_union(splitters); all_islands=unary_union([islands,apron,refuge_shape,splitter_shape]); asphalt=asphalt.difference(all_islands)
     pavement=unary_union(walks).difference(asphalt).difference(all_islands)

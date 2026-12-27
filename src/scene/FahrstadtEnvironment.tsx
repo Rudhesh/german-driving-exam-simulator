@@ -1,3 +1,4 @@
+import {Residential} from './Residential';
 import { useMapData } from '@/maps/startup';
 import { clearance } from './clearance';
 import { entrance } from '@/maps/data/parking.json';
@@ -33,17 +34,17 @@ export type Environment = {
   trees: { x: number; z: number }[];
 };
 type Instance = [number, number, number, number, number, number];
-type GroupData = {
+export type GroupData = {
   items: Instance[];
   color: string;
-  shape?: 'box' | 'roof' | 'tree' | 'trunk' | 'crown';
+  shape?: 'gable'|'box' | 'roof' | 'tree' | 'trunk' | 'crown';
   texture?: string;
 };
-function Painted(props: GroupData) {
+export function Painted(props: GroupData) {
   const map = useTownTexture(props.texture!);
   return <Batch {...props} map={map} />;
 }
-function Batch({ items, color, shape = 'box', map }: GroupData & { map?: Texture }) {
+export function Batch({ items, color, shape = 'box', map }: GroupData & { map?: Texture }) {
   const mesh = useMemo(() => {
     const geometry =
       shape === 'roof'
@@ -55,6 +56,11 @@ function Batch({ items, color, shape = 'box', map }: GroupData & { map?: Texture
             : shape === 'trunk'
               ? new CylinderGeometry(0.5, 0.5, 1, 6)
               : new BoxGeometry(1, 1, 1);
+    if(shape==='gable'){
+const pos=geometry.getAttribute('position')
+for(let i=0;i<pos.count;i++)if(pos.getY(i)>0)pos.setZ(i,0)
+geometry.computeVertexNormals()
+}
     if (shape === 'roof') geometry.rotateY(Math.PI / 4);
     const tiles = new Map<string, Instance[]>();
     for (const item of items) {
@@ -204,7 +210,7 @@ export function FahrstadtEnvironment({
   if (!data || !clear) return null;
   return (
     <>
-      <MarketPark />
+      <MarketPark /><Residential physics={physics}/>
       <Verge clear={clear} data={data} />
       <FahrstadtVegetation clear={clear} physics={physics} />
       {batches.map((b, i) =>

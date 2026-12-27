@@ -37,3 +37,21 @@ save(source,n)
 save(root/'network.json',n)
 save(Path('src/maps/data/residential.json'),district)
 
+rng=random.Random(274)
+plots=[]
+for i,z in enumerate(rows):
+    for side in (-1,1):
+        for x in [688,717,746,813,842,871]:
+            if (i,side,x) in [(1,1,842),(1,1,871)]: continue
+            plots.append([x,z,side,(len(plots)+i)%7,rng.randrange(12)])
+district['plots']=plots
+info=read(root/'infrastructure.json')
+signs=[s for s in info['signs'] if not s['code'].startswith('274.') and s['code'] not in ['330.1','330.2','448']]
+for k,(x,z,angle) in enumerate([(780,475,math.pi),(584,745.25,-1.37),(779,921,0)]):
+    # right shoulder, facing the approaching driver
+    for t in (0,1):
+        yaw=angle+t*math.pi
+        signs.append(dict(road=gates[k],junction=['R0','W2','R3'][k],position=[round(x+3.45*math.cos(yaw),3),round(z-3.45*math.sin(yaw),3)],yaw=yaw,code='274.'+str(t+1)))
+info['signs']=signs
+save(root/'infrastructure.json',info)
+save(Path('src/maps/data/residential.json'),district)

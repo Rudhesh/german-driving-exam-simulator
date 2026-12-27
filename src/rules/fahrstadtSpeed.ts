@@ -1,3 +1,4 @@
+import zone from '../maps/data/residential.json' with {type:'json'};
 import type { RoadNetwork } from '../maps/junctionSchema';
 export const speedFault = {code:'SPEED_LIMIT', severity:'serious', en:'You exceeded the practice speed limit. Slow down.', de:'Du hast das Übungstempo überschritten. Fahre langsamer.'} as const;
 export type SpeedState = {road:string|null; seconds:number; latched:boolean; count:number};
@@ -17,10 +18,12 @@ export function speedLocator(network:RoadNetwork, limits:Record<string,number>) 
     return points.slice(1).map((p,i)=>({road:r.id,a:points[i],b:p,width:r.laneWidth*r.lanesPerDirection+(r.bikeLaneWidth??0)}));
   });
   return (x:number,z:number)=>{
+    const [west,north,east,south]=zone.bounds;
+    if(x>=west&&x<=east&&z>=north&&z<=south)return {road:'Rosenhöhe',limit:30};
     if(network.junctions.some(j=>Math.hypot(x-j.position[0],z-j.position[1])<35))return null;
     const matches=new Set<string>();
     for(const s of segments){const dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1],l=dx*dx+dz*dz;if(!l)continue;const t=Math.max(0,Math.min(1,((x-s.a[0])*dx+(z-s.a[1])*dz)/l));if(Math.hypot(x-s.a[0]-t*dx,z-s.a[1]-t*dz)<=s.width)matches.add(s.road);}
     if(matches.size!==1)return null;
-    const road=[...matches][0],limit=limits[road];return limit===undefined?null:{road,limit};
+    const road=[...matches][0],limit=zone.limits[zone.gates.indexOf(road)]??limits[road];return limit===undefined?null:{road,limit};
   };
 }

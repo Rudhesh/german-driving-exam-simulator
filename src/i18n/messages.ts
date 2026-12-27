@@ -19,6 +19,11 @@ const de: Record<string, string> = {
   Accelerate: 'Beschleunigen',
   'Accel.': 'Gas',
   'Driving controls': 'Bedienung',
+  'Pause and open map': 'Pausieren und Karte öffnen',
+  Camera: 'Kamera',
+  'Left indicator': 'Blinker links',
+  'Right indicator': 'Blinker rechts',
+  Headlights: 'Scheinwerfer',
   'Landscape · Steer on the left. Hold Gas or Brake on the right. Tap D or R when stopped.':
     'Querformat · Links lenken, rechts Gas oder Bremse halten. Im Stand D oder R antippen.',
   'Free drive': 'Freie Fahrt',

@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useLanguage } from '@/i18n/language';
 import { horn } from '@/vehicle/sound';
 import { usePreferences } from './preferences';
 
-export function Horn() {
+export function Horn({ icon }: { icon?: ReactNode }) {
   const de = useLanguage((s) => s.lang) === 'de';
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -41,6 +41,7 @@ export function Horn() {
       onKeyUp={() => horn(false)}
       onBlur={() => horn(false)}
     >
+      {icon}
       {de ? 'Hupe' : 'Horn'} <kbd className="max-sm:hidden">H</kbd>
     </button>
   );

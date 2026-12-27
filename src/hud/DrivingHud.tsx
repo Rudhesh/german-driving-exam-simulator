@@ -91,15 +91,7 @@ export function CockpitReadout({ gear }: { gear: Gear }) {
   );
 }
 
-export function DrivingHud({
-  gear,
-  shift,
-  controlsOnly = false,
-}: {
-  gear: Gear;
-  shift: (gear: Gear) => void;
-  controlsOnly?: boolean;
-}) {
+export function DrivingHud({ gear, shift }: { gear: Gear; shift: (gear: Gear) => void }) {
   const t = useText();
   return (
     <section
@@ -110,7 +102,7 @@ export function DrivingHud({
     >
       <div className="flex items-center gap-0.5 sm:gap-1">
         <IndicatorLamp side="left" />
-        {!controlsOnly && <Speedometer />}
+        <Speedometer />
         <IndicatorLamp side="right" />
       </div>
       <div

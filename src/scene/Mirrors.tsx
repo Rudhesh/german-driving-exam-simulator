@@ -181,7 +181,9 @@ export function Mirrors({
           <Frame
             texture={right.texture}
             width={sideWidth}
-            x={(compact ? 0.44 : 0.48) * width - sideWidth}
+            x={
+              (compact && height > 335 ? 0.2 : compact ? 0.44 : 0.48) * width - sideWidth
+            }
             y={sideY}
             aspect={1.8}
           />

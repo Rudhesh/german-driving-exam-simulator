@@ -261,6 +261,9 @@ body {
   --cockpit-top: max(8px, env(safe-area-inset-top));
   --cockpit-button: clamp(44px, 16dvh, 68px);
   --cockpit-gap: clamp(4px, 1vw, 9px);
+  --cockpit-actions-top: calc(
+    var(--cockpit-top) + max(44px, min(22vw, 56dvh) / 3.5) + 10px
+  );
   --pad: clamp(44px, 9vw, 86px);
   touch-action: none;
 }
@@ -365,53 +368,70 @@ body {
   white-space: nowrap;
 }
 [data-compact-cockpit] header {
-  top: calc(var(--cockpit-top) + 48px);
+  top: var(--cockpit-actions-top);
   padding: 0 var(--edge);
+  align-items: flex-start;
   z-index: 21;
 }
 .cockpit-actions {
-  position: relative;
-  color: white;
-  font-size: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(44px, 1fr));
+  gap: clamp(4px, 0.7vw, 7px);
+  width: min(23vw, 232px);
 }
-.cockpit-actions summary,
-.cockpit-actions button {
+.cockpit-actions button,
+.cockpit-pause {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   min-height: 44px;
   min-width: 44px;
-  padding: 0 10px;
+  padding: 2px 3px;
+  border: 1.5px solid #d5e0eb;
+  border-radius: clamp(10px, 1.55vw, 17px);
+  background: linear-gradient(160deg, #253342f5, #101923f5);
+  box-shadow:
+    inset 0 0 0 1px #ffffff18,
+    0 2px 5px #0006;
+  color: #fff;
+  font-size: clamp(10px, 1.25vw, 14px);
+  font-weight: 700;
+  line-height: 1.1;
   cursor: pointer;
 }
-.cockpit-actions summary {
-  display: flex;
-  align-items: center;
-  border: 1px solid #ffffff80;
-  border-radius: 999px;
-  background: #121b26ec;
-  font-weight: 700;
-}
-.cockpit-actions > div {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-  width: min(230px, 38vw);
-  padding: 4px;
-  border-radius: 12px;
-  background: #101923;
-}
 .cockpit-actions button {
-  background-color: #263545;
-  border-radius: 8px;
+  height: clamp(44px, 11.6dvh, 58px);
 }
-.cockpit-actions [data-over] {
-  border-radius: 8px;
+[data-compact-cockpit] header .cockpit-actions button,
+[data-compact-cockpit] header .cockpit-pause {
+  min-height: 44px;
+  padding: 2px 3px;
+}
+.cockpit-actions svg,
+.cockpit-pause svg {
+  width: clamp(17px, 3vw, 26px);
+  height: clamp(17px, 3vw, 26px);
+  flex-shrink: 0;
+}
+.cockpit-actions strong {
+  font-size: clamp(16px, 2.8vw, 25px);
+  line-height: 1;
+}
+.cockpit-actions button[aria-pressed='true'],
+.cockpit-actions button:active,
+.cockpit-pause:active {
+  background: #113d42;
+  border-color: #85ece3;
+  box-shadow:
+    inset 0 0 0 1px #85ece355,
+    0 2px 5px #0006;
 }
 [data-compact-cockpit] .coach-panel {
-  top: calc(var(--cockpit-top) + 48px);
-  left: auto;
-  right: var(--edge);
+  top: var(--cockpit-actions-top);
+  left: calc(var(--edge) + 52px);
+  right: auto;
   width: min(31vw, 280px);
   max-height: 35dvh;
   overflow: auto;
@@ -432,5 +452,11 @@ body {
   }
   [data-compact-cockpit] .coach-panel {
     width: min(40vw, 235px);
+  }
+}
+@media (max-height: 335px) {
+  .cockpit-actions {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+    width: min(44vw, 340px);
   }
 }

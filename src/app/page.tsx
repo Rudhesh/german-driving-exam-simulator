@@ -15,6 +15,7 @@ import type { RoadNetwork } from '@/maps/junctionSchema';
 import { useWorld } from '@/maps/world';
 import { useReview } from '@/hud/reviewClock';
 import { CockpitReadout, DrivingHud } from '@/hud/DrivingHud';
+import { CockpitIcon, MobileDrivingControls } from '@/hud/MobileDrivingControls';
 import { views, type View } from '@/scene/cameras';
 import { useSignalControls } from '@/vehicle/signals';
 import dynamic from 'next/dynamic';
@@ -96,6 +97,7 @@ export default function Home() {
     return () => controller.abort();
   }, []);
   const [view, setView] = useState<View>('Driver');
+  const [headlights, setHeadlights] = useState(false);
   const look = useObservation((s) => s.active);
   const showing = look ? 'Driver' : view;
   const compact = touch && view === 'Driver';
@@ -186,6 +188,7 @@ export default function Home() {
           geometry={geometry}
           view={showing}
           compactCockpit={compact}
+          headlights={touch && headlights}
           steeringWheel={wheel}
           onReady={onReady}
           input={input}
@@ -194,38 +197,31 @@ export default function Home() {
 
         <header className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-2 sm:p-5">
           {compact && ready ? (
-            <details className="cockpit-actions pointer-events-auto">
-              <summary>{t('Driving controls')}</summary>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    useReview.setState({ open: true });
-                    useWorld.setState({ open: true });
-                  }}
-                >
-                  Map / Karte
-                </button>
-                <Horn />
-                <button
-                  type="button"
-                  aria-label={t('Change camera, current view') + ' ' + t(view)}
-                  onClick={cycle}
-                >
-                  {t(view)}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setExamKey((k) => k + 1);
-                    reset();
-                  }}
-                >
-                  {t('Reset car')}
-                </button>
-                <DrivingHud gear={gear} shift={shift} controlsOnly />
-              </div>
-            </details>
+            <>
+              <button
+                type="button"
+                className="cockpit-pause pointer-events-auto"
+                aria-label={t('Pause and open map')}
+                onClick={() => {
+                  useReview.setState({ open: true });
+                  useWorld.setState({ open: true });
+                }}
+              >
+                <CockpitIcon name="pause" />
+              </button>
+              <MobileDrivingControls
+                gear={gear}
+                shift={shift}
+                camera={cycle}
+                cameraLabel={t('Change camera, current view') + ' ' + t(view)}
+                reset={() => {
+                  setExamKey((k) => k + 1);
+                  reset();
+                }}
+                headlights={headlights}
+                toggleHeadlights={() => setHeadlights((on) => !on)}
+              />
+            </>
           ) : (
             <>
               <button

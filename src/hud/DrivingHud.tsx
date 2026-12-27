@@ -75,7 +75,31 @@ function Speedometer() {
   );
 }
 
-export function DrivingHud({ gear, shift }: { gear: Gear; shift: (gear: Gear) => void }) {
+export function CockpitReadout({ gear }: { gear: Gear }) {
+  const t = useText();
+  const limit = useInstruments((s) => s.limit);
+  return (
+    <div className="sr-only">
+      <Speedometer />
+      <span>{t(gear === 'D' ? 'Drive' : 'Reverse')}</span>
+      {limit !== null && (
+        <span>
+          {t('Speed limit')} {limit} km/h
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function DrivingHud({
+  gear,
+  shift,
+  controlsOnly = false,
+}: {
+  gear: Gear;
+  shift: (gear: Gear) => void;
+  controlsOnly?: boolean;
+}) {
   const t = useText();
   return (
     <section
@@ -86,7 +110,7 @@ export function DrivingHud({ gear, shift }: { gear: Gear; shift: (gear: Gear) =>
     >
       <div className="flex items-center gap-0.5 sm:gap-1">
         <IndicatorLamp side="left" />
-        <Speedometer />
+        {!controlsOnly && <Speedometer />}
         <IndicatorLamp side="right" />
       </div>
       <div

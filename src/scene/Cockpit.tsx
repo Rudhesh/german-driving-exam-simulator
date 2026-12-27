@@ -103,9 +103,9 @@ function cluster(c: Pen, car: DriveState) {
     c.fillRect(38 + i * 5, 144 - h, 3, h);
   }
 }
-function navigation(c: Pen) {
+function navigation(c: Pen, compact = false) {
   const { network, footprints, signalSample: v } = useWorld.getState();
-  c.fillStyle = '#192e40';
+  c.fillStyle = compact ? '#444f60' : '#192e40';
   c.fillRect(0, 0, 360, 196);
   if (!network || !v) return;
   c.save();
@@ -148,12 +148,13 @@ function navigation(c: Pen) {
     label(c, 'P', px, py, 16);
   }
   disk(c, 180, 136, 23, '#0ddcdb42');
-  c.fillStyle = accent;
+  c.fillStyle = compact ? '#2081ff' : accent;
   c.strokeStyle = 'white';
   c.lineWidth = 2;
   const arrow = new Path2D('M 180 116 L 194 151 L 180 144 L 166 151 Z');
   c.fill(arrow);
   c.stroke(arrow);
+  if (compact) return;
   c.fillStyle = '#091622eb';
   c.fillRect(0, 0, 360, 29);
   label(c, 'FAHRSTADT', 65, 15, 15, '#daf4ff');
@@ -168,11 +169,56 @@ function navigation(c: Pen) {
     accent,
   );
 }
+function compactCluster(c: Pen, car: DriveState) {
+  const { speed, limit } = useInstruments.getState();
+  const { lit, side } = useSignal.getState();
+  c.fillStyle = '#090e14';
+  c.fillRect(0, 0, 480, 150);
+  c.lineWidth = 8;
+  c.lineCap = 'round';
+  const gauge = (color: string, fraction: number) => {
+    c.beginPath();
+    c.arc(87, 107, 67, Math.PI, Math.PI * (1 + fraction));
+    c.strokeStyle = color;
+    c.stroke();
+  };
+  gauge('#45515b', 1);
+  if (speed > 0) gauge('#58ec39', Math.min(speed / (limit || 100), 1));
+  label(c, String(speed), 87, 87, 58, limit && speed > limit ? '#ff6069' : 'white', 800);
+  label(c, 'km/h', 87, 125, 22, '#e6edf2');
+  for (const [direction, sign] of [
+    ['left', 1],
+    ['right', -1],
+  ] as const) {
+    c.save();
+    c.translate(direction === 'left' ? 173 : 207, 54);
+    c.scale(sign, 1);
+    c.fillStyle = lit && side === direction ? '#58ec39' : '#39454e';
+    c.fill(new Path2D('M -14 0 L -3 -10 V -5 H 11 V 5 H -3 V 10 Z'));
+    c.restore();
+  }
+  label(c, car.gear, 190, 101, 38, 'white', 800);
+  if (limit !== null) {
+    disk(c, 256, 91, 29, '#ff292e');
+    disk(c, 256, 91, 23, 'white');
+    label(c, String(limit), 256, 92, limit > 99 ? 20 : 26, '#0b1015', 800);
+  }
+  c.save();
+  c.beginPath();
+  c.roundRect(296, 17, 169, 116, 10);
+  c.clip();
+  c.translate(296, 17);
+  c.scale(169 / 360, 116 / 196);
+  navigation(c, true);
+  c.restore();
+}
 function Display({
   map = false,
+  compact = false,
   state,
 }: {
   map?: boolean;
+  compact?: boolean;
   state: RefObject<DriveState>;
 }) {
   const w = map ? 360 : 480,
@@ -198,10 +244,11 @@ function Display({
     key = useRef('');
   useFrame(() => {
     const now = performance.now();
-    if (now - last.current < (map ? 100 : 32)) return;
+    if (now - last.current < (map || compact ? 100 : 32)) return;
     last.current = now;
     const c = texture.image.getContext('2d')!;
-    if (map) navigation(c);
+    if (compact) compactCluster(c, state.current);
+    else if (map) navigation(c);
     else {
       const { speed, limit } = useInstruments.getState(),
         { side, lit } = useSignal.getState();
@@ -242,7 +289,13 @@ function Vent({ x, y, w }: { x: number; y: number; w: number }) {
     </group>
   );
 }
-export function Cockpit({ state }: { state: RefObject<DriveState> }) {
+export function Cockpit({
+  state,
+  compact = false,
+}: {
+  state: RefObject<DriveState>;
+  compact?: boolean;
+}) {
   const root = useRef<Group>(null),
     wheel = useRef<Group>(null);
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
@@ -268,29 +321,52 @@ export function Cockpit({ state }: { state: RefObject<DriveState> }) {
           <Part p={[side * width * 0.99, -405, 28]} s={[width * 0.21, 290, 90]} r={25} />
         </group>
       ))}
-      <Part p={[0, -421, -120]} s={[width * 2.5, 295, 144]} r={42} color="#303a46" />
-      <Part p={[0, -443, -34]} s={[width * 2.3, 210, 48]} r={19} color="#141d28" />
-      <Part p={[0, -354, -8]} s={[width * 2.1, 7, 9]} color={chrome} />
-      <Part p={[0, -363, -7]} s={[width * 2.1, 2, 4]} color="#318c92" glow />
-      <group position={[driver, -264, 0]} scale={[fit, 1, 1]}>
-        <Display state={state} />
-      </group>
-      <group position={[center, -293, 0]} scale={[fit, 1, 1]}>
-        <Display map state={state} />
-        <Vent x={-100} y={-144} w={126} />
-        <Vent x={100} y={-144} w={126} />
-        <Part p={[0, -144, 3]} s={[47, 40, 13]} color={leather} />
-        <mesh position={[0, -143, 11]}>
-          <ringGeometry args={[11, 14, 3, 1, Math.PI / 2]} />
-          <meshBasicMaterial color="#ff5252" toneMapped={false} />
-        </mesh>
-        <Part p={[0, -233, 12]} s={[290, 111, 42]} color={leather} r={16} />
-        <Part p={[-70, -191, 24]} s={[64, 40, 28]} color={chrome} r={12} />
-        <Part p={[-70, -191, 30]} s={[55, 37, 29]} color={ink} r={13} />
-      </group>
+      <Part
+        p={[0, compact ? -452 : -421, -120]}
+        s={[width * 2.5, 295, 144]}
+        r={42}
+        color="#303a46"
+      />
+      <Part
+        p={[0, compact ? -470 : -443, -34]}
+        s={[width * 2.3, 210, 48]}
+        r={19}
+        color="#141d28"
+      />
+      <Part p={[0, compact ? -375 : -354, -8]} s={[width * 2.1, 7, 9]} color={chrome} />
+      {!compact && (
+        <Part p={[0, -363, -7]} s={[width * 2.1, 2, 4]} color="#318c92" glow />
+      )}
+      {!compact && (
+        <group position={[driver, -264, 0]} scale={[fit, 1, 1]}>
+          <Display state={state} />
+        </group>
+      )}
+      {!compact && (
+        <group position={[center, -293, 0]} scale={[fit, 1, 1]}>
+          <Display map state={state} />
+          <Vent x={-100} y={-144} w={126} />
+          <Vent x={100} y={-144} w={126} />
+          <Part p={[0, -144, 3]} s={[47, 40, 13]} color={leather} />
+          <mesh position={[0, -143, 11]}>
+            <ringGeometry args={[11, 14, 3, 1, Math.PI / 2]} />
+            <meshBasicMaterial color="#ff5252" toneMapped={false} />
+          </mesh>
+          <Part p={[0, -233, 12]} s={[290, 111, 42]} color={leather} r={16} />
+          <Part p={[-70, -191, 24]} s={[64, 40, 28]} color={chrome} r={12} />
+          <Part p={[-70, -191, 30]} s={[55, 37, 29]} color={ink} r={13} />
+        </group>
+      )}
       <Vent x={-width * 0.74} y={-408} w={width * 0.22} />
       <Vent x={width * 0.75} y={-408} w={width * 0.19} />
-      <group position={[driver * 0.89, -419, 98]} scale={Math.min(0.83, fit)}>
+      <group
+        position={[
+          compact ? -width * 0.28 : driver * 0.89,
+          compact ? -426 : -419,
+          compact ? 62 : 98,
+        ]}
+        scale={compact ? 1.15 : Math.min(0.83, fit)}
+      >
         <group ref={wheel}>
           <mesh>
             <torusGeometry args={[123, 16, 16, 72]} />
@@ -325,6 +401,11 @@ export function Cockpit({ state }: { state: RefObject<DriveState> }) {
           ))}
         </group>
       </group>
+      {compact && (
+        <group position={[width * 0.028, -395, 100]} scale={[(width * 0.76) / 480, 1, 1]}>
+          <Display compact state={state} />
+        </group>
+      )}
     </group>
   );
 }

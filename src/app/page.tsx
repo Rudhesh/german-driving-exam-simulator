@@ -14,7 +14,7 @@ import type { RoadGeometry } from '@/scene/FahrstadtSurfaces';
 import type { RoadNetwork } from '@/maps/junctionSchema';
 import { useWorld } from '@/maps/world';
 import { useReview } from '@/hud/reviewClock';
-import { DrivingHud } from '@/hud/DrivingHud';
+import { CockpitReadout, DrivingHud } from '@/hud/DrivingHud';
 import { views, type View } from '@/scene/cameras';
 import { useSignalControls } from '@/vehicle/signals';
 import dynamic from 'next/dynamic';
@@ -98,6 +98,7 @@ export default function Home() {
   const [view, setView] = useState<View>('Driver');
   const look = useObservation((s) => s.active);
   const showing = look ? 'Driver' : view;
+  const compact = touch && view === 'Driver';
   const wheel = useRef<SVGSVGElement>(null);
   const cycle = useCallback(
     () => setView((current) => views[(views.indexOf(current) + 1) % views.length]),
@@ -166,7 +167,11 @@ export default function Home() {
   );
   if (!ready && open) return atlas;
   return (
-    <main data-touch={touch} className="relative h-dvh w-full overflow-hidden bg-sky-100">
+    <main
+      data-touch={touch}
+      data-compact-cockpit={compact || undefined}
+      className="relative h-dvh w-full overflow-hidden bg-sky-100"
+    >
       {atlas}
       <SceneBoundary>
         {!ready && (
@@ -180,6 +185,7 @@ export default function Home() {
         <RoadScene
           geometry={geometry}
           view={showing}
+          compactCockpit={compact}
           steeringWheel={wheel}
           onReady={onReady}
           input={input}
@@ -187,62 +193,104 @@ export default function Home() {
         />
 
         <header className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-2 sm:p-5">
-          <button
-            className="pointer-events-auto bg-slate-900 rounded-xl text-white px-4 py-2"
-            onClick={() => {
-              useReview.setState({ open: true });
-              useWorld.setState({ open: true });
-            }}
-          >
-            Fahrstadt · Map / Karte
-          </button>
-          {ready && (
-            <div className="pointer-events-auto flex items-center gap-2">
-              <Horn />
+          {compact && ready ? (
+            <details className="cockpit-actions pointer-events-auto">
+              <summary>{t('Driving controls')}</summary>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    useReview.setState({ open: true });
+                    useWorld.setState({ open: true });
+                  }}
+                >
+                  Map / Karte
+                </button>
+                <Horn />
+                <button
+                  type="button"
+                  aria-label={t('Change camera, current view') + ' ' + t(view)}
+                  onClick={cycle}
+                >
+                  {t(view)}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setExamKey((k) => k + 1);
+                    reset();
+                  }}
+                >
+                  {t('Reset car')}
+                </button>
+                <DrivingHud gear={gear} shift={shift} controlsOnly />
+              </div>
+            </details>
+          ) : (
+            <>
               <button
-                type="button"
-                aria-label={t('Change camera, current view') + ' ' + t(view)}
-                onClick={cycle}
-                title={t('Change camera (C)')}
-                className="flex items-center gap-2 rounded-full bg-[#112839]/95 border border-white/20 text-white px-3 py-1.5 text-sm font-bold shadow-sm cursor-pointer hover:bg-slate-700"
-              >
-                <kbd className="rounded border border-white/30 bg-white/10 px-1.5 py-0.5 text-xs">
-                  C
-                </kbd>
-                {t(view)}
-              </button>
-              <button
-                type="button"
-                aria-label={t('Reset car')}
-                className="pointer-events-auto flex cursor-pointer items-center gap-2 rounded-full bg-[#112839]/95 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-slate-700"
+                className="pointer-events-auto bg-slate-900 rounded-xl text-white px-4 py-2"
                 onClick={() => {
-                  setExamKey((k) => k + 1);
-                  reset();
+                  useReview.setState({ open: true });
+                  useWorld.setState({ open: true });
                 }}
               >
-                <svg
-                  aria-hidden="true"
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7" />
-                </svg>
-                <span className="hidden min-[830px]:inline">{t('Reset car')}</span>
+                Fahrstadt · Map / Karte
               </button>
-            </div>
+              {ready && (
+                <div className="pointer-events-auto flex items-center gap-2">
+                  <Horn />
+                  <button
+                    type="button"
+                    aria-label={t('Change camera, current view') + ' ' + t(view)}
+                    onClick={cycle}
+                    title={t('Change camera (C)')}
+                    className="flex items-center gap-2 rounded-full bg-[#112839]/95 border border-white/20 text-white px-3 py-1.5 text-sm font-bold shadow-sm cursor-pointer hover:bg-slate-700"
+                  >
+                    <kbd className="rounded border border-white/30 bg-white/10 px-1.5 py-0.5 text-xs">
+                      C
+                    </kbd>
+                    {t(view)}
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={t('Reset car')}
+                    className="pointer-events-auto flex cursor-pointer items-center gap-2 rounded-full bg-[#112839]/95 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-slate-700"
+                    onClick={() => {
+                      setExamKey((k) => k + 1);
+                      reset();
+                    }}
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7" />
+                    </svg>
+                    <span className="hidden min-[830px]:inline">{t('Reset car')}</span>
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </header>
         {ready && (
           <>
-            {touch && <Touch input={input} />}
+            {touch && <Touch input={input} compact={compact} />}
+            {compact && <CockpitReadout gear={gear} />}
             {showing !== 'Driver' && <MiniMap network={network} />}
-            <FahrstadtExaminer key={examKey + '-' + examEpoch} network={network} integrated={showing === 'Driver'} />
+            <FahrstadtExaminer
+              key={examKey + '-' + examEpoch}
+              network={network}
+              integrated={showing === 'Driver'}
+            />
             <div
               aria-live="polite"
               className="pointer-events-none absolute inset-x-0 top-[24%] flex justify-center"
@@ -257,9 +305,11 @@ export default function Home() {
               data-dashboard
               className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2 max-sm:flex-col max-sm:items-center sm:p-4 lg:p-6"
             >
-              <Observations />
+              <Observations compact={compact} />
 
-              {(showing !== 'Driver' || touch) && <DrivingHud gear={gear} shift={shift} />}
+              {!compact && (showing !== 'Driver' || touch) && (
+                <DrivingHud gear={gear} shift={shift} />
+              )}
             </div>
           </>
         )}

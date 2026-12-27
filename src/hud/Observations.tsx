@@ -1,5 +1,5 @@
 import { useText } from '@/i18n/language';
-import { drivingNow } from './reviewClock';
+import { drivingNow, paused, useReview } from './reviewClock';
 import { fault } from './Score';
 import { useEffect, useState } from 'react';
 import { create } from 'zustand';
@@ -29,6 +29,13 @@ const blank = (): State => ({
   until: 0,
 });
 export const useObservation = create<State>(blank);
+const cockpitLooks: readonly Look[] = [
+  'left',
+  'shoulderLeft',
+  'rear',
+  'shoulderRight',
+  'right',
+];
 export function resetLooks() {
   useObservation.setState(blank());
 }
@@ -47,6 +54,10 @@ function end(key: Look) {
     ...(ok ? {} : { notice: 'Hold the view a little longer', until: now + 1500 }),
   });
 }
+function cancel(key: Look) {
+  if (useObservation.getState().active === key)
+    useObservation.setState({ active: null, started: null });
+}
 // Dwell starts with a rendered view, not while a camera is being mounted.
 export function renderedLook(key: Look | null) {
   const s = useObservation.getState();
@@ -60,7 +71,7 @@ export function reviewLooks(side: keyof typeof checks) {
   if (notice !== 'Checks complete') fault('Observation · ' + notice, 10);
   useObservation.setState({ notice, until: now + 5000 });
 }
-export function Observations() {
+export function Observations({ compact = false }: { compact?: boolean }) {
   const t = useText();
   const { active, started, history, notice, until } = useObservation();
   const [now, setNow] = useState(0);
@@ -100,6 +111,7 @@ export function Observations() {
   return (
     <aside
       aria-label={t('Observation controls')}
+      data-compact-looks={compact || undefined}
       className="absolute inset-x-0 bottom-full flex flex-col items-center gap-1 pointer-events-none"
     >
       <div
@@ -116,10 +128,14 @@ export function Observations() {
       >
         {t(message)}
       </div>
-      <div className="pointer-events-auto flex items-center gap-1 rounded-xl bg-[#102338]/95 p-1 text-xs text-white shadow">
-        {lookKeys.map((k, i) => {
+      <div
+        data-look-buttons
+        className="pointer-events-auto flex items-center gap-1 rounded-xl bg-[#102338]/95 p-1 text-xs text-white shadow"
+      >
+        {(compact ? cockpitLooks : lookKeys).map((k) => {
           const item = looks[k],
-            state = status(k, history, now);
+            state = status(k, history, now),
+            i = lookKeys.indexOf(k);
           return (
             <button
               key={k}
@@ -128,18 +144,22 @@ export function Observations() {
               aria-label={t(item.name)}
               aria-keyshortcuts={item.key}
               data-check-state={state}
+              data-look={k}
               title={t('Hold') + ' ' + item.key + ' · ' + t(item.name)}
               className={
                 'touch-none cursor-pointer select-none rounded-lg px-1 py-1.5 data-[check-state=recent]:text-[#7ff1ba] data-[check-state=expired]:text-amber-300 aria-pressed:bg-[#275477] sm:px-2 ' +
                 (i === 3 ? 'ml-1 border-l border-white/40' : '')
               }
               onPointerDown={(e) => {
-                if (e.button !== 0) return;
+                if (e.button !== 0 || (compact && paused(useReview.getState()))) return;
+                if (compact) e.preventDefault();
                 e.currentTarget.setPointerCapture(e.pointerId);
                 begin(k);
               }}
+              onContextMenu={compact ? (e) => e.preventDefault() : undefined}
+              onPointerUp={compact ? () => end(k) : undefined}
               onLostPointerCapture={() => end(k)}
-              onPointerCancel={() => resetLooks()}
+              onPointerCancel={compact ? () => cancel(k) : () => resetLooks()}
               onKeyDown={(e) => {
                 if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) {
                   e.preventDefault();
@@ -150,16 +170,31 @@ export function Observations() {
                 if (e.key === ' ' || e.key === 'Enter') end(k);
               }}
             >
+              {compact && (
+                <span aria-hidden="true" className="look-icon">
+                  {i < 3 ? '▢' : i === 3 ? '↶' : '↷'}
+                </span>
+              )}
               <kbd className="font-bold text-[#ffcd41]">{item.key}</kbd>{' '}
               <span className="key-look">
                 {i === 3 ? '↶ ' : i === 4 ? '↷ ' : ''}
                 {t(item.short)}
               </span>
               <span className="touch-look">
-                {i < 3 ? t(item.short) : t(i === 3 ? 'Left' : 'Right')}
-                <small>{t(i < 3 ? 'Mirror' : 'Shoulder')}</small>
+                {compact ? (
+                  i < 3 ? (
+                    t(item.short) + ' ' + t('Mirror')
+                  ) : (
+                    t('Shoulder') + (i === 3 ? ' (L)' : ' (R)')
+                  )
+                ) : (
+                  <>
+                    {i < 3 ? t(item.short) : t(i === 3 ? 'Left' : 'Right')}
+                    <small>{t(i < 3 ? 'Mirror' : 'Shoulder')}</small>
+                  </>
+                )}
               </span>
-              {state === 'recent' ? ' ✓' : ''}
+              {!compact && state === 'recent' ? ' ✓' : ''}
             </button>
           );
         })}

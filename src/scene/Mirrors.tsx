@@ -51,17 +51,29 @@ function Frame({ texture, width, x, y, aspect }: FrameProps) {
   );
 }
 
-export function Mirrors({ model }: { model: RefObject<Group | null> }) {
+export function Mirrors({
+  model,
+  compact = false,
+}: {
+  model: RefObject<Group | null>;
+  compact?: boolean;
+}) {
   const eco = usePreferences((s) => s.eco);
   const evening = usePreferences((s) => s.evening);
   const look = useObservation((s) => s.active);
   const { width, height } = useThree((state) => state.size);
   const narrow = width < 720;
-  const sideWidth = Math.min(width * (narrow ? 0.235 : 0.154), height * 0.275);
-  const rearWidth = Math.min(width * (narrow ? 0.44 : 0.26), height * 0.44);
-  const sideY = -0.105 * height - sideWidth / 3.6;
+  const sideWidth = compact
+    ? Math.min(width * 0.105, height * 0.25)
+    : Math.min(width * (narrow ? 0.235 : 0.154), height * 0.275);
+  const rearWidth = compact
+    ? Math.min(width * 0.207, height * 0.54)
+    : Math.min(width * (narrow ? 0.44 : 0.26), height * 0.44);
+  const sideY = -(compact ? 0.17 : 0.105) * height - sideWidth / 3.6;
   const rearY =
-    height / 2 - (width < 640 ? 64 : Math.max(26, height * 0.058)) - rearWidth / 3.5;
+    height / 2 -
+    (compact ? 12 : width < 640 ? 64 : Math.max(26, height * 0.058)) -
+    rearWidth / 3.5;
   const rear = useFBO(448, 128, { type: UnsignedByteType });
   const left = useFBO(252, 140, { type: UnsignedByteType });
   const right = useFBO(252, 140, { type: UnsignedByteType });
@@ -162,14 +174,14 @@ export function Mirrors({ model }: { model: RefObject<Group | null> }) {
           <Frame
             texture={left.texture}
             width={sideWidth}
-            x={-0.48 * width}
+            x={-(compact ? 0.44 : 0.48) * width}
             y={sideY}
             aspect={1.8}
           />
           <Frame
             texture={right.texture}
             width={sideWidth}
-            x={0.48 * width - sideWidth}
+            x={(compact ? 0.44 : 0.48) * width - sideWidth}
             y={sideY}
             aspect={1.8}
           />

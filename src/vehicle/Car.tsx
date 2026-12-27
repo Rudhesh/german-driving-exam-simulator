@@ -46,6 +46,7 @@ import {
 } from './dynamics';
 
 export type VehicleProps = {
+  compactCockpit?: boolean;
   input: RefObject<DriverInput>;
   view: View;
   steeringWheel: RefObject<SVGSVGElement | null>;
@@ -71,7 +72,14 @@ function SignalLights({ side }: { side: number }) {
   );
 }
 
-export function Car({ input, report, onReady, view, steeringWheel }: VehicleProps) {
+export function Car({
+  input,
+  report,
+  onReady,
+  view,
+  steeringWheel,
+  compactCockpit,
+}: VehicleProps) {
   const { eco, evening, quality } = usePreferences();
   const { world, rapier } = useRapier();
   const body = useRef<RapierRigidBody>(null);
@@ -248,8 +256,8 @@ export function Car({ input, report, onReady, view, steeringWheel }: VehicleProp
     <>
       {view === 'Driver' && !shoulder && (
         <>
-          <Cockpit state={state} />
-          <Mirrors model={model} />
+          <Cockpit state={state} compact={compactCockpit} />
+          <Mirrors model={model} compact={compactCockpit} />
         </>
       )}
       <directionalLight

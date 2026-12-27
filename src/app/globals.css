@@ -174,7 +174,7 @@ body {
   height: auto;
   aspect-ratio: 1;
 }
-[data-touch='true'] > div[role='status']:not([data-rotate]) {
+[data-touch='true'] > div[role='status']:not([data-rotate], .drive-start) {
   top: 48px;
   right: var(--edge);
   font-size: 12px;
@@ -459,5 +459,57 @@ body {
 @media (max-height: 290px) {
   .cockpit-actions {
     grid-template-columns: repeat(6, 44px);
+  }
+}
+
+.drive-start {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 110%, #17475a, transparent 70%), #071422;
+  color: #65eed6;
+  text-align: center;
+}
+.drive-start[data-ready='true'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.32s ease,
+    visibility 0s 0.32s;
+}
+.drive-track {
+  height: 3px;
+  width: min(64vw, 260px);
+  margin: 24px auto 16px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ffffff20;
+}
+.drive-track::before {
+  content: '';
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  animation: drive-sweep 1.45s ease-in-out infinite;
+}
+@keyframes drive-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(225%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drive-track::before {
+    animation: none;
+    width: 100%;
+  }
+  .drive-start[data-ready='true'] {
+    transition: none;
   }
 }

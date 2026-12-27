@@ -1,6 +1,6 @@
 'use client';
 import { Horn } from '@/hud/AudioControls';
-import { startDrive } from '@/vehicle/sound';
+import { enableSound, startDrive } from '@/vehicle/sound';
 import { parkingMode, parkingStarts } from '@/maps/parking';
 import { useSavedLanguage } from '@/i18n/language';
 import { useText } from '@/i18n/language';
@@ -17,7 +17,7 @@ import { useReview } from '@/hud/reviewClock';
 import { CockpitReadout, DrivingHud } from '@/hud/DrivingHud';
 import { CockpitIcon, MobileDrivingControls } from '@/hud/MobileDrivingControls';
 import { views, type View } from '@/scene/cameras';
-import { useProgress } from '@react-three/drei';
+import { mapData, sceneMaps } from '@/maps/startup';
 import { useSignalControls } from '@/vehicle/signals';
 import dynamic from 'next/dynamic';
 import { useDriverInput, type Gear } from '@/vehicle/controls';
@@ -67,36 +67,24 @@ function LoadError() {
     </div>
   );
 }
-function LoadingOverlay() {
-  const t = useText();
-  const { progress } = useProgress();
-  const percent = Math.round(progress);
+function LoadingOverlay({ label, ready = false }: { label: string; ready?: boolean }) {
   return (
-    <div
-      role="status"
-      className="absolute inset-0 z-10 grid place-items-center bg-sky-100"
-    >
-      <div className="flex flex-col items-center gap-3 px-6 text-center">
-        <h2 className="text-3xl font-bold text-slate-900">Fahrstadt</h2>
-        <p className="font-semibold text-slate-700">{t('Loading the road…')}</p>
-        <div
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={percent}
-          aria-label={t('Loading the road…')}
-          className="h-2.5 w-64 max-w-[70vw] overflow-hidden rounded-full bg-slate-300"
+    <div role="status" className="drive-start" data-ready={ready}>
+      <div>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 96 40"
+          className="mx-auto w-20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
         >
-          {progress > 0 ? (
-            <div
-              className="h-full rounded-full bg-slate-900 transition-[width] duration-300 ease-out"
-              style={{ width: `${percent}%` }}
-            />
-          ) : (
-            <div className="h-full w-2/5 animate-pulse rounded-full bg-slate-900" />
-          )}
-        </div>
-        <p className="text-sm font-semibold text-slate-500">{percent}%</p>
+          <path d="M8 37 40 4 M88 37 56 4 M48 7v4m0 7v6m0 8v5" />
+        </svg>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-white">Fahrstadt</h1>
+        <div className="drive-track" />
+        <p className="text-sm font-medium text-slate-200">{label}</p>
       </div>
     </div>
   );
@@ -111,25 +99,34 @@ export default function Home() {
     open = useWorld((s) => s.open);
   const [failed, setFailed] = useState(false);
   const [geometry, setGeometry] = useState<RoadGeometry>();
+  const [loaded, setLoaded] = useState(0);
   useEffect(() => {
-    const controller = new AbortController();
-    const load = (path: string) =>
-      fetch(path, { signal: controller.signal }).then((r) => {
-        if (!r.ok) throw Error(path);
-        return r.json();
-      });
-    Promise.all([
-      load('/maps/fahrstadt/network.json'),
-      load('/maps/fahrstadt/geometry.json'),
-    ])
-      .then(([network, geometry]: [RoadNetwork, RoadGeometry]) => {
+    let active = true;
+    function fail() {
+      if (active) setFailed(true);
+    }
+    mapData<RoadNetwork>('network')
+      .then((network) => {
+        if (!active) return;
         useWorld.setState({ network });
-        setGeometry(geometry);
+        void import('@/scene/RoadScene').then((m) => m.warmScene()).catch(fail);
+        let count = 0;
+        Promise.all(
+          sceneMaps.map(async (name) => {
+            const data = await mapData(name);
+            if (active) setLoaded(++count);
+            return data;
+          }),
+        )
+          .then(([roads]) => {
+            if (active) setGeometry(roads as RoadGeometry);
+          })
+          .catch(fail);
       })
-      .catch(() => {
-        if (!controller.signal.aborted) setFailed(true);
-      });
-    return () => controller.abort();
+      .catch(fail);
+    return () => {
+      active = false;
+    };
   }, []);
   const [view, setView] = useState<View>('Driver');
   const look = useObservation((s) => s.active);
@@ -180,15 +177,13 @@ export default function Home() {
     window.clearTimeout(timer.current);
     if (note) timer.current = window.setTimeout(() => setMessage(''), 2000);
   }, []);
-  const onReady = useCallback(() => setReady(true), []);
-  if (!network || !geometry)
-    return failed ? (
-      <LoadError />
-    ) : (
-      <p className="grid h-dvh place-items-center bg-sky-100 font-semibold text-slate-900">
-        Loading Fahrstadt…
-      </p>
-    );
+  const onReady = useCallback(() => {
+    setReady(true);
+    startDrive(true);
+  }, []);
+  const portrait = useReview((s) => s.portrait);
+  if (failed) return <LoadError />;
+  if (!network) return <LoadingOverlay label={t('Loading Fahrstadt…')} />;
   const atlas = open && (
     <FahrstadtAtlas
       network={network}
@@ -196,7 +191,8 @@ export default function Home() {
         input.current.held.clear();
         useWorld.setState({ open: false, hasDriven: true });
         useReview.setState({ open: false });
-        startDrive(i >= 0);
+        if (ready) startDrive(i >= 0);
+        else enableSound();
         try {
           const synth = window.speechSynthesis;
           if (synth) {
@@ -219,6 +215,12 @@ export default function Home() {
     />
   );
   if (!ready && open) return atlas;
+  if (!geometry)
+    return (
+      <LoadingOverlay
+        label={t('Loading the road…') + ' ' + loaded + ' / ' + sceneMaps.length}
+      />
+    );
   return (
     <main
       data-touch={touch}
@@ -227,7 +229,12 @@ export default function Home() {
     >
       {atlas}
       <SceneBoundary>
-        {!ready && <LoadingOverlay />}
+        <LoadingOverlay
+          ready={ready}
+          label={
+            portrait ? t('Rotate your phone to landscape') : t('Preparing the 3D view…')
+          }
+        />
         <RoadScene
           geometry={geometry}
           view={showing}

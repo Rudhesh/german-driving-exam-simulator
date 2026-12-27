@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMapData } from '@/maps/startup';
+import { useEffect, useMemo } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { Group, InstancedMesh, Mesh, Object3D } from 'three';
 import { CuboidCollider, RigidBody } from '@react-three/rapier';
@@ -18,20 +19,11 @@ export function FahrstadtVegetation({
   clear: (x: number, z: number, radius: number) => boolean;
 }) {
   const { scene } = useGLTF('/town/trees.glb');
-  const [plants, setPlants] = useState<Plant[]>([]);
-  useEffect(() => {
-    const ctl = new AbortController();
-    fetch('/maps/fahrstadt/vegetation.json', { signal: ctl.signal })
-      .then((r) => {
-        if (!r.ok) throw Error('Vegetation unavailable');
-        return r.json();
-      })
-      .then((list: Plant[]) => setPlants(list.filter((p) => clear(p.x, p.z, p.radius))))
-      .catch((e) => {
-        if (!ctl.signal.aborted) console.error(e);
-      });
-    return () => ctl.abort();
-  }, [clear]);
+  const list = useMapData<Plant[]>('vegetation');
+  const plants = useMemo(
+    () => list.filter((p) => clear(p.x, p.z, p.radius)),
+    [list, clear],
+  );
   const group = useMemo(() => {
     const group = new Group(),
       tiles = new Map<string, Plant[]>(),

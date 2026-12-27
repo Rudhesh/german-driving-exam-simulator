@@ -2,7 +2,7 @@ import { usePreferences } from '@/hud/preferences';
 import { useTownTexture } from './townTexture';
 import { DoubleSide, type Texture } from 'three';
 import { useEffect, useMemo } from 'react';
-import { BufferGeometry, Float32BufferAttribute } from 'three';
+import { BufferAttribute, BufferGeometry, Float32BufferAttribute } from 'three';
 import Infrastructure from '@/app/road-preview/Infrastructure';
 const markingKeys = [
   'solidLines',
@@ -41,15 +41,17 @@ function Surface({
   const geometry = useMemo(() => {
     const positions = new Float32Array((points.length / 2) * 3);
     for (let i = 0; i < points.length / 2; i++) {
-      positions.set([points[i * 2], height, points[i * 2 + 1]], i * 3);
+      positions[3 * i] = points[2 * i];
+      positions[3 * i + 1] = height;
+      positions[3 * i + 2] = points[2 * i + 1];
     }
     const mesh = new BufferGeometry();
-    mesh.setAttribute('position', new Float32BufferAttribute(positions, 3));
+    mesh.setAttribute('position', new BufferAttribute(positions, 3));
     if (map)
       mesh.setAttribute(
         'uv',
-        new Float32BufferAttribute(
-          points.map((v) => v / 3.2),
+        new BufferAttribute(
+          Float32Array.from(points, (v) => v / 3.2),
           2,
         ),
       );

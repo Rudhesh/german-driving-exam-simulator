@@ -106,12 +106,12 @@ export function Car({
     if (sun.current && model.current) sun.current.target = model.current;
     const car = attachVehicle(world, body.current!);
     controller.current = car;
-    onReady();
+
     return () => {
       controller.current = null;
       world.removeVehicleController(car);
     };
-  }, [world, onReady]);
+  }, [world]);
 
   useBeforePhysicsStep(() => {
     const car = controller.current;
@@ -206,10 +206,35 @@ export function Car({
       }
     }
   });
-  useFrame(({ camera, size }) => {
+  // A submitted WebGL frame can still be queued behind shader compilation.
+  // Poll once per frame without blocking the browser or reading pixels back.
+  const startup = useRef<{ submitted: boolean; fence: WebGLSync | null; ready: boolean }>(
+    { submitted: false, fence: null, ready: false },
+  );
+  useFrame(({ camera, size, gl }) => {
     const car = controller.current;
     const chassis = model.current?.parent;
     if (!car || !chassis) return;
+    const stage = startup.current;
+    if (!stage.ready && ticks.current > 0) {
+      const context = gl.getContext() as WebGL2RenderingContext;
+      if (!stage.submitted) stage.submitted = true;
+      else if (!stage.fence && context.fenceSync) {
+        stage.fence = context.fenceSync(context.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        context.flush();
+        if (!stage.fence) {
+          stage.ready = true;
+          onReady();
+        }
+      } else if (
+        !stage.fence ||
+        context.clientWaitSync(stage.fence, 0, 0) !== context.TIMEOUT_EXPIRED
+      ) {
+        context.deleteSync(stage.fence);
+        stage.ready = true;
+        onReady();
+      }
+    }
     const { x, y, z } = chassis.position;
     const goal = session.current ? lot[session.current.mode] : undefined;
     follow(

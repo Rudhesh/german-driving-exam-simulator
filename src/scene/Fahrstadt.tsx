@@ -12,8 +12,11 @@ import { FahrstadtSurfaces, type RoadGeometry } from './FahrstadtSurfaces';
 function RaisedSurface({ points, height }: { points: number[]; height: number }) {
   const [vertices, indices] = useMemo(() => {
     const vertices = new Float32Array((points.length / 2) * 3);
-    for (let i = 0; i < points.length / 2; i++)
-      vertices.set([points[i * 2], height, points[i * 2 + 1]], i * 3);
+    for (let i = 0; i < points.length / 2; i++) {
+      vertices[i * 3] = points[i * 2];
+      vertices[i * 3 + 1] = height;
+      vertices[i * 3 + 2] = points[i * 2 + 1];
+    }
     return [
       vertices,
       Uint32Array.from({ length: points.length / 2 }, (_, i) => i),

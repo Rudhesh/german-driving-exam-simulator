@@ -1,3 +1,4 @@
+import { useMapData } from '@/maps/startup';
 import {
   priorityStep,
   initialPriority,
@@ -18,7 +19,7 @@ import {
 import { Model, fleet } from './Models';
 import { pedestrianPositions } from './pedestrianPositions';
 import { carPositions, cyclistPositions } from './cyclistPositions';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useBeforePhysicsStep } from '@react-three/rapier';
 import { RigidBody, CuboidCollider, type RapierRigidBody } from '@react-three/rapier';
 import { useWorld } from '@/maps/world';
@@ -65,43 +66,16 @@ function pose(p: ReturnType<typeof path>, distance: number) {
   };
 }
 export function FahrstadtTraffic() {
-  const [data, setData] = useState<{
-    lessons: PrioritySite[];
-    routes: Route[];
-    plans: Record<string, SignalPlan>;
-  } | null>(null);
-  useEffect(() => {
-    const c = new AbortController();
-    Promise.all(
-      [
-        'traffic',
-        'infrastructure',
-        'cross-town',
-        'priority-traffic',
-        'district-traffic',
-      ].map(async (name) => {
-        const r = await fetch(`/maps/fahrstadt/${name}.json`, { signal: c.signal });
-        if (!r.ok) throw Error(name);
-        return r.json();
-      }),
-    )
-      .then(([routes, infra, shuttles, lessons, districts]) =>
-        setData({
-          lessons,
-          routes: [
-            ...routes,
-            ...districts,
-            ...shuttles.map((r: Route) => ({ ...r, shuttle: true })),
-          ],
-          plans: infra.plans,
-        }),
-      )
-      .catch((e) => {
-        if (!c.signal.aborted) console.error('Traffic unavailable', e);
-      });
-    return () => c.abort();
-  }, []);
-  return data ? <Fleet {...data} /> : null;
+  const routes = useMapData<Route[]>('traffic');
+  const districts = useMapData<Route[]>('district-traffic');
+  const shuttles = useMapData<Route[]>('cross-town');
+  const lessons = useMapData<PrioritySite[]>('priority-traffic');
+  const { plans } = useMapData<{ plans: Record<string, SignalPlan> }>('infrastructure');
+  const fleet = useMemo(
+    () => [...routes, ...districts, ...shuttles.map((r) => ({ ...r, shuttle: true }))],
+    [routes, districts, shuttles],
+  );
+  return <Fleet routes={fleet} plans={plans} lessons={lessons} />;
 }
 // Spread cars by road rather than duplicating positions on shared sections.
 function makeSeeds(routes: Route[], lessons: PrioritySite[]) {

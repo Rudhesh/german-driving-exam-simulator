@@ -1,4 +1,5 @@
 'use client';
+import { mapData, useMapData } from '@/maps/startup';
 import {usePreferences} from '@/hud/preferences'
 import {AdditiveBlending} from 'three'
 import { useWorld } from '@/maps/world';
@@ -41,7 +42,7 @@ const shapes: Record<string, string> = {
 };
 import { BufferGeometry, Float32BufferAttribute, TextureLoader, SRGBColorSpace, LinearMipmapLinearFilter } from 'three';
 import { useMemo } from 'react';
-function Sign({ code, height, limit }: { code: string; height: number; limit?: number }) {
+function signSource(code: string, limit?: number) {
   const shape =
     code === '274'
       ? `<circle cx="50" cy="50" r="44" stroke="#c51f30" stroke-width="10" fill="white"/><text x="50" y="65" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" textLength="${(limit ?? 0) > 99 ? 66 : 57}" lengthAdjust="spacingAndGlyphs" font-weight="bold" font-size="46">${limit}</text>`
@@ -52,7 +53,20 @@ function Sign({ code, height, limit }: { code: string; height: number; limit?: n
     encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="${wide ? 1024 : 512}" height="${wide ? 256 : 512}" viewBox="0 0 ${wide ? 400 : 100} 100">${shape}</svg>`,
     );
-  const texture = useLoader(TextureLoader, src);
+  return src;
+}
+
+export async function warmInfrastructure() {
+  for (const texture of ['BaseColor', 'Normal', 'Roughness', 'Metallic'])
+    useLoader.preload(TextureLoader, '/town/traffic-light/' + texture + '.webp');
+  const data = await mapData<Data>('infrastructure');
+  for (const src of new Set(data.signs.map((s) => signSource(s.code, s.limit))))
+    useLoader.preload(TextureLoader, src);
+}
+
+function Sign({ code, height, limit }: { code: string; height: number; limit?: number }) {
+  const wide = code === '220';
+  const texture = useLoader(TextureLoader, signSource(code, limit));
   const surface = useMemo(() => {
     const copy = texture.clone();
     copy.colorSpace = SRGBColorSpace;
@@ -100,10 +114,10 @@ function Sign({ code, height, limit }: { code: string; height: number; limit?: n
 import lightModel from './traffic-light-model.json';
 function TrafficLightModel({ state }: { state: string }) {
   const eco=usePreferences(s=>s.eco);
-  const source = useLoader(TextureLoader, '/town/traffic-light/BaseColor.png');
-  const normal = useLoader(TextureLoader, '/town/traffic-light/Normal.png');
-  const rough = useLoader(TextureLoader, '/town/traffic-light/Roughness.png');
-  const metal = useLoader(TextureLoader, '/town/traffic-light/Metallic.png');
+  const source = useLoader(TextureLoader, '/town/traffic-light/BaseColor.webp');
+  const normal = useLoader(TextureLoader, '/town/traffic-light/Normal.webp');
+  const rough = useLoader(TextureLoader, '/town/traffic-light/Roughness.webp');
+  const metal = useLoader(TextureLoader, '/town/traffic-light/Metallic.webp');
   const geometry = useMemo(() => lightModel.map(part => {
     const g = new BufferGeometry();
     g.setAttribute('position', new Float32BufferAttribute(part.position, 3));
@@ -120,36 +134,24 @@ function TrafficLightModel({ state }: { state: string }) {
   useEffect(() => () => base.dispose(), [base]);
   useEffect(() => () => geometry.forEach(g => g.dispose()), [geometry]);
   return <group>
-    {!eco && (['red','amber','green'] as const).map((c,k)=>
+    {!eco && (['red', 'amber', 'green'] as const).map((c,k)=>
       (state===c || (state==='redAmber' && k<2)) && <mesh key={'halo'+c} position={[0,3.275-k*.2235,.034]}>
         <planeGeometry args={[.53,.53]}/>
         <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending}
           vertexShader="varying vec2 p;void main(){p=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}"
-          fragmentShader={`varying vec2 p;void main(){gl_FragColor=vec4(vec3(${['1.,.07,.02','1.,.57,.01','.02,1.,.24'][k]}),.46*pow(max(0.,1.-2.*length(p)),2.));}`}/>
+          fragmentShader={`varying vec2 p;void main(){gl_FragColor=vec4(vec3(${['1.,.07,.02', '1.,.57,.01', '.02,1.,.24'][k]}),.46*pow(max(0.,1.-2.*length(p)),2.));}`}/>
       </mesh>)}
     <mesh geometry={geometry[0]}><meshStandardMaterial map={base} normalMap={normal} roughnessMap={rough} metalnessMap={metal} metalness={1} roughness={1}/></mesh>
-    {(['red','amber','green'] as const).map((c,k) => <mesh key={c} geometry={geometry[k+1]}><meshBasicMaterial toneMapped={false} color={state === c || (state === 'redAmber' && c !== 'green') ? {red:'#ff2020',amber:'#ffb500',green:'#00df48'}[c] : {red:'#391010',amber:'#392a0c',green:'#10351a'}[c]}/></mesh>)}
+    {(['red', 'amber', 'green'] as const).map((c,k) => <mesh key={c} geometry={geometry[k+1]}><meshBasicMaterial toneMapped={false} color={state === c || (state === 'redAmber' && c !== 'green') ? {red:'#ff2020',amber:'#ffb500',green:'#00df48'}[c] : {red:'#391010',amber:'#392a0c',green:'#10351a'}[c]}/></mesh>)}
   </group>;
 }
 export default function Infrastructure() {
-  const [data, setData] = useState<Data>();
+  const data = useMapData<Data>('infrastructure');
   const [seconds, setSeconds] = useState(0);
-  useEffect(() => {
-    const c = new AbortController();
-    fetch('/maps/fahrstadt/infrastructure.json', { signal: c.signal })
-      .then((r) => {
-        if (!r.ok) throw Error('Infrastructure unavailable');
-        return r.json();
-      })
-      .then(setData)
-      .catch(() => {});
-    return () => c.abort();
-  }, []);
   useFrame(({ clock }) => {
     const t = Math.floor(useWorld.getState().signalSample?.seconds ?? clock.elapsedTime);
     if (t !== seconds) setSeconds(t);
   });
-  if (!data) return null;
   return (
     <group>
       {data.signs.map((s, i) => (

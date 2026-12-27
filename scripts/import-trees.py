@@ -4,9 +4,15 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]; out=root/'public/town'; out.mkdir(exist_ok=True)
 with zipfile.ZipFile(sys.argv[1]) as z:
  d=json.loads(z.read('scene.gltf')); raw=z.read('scene.bin'); buf=bytearray(); views=[]; access=[]; meshes=[]; nodes=[]; materials=[]; textures=[]; images=[]; samplers=[]; meta=[]
+ offsets={}
  def append(data,**kw):
   while len(buf)%4:buf.append(0)
-  i=len(views);views.append(dict(buffer=0,byteOffset=len(buf),byteLength=len(data),**kw));buf.extend(data);return i
+  key=bytes(data)
+  if key not in offsets:
+   offsets[key]=len(buf)
+   buf.extend(data)
+  views.append(dict(buffer=0,byteOffset=offsets[key],byteLength=len(data),**kw))
+  return len(views)-1
  def remap(arr,old,fn,cache):
   if old not in cache:cache[old]=len(arr);arr.append(None);arr[cache[old]]=fn(old)
   return cache[old]

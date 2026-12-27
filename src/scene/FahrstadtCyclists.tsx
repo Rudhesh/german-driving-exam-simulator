@@ -1,8 +1,9 @@
+import { useMapData } from '@/maps/startup';
 import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { cyclistRoster, type Rider } from './cyclistRoster';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useBeforePhysicsStep } from '@react-three/rapier';
 import { RigidBody, CuboidCollider, type RapierRigidBody } from '@react-three/rapier';
 import { AnimationMixer, Quaternion, Vector3, Group } from 'three';
@@ -23,24 +24,11 @@ type Route = {
   speed: number;
 };
 export function FahrstadtCyclists() {
-  const [routes, setRoutes] = useState<(Route & { rider: Rider })[]>([]);
-  useEffect(() => {
-    const c = new AbortController();
-    fetch('/maps/fahrstadt/cyclists.json', { signal: c.signal })
-      .then((r) => {
-        if (!r.ok) throw Error('cyclists');
-        return r.json();
-      })
-      .then((data: Route[]) => {
-        if (c.signal.aborted) return;
-        const roster = cyclistRoster(data.length);
-        setRoutes(data.map((route, i) => ({ ...route, rider: roster[i] })));
-      })
-      .catch((e) => {
-        if (!c.signal.aborted) console.error(e);
-      });
-    return () => c.abort();
-  }, []);
+  const data = useMapData<Route[]>('cyclists');
+  const routes = useMemo(() => {
+    const roster = cyclistRoster(data.length);
+    return data.map((route, i) => ({ ...route, rider: roster[i] }));
+  }, [data]);
   return (
     <>
       {routes.map((r) => (

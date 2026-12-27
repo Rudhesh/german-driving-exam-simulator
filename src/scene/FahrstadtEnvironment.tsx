@@ -1,3 +1,4 @@
+import { useMapData } from '@/maps/startup';
 import { clearance } from './clearance';
 import { entrance } from '@/maps/data/parking.json';
 import type { RoadGeometry } from './FahrstadtSurfaces';
@@ -7,7 +8,7 @@ import { useWorld } from '@/maps/world';
 import { useTownTexture } from './townTexture';
 import { MarketPark } from './MarketPark';
 import { FahrstadtVegetation } from './FahrstadtVegetation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   Group,
   InstancedMesh,
@@ -105,23 +106,10 @@ export function FahrstadtEnvironment({
   roads: RoadGeometry;
 }) {
   const eco = usePreferences((s) => s.eco);
-  const [data, setData] = useState<Environment>();
+  const data = useMapData<Environment>('environment');
   useEffect(() => {
-    const controller = new AbortController();
-    fetch('/maps/fahrstadt/environment.json', { signal: controller.signal })
-      .then((r) => {
-        if (!r.ok) throw Error('Environment unavailable');
-        return r.json();
-      })
-      .then((scene: Environment) => {
-        useWorld.setState({ footprints: scene.buildings });
-        setData(scene);
-      })
-      .catch((e) => {
-        if (!controller.signal.aborted) console.error(e);
-      });
-    return () => controller.abort();
-  }, []);
+    useWorld.setState({ footprints: data.buildings });
+  }, [data]);
   const batches = useMemo(() => {
     if (!data) return [];
     const b = data.buildings.filter((v) => v.style !== 'market');

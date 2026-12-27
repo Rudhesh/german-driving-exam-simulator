@@ -1,3 +1,4 @@
+import { mapData } from '@/maps/startup';
 import { ExamReport, resultLabel } from './ExamReport';
 import {
   faultPlace,
@@ -143,13 +144,14 @@ export function FahrstadtExaminer({
   const [stopAlert, setStopAlert] = useState(false);
   useEffect(() => {
     const c = new AbortController();
-    fetch('/maps/fahrstadt/infrastructure.json', { signal: c.signal })
-      .then((r) => {
-        if (!r.ok) throw Error('Signal data unavailable');
-        return r.json();
-      })
+    mapData<NonNullable<typeof signalData>>('infrastructure')
       .then((d) => {
-        if (Array.isArray(d.gates) && Array.isArray(d.stopGates) && d.plans)
+        if (
+          !c.signal.aborted &&
+          Array.isArray(d.gates) &&
+          Array.isArray(d.stopGates) &&
+          d.plans
+        )
           setSignalData(d);
       })
       .catch(() => {});
@@ -209,12 +211,10 @@ export function FahrstadtExaminer({
   const [reaction, setReaction] = useState<number | null>(null);
   useEffect(() => {
     const c = new AbortController();
-    fetch('/maps/fahrstadt/pedestrians.json', { signal: c.signal })
-      .then((r) => {
-        if (!r.ok) throw Error('pedestrian data');
-        return r.json();
+    mapData<{ routes: Crossing[] }>('pedestrians')
+      .then((d) => {
+        if (!c.signal.aborted) setCrossings(d.routes);
       })
-      .then((d) => setCrossings(d.routes))
       .catch(() => {});
     return () => c.abort();
   }, []);

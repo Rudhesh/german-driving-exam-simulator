@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMapData } from '@/maps/startup';
+import { useEffect, useMemo, useRef } from 'react';
 import { useBeforePhysicsStep } from '@react-three/rapier';
 import { RigidBody, CuboidCollider, type RapierRigidBody } from '@react-three/rapier';
 import { Quaternion, Vector3, AnimationMixer } from 'three';
@@ -26,21 +27,7 @@ type Route = {
 };
 type Data = { routes: Route[]; bus: { x: number; z: number; w: number; d: number } };
 export function FahrstadtPedestrians() {
-  const [data, setData] = useState<Data | null>(null);
-  useEffect(() => {
-    const c = new AbortController();
-    fetch('/maps/fahrstadt/pedestrians.json', { signal: c.signal })
-      .then((r) => {
-        if (!r.ok) throw Error('pedestrians');
-        return r.json();
-      })
-      .then(setData)
-      .catch((e) => {
-        if (!c.signal.aborted) console.error(e);
-      });
-    return () => c.abort();
-  }, []);
-  if (!data) return null;
+  const data = useMapData<Data>('pedestrians');
   const b = data.bus;
   return (
     <>

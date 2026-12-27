@@ -1,9 +1,11 @@
+import { warmInfrastructure } from '@/app/road-preview/Infrastructure';
 import { Daylight } from './Daylight';
 import { usePreferences } from '@/hud/preferences';
 import { useText } from '@/i18n/language';
 import { useReview } from '@/hud/reviewClock';
-import { Canvas, useThree } from '@react-three/fiber';
-import { PerspectiveCamera } from '@react-three/drei';
+import { Canvas, useLoader, useThree } from '@react-three/fiber';
+import { TextureLoader } from 'three';
+import { PerspectiveCamera, useGLTF } from '@react-three/drei';
 import { CuboidCollider, Physics, RigidBody } from '@react-three/rapier';
 import { Suspense } from 'react';
 import { Car, type VehicleProps } from '@/vehicle/Car';
@@ -58,4 +60,40 @@ export default function RoadScene({
       </Suspense>
     </Canvas>
   );
+}
+
+// Populate the same loader caches used by the scene during route selection.
+export function warmScene() {
+  for (const path of [
+    'town/trees',
+    'models/peugeot206',
+    'models/fleet',
+    'models/train',
+    'models/cyclists/woman',
+    'models/cyclists/dressed',
+    'models/cyclists/child',
+    'town/walker-casual',
+    'town/walker-longsleeve',
+    'town/walker-suit',
+    'town/walker-shirt',
+  ]) {
+    useGLTF.preload('/' + path + '.glb');
+  }
+  for (const name of [
+    'asphalt',
+    'pavers',
+    'grass',
+    'market',
+    'roof',
+    'slate',
+    'front0',
+    'front1',
+    'front2',
+    'front3',
+    'front4',
+    'front5',
+  ]) {
+    useLoader.preload(TextureLoader, '/town/' + name + '.png');
+  }
+  return warmInfrastructure();
 }

@@ -40,7 +40,7 @@ export const viewport: Viewport = { viewportFit: 'cover' };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html style={{ background: '#071422' }} lang="en" suppressHydrationWarning>
       <body>
         {children}
         <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />

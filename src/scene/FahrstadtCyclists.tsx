@@ -24,7 +24,8 @@ type Route = {
   speed: number;
 };
 export function FahrstadtCyclists() {
-  const data = useMapData<Route[]>('cyclists');
+  const source=useMapData<Route[]>('cyclists')
+  const data=useMemo(()=>[...source,{id:'rosen',kind:'mixed',road:'R2-R3',speed:3.6,points:[[782,840],[782,750]] as BikePoint[]}],[source]);
   const routes = useMemo(() => {
     const roster = cyclistRoster(data.length);
     return data.map((route, i) => ({ ...route, rider: roster[i] }));

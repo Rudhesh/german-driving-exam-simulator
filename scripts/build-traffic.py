@@ -33,7 +33,10 @@ def connector(a,b,node):
 loop=n['mainLoop']; routes=[]
 for idx,seq in enumerate([loop, [x for x in loop[:7]]+['N']+loop[7:], loop[:10]+['Q']+loop[10:],
  ['D','N','E','D'], ['E','E1','E2','F','E'], ['G','Q','H','G'], ['H','O','I','H'],
- ['D','E','N','D'],['G','H','Q','G'],['H','I','O','H']]):
+ ['D','E','N','D'],['G','H','Q','G'],['H','I','O','H'],
+ ['L','W2','W3','R3','K','L'],
+ ['L','A','M','B','B2','C','C2','C2south','R0','R1','R2','W2','L'],
+ ['K','R3','V3','V2','V1','V0','R0','C2south','C2','D','E','F','G','H','I','J','Jmerge','Jexit','K']]):
  legs=[]
  for u,v in zip(seq,seq[1:]):
   r=next((r for r in roads.values() if (r['from'],r['to'])==(u,v) or not r['oneWay'] and (r['to'],r['from'])==(u,v)),None)

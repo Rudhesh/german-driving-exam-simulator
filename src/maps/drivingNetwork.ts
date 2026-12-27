@@ -34,7 +34,7 @@ export function roadSpawn(road: Road) {
   };
 }
 export function trainingStarts(network: RoadNetwork) {
-  return ['A-M', 'M-B', 'C2-D', 'E-E1', 'H-I', 'Jmerge-Jexit', 'F-G', 'C-C2'].map(
+  return ['A-M', 'M-B', 'C2-D', 'E-E1', 'H-I', 'J-Jmerge', 'F-G', 'C2south-R0'].map(
     (id) => {
       const road = network.roads.find((r) => r.id === id);
       if (!road) throw Error(`Missing spawn road ${id}`);

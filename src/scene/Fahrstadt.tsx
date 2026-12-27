@@ -1,3 +1,4 @@
+import {ThroughTraffic} from './ThroughTraffic';
 import {PracticeTraffic} from './PracticeTraffic';
 import { PracticeParking } from './PracticeParking';
 import { TownRailway } from './Railway';
@@ -33,7 +34,7 @@ export function Fahrstadt({ data }: { data: RoadGeometry }) {
       <TownRailway />
       <FahrstadtEnvironment roads={data} physics />
       <group key={epoch}>
-        <FahrstadtTraffic /><PracticeTraffic/>
+        <FahrstadtTraffic /><PracticeTraffic/><ThroughTraffic/>
         <FahrstadtCyclists />
         <FahrstadtPedestrians />
       </group>

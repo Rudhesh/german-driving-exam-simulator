@@ -3,6 +3,16 @@ import type { Exam } from './mockExam';
 import lot from '../maps/data/parking.json' with { type: 'json' };
 
 export const places: Record<string, string[]> = {
+  'C2-C2south':['Lindenweg · Residential approach','Lindenweg · Zufahrt zum Wohngebiet'],
+ 'C2south-R0':['Rosenhöhe · Priority from the right 1','Rosenhöhe · Rechts vor links 1'],
+ 'R0-R1':['Rosenhöhe · Priority from the right 2 · Limited view','Rosenhöhe · Rechts vor links 2 · Eingeschränkte Sicht'],
+ 'R1-R2':['Rosenhöhe · Priority from the right 3','Rosenhöhe · Rechts vor links 3'],
+ 'R2-R3':['Rosenhöhe · Turning around','Rosenhöhe · Umkehren'],
+ 'return:R2-R3':['Rosenhöhe · Leaving the turning bay','Rosenhöhe · Aus der Wendebucht fahren'],
+ 'return:R1-R2':['Rosenhöhe · Northbound through the neighbourhood','Rosenhöhe · Weiter nach Norden'],
+ 'return:R0-R1':['Rosenhöhe · Passing the gardens','Rosenhöhe · An den Gärten vorbei'],
+ 'return:C2south-R0':['Rosenhöhe · Leaving the 30 zone','Rosenhöhe · Ende der Tempo-30-Zone'],
+ 'return:C2-C2south':['Lindenweg · Turn towards school','Lindenweg · Abbiegen zur Schule'],
   'A-M': ['Marktforum · Left turn towards the market', 'Marktforum · Links zum Markt'],
   parking: [
     'Market car park · Reverse into the bay',

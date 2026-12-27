@@ -1,3 +1,4 @@
+import {fullRoute,orientMatch,districtLegs} from '@/rules/advancedRoute';
 import {motorText} from '@/rules/motorway';
 import {turnText} from '@/rules/turning';
 import {decisions} from '@/rules/residential';
@@ -117,7 +118,7 @@ export function FahrstadtExaminer({
   const [detail, setDetail] = useState(false);
   const lang = useLanguage((s) => s.lang);
   const paused = useReview((s) => s.open || s.portrait);
-  const roads = useMemo(() => routeRoads(network, cues), [network]);
+  const roads=useMemo(()=>mock?fullRoute(network,routeRoads(network,cues)):routeRoads(network,cues),[network,mock]);
   const locate = useMemo(() => speedLocator(network, limits), [network]);
   const [speedState, setSpeedState] = useState(initialSpeed);
   const [limit, setLimit] = useState<number | null>(null);
@@ -392,7 +393,21 @@ export function FahrstadtExaminer({
   const [log, setLog] = useState<Record<string, Partial<Counts>>>({});
   const previous = useRef<Partial<Counts>>({});
   const [dismissed, setDismissed] = useState(false);
-  const rows = reviewRows(exam, bay, log);
+  const assessment:Record<string,string[]>={}
+ for(let i=0;i<3;i++){
+ const result=results[i]
+ if(result&&result!=='pass')assessment[districtLegs[i+1]]=[decisions[result][+de]]
+ }
+ const turningResult=useWorld(s=>s.turn),error=useWorld(s=>s.turnError)
+ const motorwayErrors=useWorld(s=>s.motorIssues)
+ if(error||turningResult!=='pass')assessment['R2-R3']=[turnText[error??'wrong'][+de]]
+ if(motorwayErrors.length)assessment['Jmerge-Jexit']=motorwayErrors.map(k=>motorText[k][+de])
+ const rows=reviewRows(exam,bay,log).map(row=>{
+ const notes=assessment[row.road]??[]
+ if(row.status==='missed')return row
+ if(!notes.length&&districtLegs.slice(1,4).includes(row.road)&&!results[districtLegs.indexOf(row.road)-1])return {...row,status:'missed' as const,points:row.points+5}
+ return notes.length?{...row,status:'failed' as const,points:row.points+5*notes.length}:row
+ })
   const latest = rows.at(-1);
   const [guidance, setGuidance] = useState('');
   useEffect(() => {
@@ -400,7 +415,7 @@ export function FahrstadtExaminer({
     const timer = window.setInterval(() => {
       const pose = useWorld.getState().signalSample;
       if (!pose) return;
-      const match = locateExam(network, pose);
+      const match=orientMatch(locateExam(network,pose),roads);
       const cue = useWorld.getState().parking?.cue;
       const phase = bayStep(bay, exam.index, pose.x, pose.z, cue);
       if (phase !== bay) setBay(phase);
@@ -534,7 +549,11 @@ export function FahrstadtExaminer({
           ? de
             ? 'Prüfung beendet.'
             : 'Exam finished.'
-          : (!onRoute
+          : onRoute&&target.id==='R2-R3'?turnText.find[+de]:
+ onRoute&&target.id==='J-Jmerge'?motorText.join[+de]:
+ onRoute&&target.id==='Jmerge-Jexit'?motorText[useWorld.getState().motor][+de]:
+ onRoute&&target.id==='C-C2'?(de?'An der nächsten Kreuzung rechts ins Wohngebiet abbiegen.':'At the next junction, turn right into the residential area.'):
+ (!onRoute
               ? de
                 ? 'Zurück zur Prüfungsstrecke. '
                 : 'Returning to the exam route. '
@@ -687,7 +706,7 @@ export function FahrstadtExaminer({
       )}
       {mock && exam.finished && !dismissed && (
         <ExamReport
-          rows={rows}
+          notes={assessment} rows={rows}
           de={de}
           close={() => {
             setDismissed(true);

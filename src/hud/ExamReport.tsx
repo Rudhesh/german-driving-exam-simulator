@@ -10,11 +10,11 @@ export function resultLabel(row: Rows[number], de: boolean) {
   return label[+de] + ' · ' + places[row.road][+de];
 }
 export function ExamReport({
-  rows,
+  notes={},rows,
   de,
   close,
 }: {
-  rows: Rows;
+  notes?:Record<string,string[]>;rows: Rows;
   de: boolean;
   close: () => void;
 }) {
@@ -63,6 +63,7 @@ export function ExamReport({
                 <h4 className="font-bold">{places[row.road][+de]}</h4>
                 <b className="text-rose-700">−{row.points}</b>
               </div>
+              {notes[row.road]?.map(message=><p key={message}>{message}</p>)}
               {row.status === 'missed' && (
                 <p className="mt-1 text-sm">
                   {row.road === 'parking'
@@ -82,7 +83,7 @@ export function ExamReport({
                 </p>
               ))}
               {row.status === 'failed' &&
-                !Object.keys(row.issues).length &&
+                !notes[row.road]&&!Object.keys(row.issues).length &&
                 t(
                   'Repeat the bay exercise with full observation and clearance.',
                   'Wiederholen Sie das Einparken mit Rundumblick und Abstand.',

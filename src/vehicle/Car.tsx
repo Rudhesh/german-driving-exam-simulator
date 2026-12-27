@@ -33,8 +33,8 @@ import {
   useRapier,
   type RapierRigidBody,
 } from '@react-three/rapier';
-import { useEffect, useMemo, useRef, type RefObject } from 'react';
-import { Group, DirectionalLight, Mesh, MeshBasicMaterial, Object3D } from 'three';
+import { useEffect, useRef, type RefObject } from 'react';
+import { Group, DirectionalLight, Mesh, MeshBasicMaterial } from 'three';
 import type { DriverInput } from './controls';
 import {
   attachVehicle,
@@ -47,7 +47,6 @@ import {
 
 export type VehicleProps = {
   compactCockpit?: boolean;
-  headlights?: boolean;
   input: RefObject<DriverInput>;
   view: View;
   steeringWheel: RefObject<SVGSVGElement | null>;
@@ -73,24 +72,6 @@ function SignalLights({ side }: { side: number }) {
   );
 }
 
-function HeadlightBeam() {
-  const target = useMemo(() => new Object3D(), []);
-  return (
-    <>
-      <primitive object={target} position={[0, -0.5, -14]} />
-      <spotLight
-        position={[0, 0.1, -1.85]}
-        target={target}
-        angle={0.37}
-        penumbra={0.8}
-        intensity={135}
-        distance={33}
-        color="#fff4e5"
-      />
-    </>
-  );
-}
-
 export function Car({
   input,
   report,
@@ -98,7 +79,6 @@ export function Car({
   view,
   steeringWheel,
   compactCockpit,
-  headlights,
 }: VehicleProps) {
   const { eco, evening, quality } = usePreferences();
   const { world, rapier } = useRapier();
@@ -326,7 +306,6 @@ export function Car({
         angularDamping={1.8}
       >
         <CuboidCollider args={[0.86, 0.29, 1.96]} mass={1200} />
-        {headlights && <HeadlightBeam />}
         <group ref={model} name="learner-car" visible={view !== 'Driver'}>
           <PeugeotPart />
           <Plates />

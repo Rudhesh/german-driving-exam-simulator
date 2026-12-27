@@ -38,7 +38,6 @@ body {
 .drive-pad,
 [data-compact-looks] [data-look]:not([data-look='rear']),
 .cockpit-actions button,
-.cockpit-pause,
 [data-touch='true'] .mobile-camera-tools button {
   color: #fff;
   background: linear-gradient(160deg, var(--control-top), var(--control-bottom));
@@ -360,18 +359,17 @@ body {
 }
 [data-compact-cockpit] header {
   top: var(--cockpit-actions-top);
+  justify-content: flex-end;
   padding: 0 var(--edge);
   align-items: flex-start;
   z-index: 21;
 }
 .cockpit-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(44px, 1fr));
-  gap: clamp(4px, 0.7vw, 7px);
-  width: min(22vw, 218px);
+  grid-template-columns: repeat(3, 44px);
+  gap: 4px;
 }
-.cockpit-actions button,
-.cockpit-pause {
+.cockpit-actions button {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -386,19 +384,12 @@ body {
   line-height: 1.1;
   cursor: pointer;
 }
-.cockpit-actions button {
-  height: clamp(44px, 10.8dvh, 54px);
-}
-[data-compact-cockpit] header .cockpit-actions button,
-[data-compact-cockpit] header .cockpit-pause {
-  min-height: 44px;
-  padding: 2px 3px;
-}
 [data-compact-cockpit] header .cockpit-actions button {
-  font-size: clamp(10px, 1.25vw, 13px);
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
 }
-.cockpit-actions svg,
-.cockpit-pause svg {
+.cockpit-actions svg {
   width: clamp(17px, 3vw, 26px);
   height: clamp(17px, 3vw, 26px);
   flex-shrink: 0;
@@ -409,7 +400,6 @@ body {
 }
 .cockpit-actions button[aria-pressed='true'],
 .cockpit-actions button:active,
-.cockpit-pause:active,
 [data-compact-looks] [data-look]:not([data-look='rear'])[aria-pressed='true'],
 [data-touch='true'] [data-mobile-indicator][aria-pressed='true'] {
   --control-top: #1d5b59f2;
@@ -441,33 +431,33 @@ body {
 }
 [data-compact-cockpit] .coach-panel {
   top: var(--cockpit-actions-top);
-  left: calc(var(--edge) + 52px);
+  left: var(--edge);
   right: auto;
-  width: min(31vw, 280px);
+  width: clamp(192px, 26vw, 230px);
+  padding: 0 7px 5px;
+  font-size: 11px;
+  line-height: 1.25;
   max-height: 35dvh;
   overflow: auto;
   touch-action: pan-y;
-  background: #12202ceb;
+  background: #0a1929cf;
 }
 [data-compact-cockpit] .coach-panel button {
   min-height: 44px;
   min-width: 44px;
 }
 [data-compact-cockpit] .coach-panel > div:first-child {
-  flex-wrap: nowrap;
-  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  gap: 2px;
 }
 @media (max-width: 600px) {
   [data-compact-looks] .look-icon {
     display: none;
   }
-  [data-compact-cockpit] .coach-panel {
-    width: min(40vw, 235px);
-  }
 }
-@media (max-height: 335px) {
+@media (max-height: 290px) {
   .cockpit-actions {
-    grid-template-columns: repeat(4, minmax(44px, 1fr));
-    width: min(44vw, 340px);
+    grid-template-columns: repeat(6, 44px);
   }
 }

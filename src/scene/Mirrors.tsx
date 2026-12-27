@@ -69,7 +69,7 @@ export function Mirrors({
   const rearWidth = compact
     ? Math.min(width * 0.207, height * 0.54)
     : Math.min(width * (narrow ? 0.44 : 0.26), height * 0.44);
-  const sideY = -(compact ? 0.17 : 0.105) * height - sideWidth / 3.6;
+  const sideY = -(compact ? 0.145 : 0.105) * height - sideWidth / 3.6;
   const rearY =
     height / 2 -
     (compact ? 12 : width < 640 ? 64 : Math.max(26, height * 0.058)) -
@@ -181,9 +181,7 @@ export function Mirrors({
           <Frame
             texture={right.texture}
             width={sideWidth}
-            x={
-              (compact && height > 335 ? 0.2 : compact ? 0.44 : 0.48) * width - sideWidth
-            }
+            x={0.48 * width - sideWidth}
             y={sideY}
             aspect={1.8}
           />

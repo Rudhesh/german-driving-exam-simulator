@@ -97,7 +97,6 @@ export default function Home() {
     return () => controller.abort();
   }, []);
   const [view, setView] = useState<View>('Driver');
-  const [headlights, setHeadlights] = useState(false);
   const look = useObservation((s) => s.active);
   const showing = look ? 'Driver' : view;
   const compact = touch && view === 'Driver';
@@ -188,7 +187,6 @@ export default function Home() {
           geometry={geometry}
           view={showing}
           compactCockpit={compact}
-          headlights={touch && headlights}
           steeringWheel={wheel}
           onReady={onReady}
           input={input}
@@ -197,31 +195,16 @@ export default function Home() {
 
         <header className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-2 sm:p-5">
           {compact && ready ? (
-            <>
-              <button
-                type="button"
-                className="cockpit-pause pointer-events-auto"
-                aria-label={t('Pause and open map')}
-                onClick={() => {
-                  useReview.setState({ open: true });
-                  useWorld.setState({ open: true });
-                }}
-              >
-                <CockpitIcon name="pause" />
-              </button>
-              <MobileDrivingControls
-                gear={gear}
-                shift={shift}
-                camera={cycle}
-                cameraLabel={t('Change camera, current view') + ' ' + t(view)}
-                reset={() => {
-                  setExamKey((k) => k + 1);
-                  reset();
-                }}
-                headlights={headlights}
-                toggleHeadlights={() => setHeadlights((on) => !on)}
-              />
-            </>
+            <MobileDrivingControls
+              gear={gear}
+              shift={shift}
+              camera={cycle}
+              cameraLabel={t('Change camera, current view') + ' ' + t(view)}
+              pause={() => {
+                useReview.setState({ open: true });
+                useWorld.setState({ open: true });
+              }}
+            />
           ) : (
             <>
               <button
@@ -235,7 +218,7 @@ export default function Home() {
               </button>
               {ready && (
                 <div className="mobile-camera-tools pointer-events-auto flex items-center gap-2">
-                  <Horn icon={touch ? <CockpitIcon name="horn" /> : undefined} />
+                  {!touch && <Horn />}
                   <button
                     type="button"
                     aria-label={t('Change camera, current view') + ' ' + t(view)}
@@ -247,32 +230,34 @@ export default function Home() {
                       C
                     </kbd>
                     {touch && <CockpitIcon name="camera" />}
-                    {t(view)}
+                    {!touch && t(view)}
                   </button>
-                  <button
-                    type="button"
-                    aria-label={t('Reset car')}
-                    className="pointer-events-auto flex cursor-pointer items-center gap-2 rounded-full bg-[#112839]/95 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-slate-700"
-                    onClick={() => {
-                      setExamKey((k) => k + 1);
-                      reset();
-                    }}
-                  >
-                    <svg
-                      aria-hidden="true"
-                      width="17"
-                      height="17"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                  {!touch && (
+                    <button
+                      type="button"
+                      aria-label={t('Reset car')}
+                      className="pointer-events-auto flex cursor-pointer items-center gap-2 rounded-full bg-[#112839]/95 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-slate-700"
+                      onClick={() => {
+                        setExamKey((k) => k + 1);
+                        reset();
+                      }}
                     >
-                      <path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7" />
-                    </svg>
-                    <span className="hidden min-[830px]:inline">{t('Reset car')}</span>
-                  </button>
+                      <svg
+                        aria-hidden="true"
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7" />
+                      </svg>
+                      <span className="hidden min-[830px]:inline">{t('Reset car')}</span>
+                    </button>
+                  )}
                 </div>
               )}
             </>

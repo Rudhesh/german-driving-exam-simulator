@@ -130,7 +130,10 @@ function createMotor(ctx: AudioContext) {
   }
   function silent() {
     return (
-      !drive || paused(useReview.getState()) || document.hidden || !document.hasFocus()
+      !drive ||
+      paused(useReview.getState()) ||
+      document.hidden ||
+      (!useReview.getState().touch && !document.hasFocus())
     );
   }
   function volume() {
@@ -250,6 +253,19 @@ function createMotor(ctx: AudioContext) {
       play('tock', cabin, 1.4, 0.28);
     }),
   ];
+  function recover() {
+    if (disposed || silent() || !usePreferences.getState().volume) return;
+    if (ctx.state !== 'running' && ctx.state !== 'closed') {
+      void ctx
+        .resume()
+        .then(volume)
+        .catch(() => usePreferences.setState({ unavailable: true }));
+    }
+  }
+  window.addEventListener('pointerup', recover, true);
+  window.addEventListener('touchend', recover, true);
+  window.addEventListener('pageshow', recover);
+  document.addEventListener('visibilitychange', recover);
   window.addEventListener('blur', volume);
   window.addEventListener('focus', volume);
   document.addEventListener('visibilitychange', volume);
@@ -258,6 +274,7 @@ function createMotor(ctx: AudioContext) {
     pressed,
     begin(fresh: boolean) {
       drive = true;
+      recover();
       volume();
       if (fresh) {
         pressed(false);
@@ -277,6 +294,10 @@ function createMotor(ctx: AudioContext) {
       disposed = true;
       abort.abort();
       release.forEach((fn) => fn());
+      window.removeEventListener('pointerup', recover, true);
+      window.removeEventListener('touchend', recover, true);
+      window.removeEventListener('pageshow', recover);
+      document.removeEventListener('visibilitychange', recover);
       window.removeEventListener('blur', volume);
       window.removeEventListener('focus', volume);
       document.removeEventListener('visibilitychange', volume);
@@ -287,6 +308,15 @@ function createMotor(ctx: AudioContext) {
 let sound: ReturnType<typeof createMotor> | undefined;
 export function enableSound() {
   if (!usePreferences.getState().volume) return;
+  if (!sound && useReview.getState().touch) {
+    try {
+      const session = (navigator as Navigator & { audioSession?: { type: string } })
+        .audioSession;
+      if (session) session.type = 'playback';
+    } catch {
+      // Some mobile browsers expose a read-only audio session.
+    }
+  }
   try {
     sound ??= createMotor(new AudioContext());
     if (sound.ctx.state === 'suspended')

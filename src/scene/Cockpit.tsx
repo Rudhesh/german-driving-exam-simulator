@@ -172,8 +172,13 @@ function navigation(c: Pen, compact = false) {
 function compactCluster(c: Pen, car: DriveState) {
   const { speed, limit } = useInstruments.getState();
   const { lit, side } = useSignal.getState();
-  c.fillStyle = '#090e14';
-  c.fillRect(0, 0, 480, 150);
+  const face = c.createLinearGradient(0, 0, 0, 150);
+  face.addColorStop(0, '#203241');
+  face.addColorStop(1, '#060c13');
+  c.fillStyle = face;
+  c.fillRect(0, 0, 540, 150);
+  c.fillStyle = '#415360';
+  c.fillRect(166, 25, 1, 100);
   c.lineWidth = 8;
   c.lineCap = 'round';
   const gauge = (color: string, fraction: number) => {
@@ -182,8 +187,12 @@ function compactCluster(c: Pen, car: DriveState) {
     c.strokeStyle = color;
     c.stroke();
   };
-  gauge('#45515b', 1);
-  if (speed > 0) gauge('#58ec39', Math.min(speed / (limit || 100), 1));
+  gauge('#384957', 1);
+  if (speed > 0)
+    gauge(
+      limit && speed > limit ? '#ff6069' : '#53edbb',
+      Math.min(speed / (limit || 100), 1),
+    );
   label(c, String(speed), 87, 87, 58, limit && speed > limit ? '#ff6069' : 'white', 800);
   label(c, 'km/h', 87, 125, 22, '#e6edf2');
   for (const [direction, sign] of [
@@ -191,24 +200,24 @@ function compactCluster(c: Pen, car: DriveState) {
     ['right', -1],
   ] as const) {
     c.save();
-    c.translate(direction === 'left' ? 173 : 207, 54);
+    c.translate(direction === 'left' ? 190 : 224, 46);
     c.scale(sign, 1);
     c.fillStyle = lit && side === direction ? '#58ec39' : '#39454e';
     c.fill(new Path2D('M -14 0 L -3 -10 V -5 H 11 V 5 H -3 V 10 Z'));
     c.restore();
   }
-  label(c, car.gear, 190, 101, 38, 'white', 800);
+  label(c, car.gear, 207, 97, 44, '#91f5d6', 800);
   if (limit !== null) {
-    disk(c, 256, 91, 29, '#ff292e');
-    disk(c, 256, 91, 23, 'white');
-    label(c, String(limit), 256, 92, limit > 99 ? 20 : 26, '#0b1015', 800);
+    disk(c, 276, 76, 35, '#ff343c');
+    disk(c, 276, 76, 28, 'white');
+    label(c, String(limit), 276, 77, limit > 99 ? 24 : 30, '#0b1015', 800);
   }
   c.save();
   c.beginPath();
-  c.roundRect(296, 17, 169, 116, 10);
+  c.roundRect(324, 20, 202, 110, 12);
   c.clip();
-  c.translate(296, 17);
-  c.scale(169 / 360, 116 / 196);
+  c.translate(324, 20);
+  c.scale(202 / 360, 110 / 196);
   navigation(c, true);
   c.restore();
 }
@@ -221,7 +230,7 @@ function Display({
   compact?: boolean;
   state: RefObject<DriveState>;
 }) {
-  const w = map ? 360 : 480,
+  const w = map ? 360 : compact ? 540 : 480,
     h = map ? 196 : 150;
   const { texture, refresh } = useMemo(() => {
     const surface = document.createElement('canvas');
@@ -402,7 +411,7 @@ export function Cockpit({
         </group>
       </group>
       {compact && (
-        <group position={[width * 0.028, -395, 100]} scale={[(width * 0.76) / 480, 1, 1]}>
+        <group position={[0, -350, 124]} scale={Math.min(1.26, width / 615)}>
           <Display compact state={state} />
         </group>
       )}

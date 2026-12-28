@@ -370,10 +370,10 @@ export function Car({
       )}
       <directionalLight
         ref={sun}
-        intensity={evening ? 2.45 : 3.65}
-        color={evening ? '#ffb079' : '#fff1d8'}
+        intensity={evening ? 2.45 : 3.5}
+        color={evening ? '#ffb079' : '#fff0d6'}
         castShadow={!eco}
-        shadow-radius={2}
+        shadow-radius={2.5}
         shadow-mapSize={quality === 'high' ? [2048, 2048] : [1024, 1024]}
         shadow-camera-left={-38}
         shadow-camera-right={38}

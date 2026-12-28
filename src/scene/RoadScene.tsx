@@ -48,7 +48,7 @@ export default function RoadScene({
         <Physics paused={paused} timeStep={step} updatePriority={-2}>
           <Camera view={props.view} />
           <hemisphereLight
-            args={evening ? ['#c9d5ff', '#e89d79', 1.22] : ['#daeaff', '#efd9bc', 1.47]}
+            args={evening ? ['#c9d5ff', '#e89d79', 1.22] : ['#d5e8ff', '#ded1b9', 1.68]}
           />
           <Car {...props} />
           <Daylight />

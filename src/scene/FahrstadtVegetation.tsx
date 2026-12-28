@@ -1,3 +1,6 @@
+import { useFrame } from '@react-three/fiber';
+import { usePreferences } from '@/hud/preferences';
+import { Color, type Material } from 'three';
 import { useMapData } from '@/maps/startup';
 import { useEffect, useMemo } from 'react';
 import { useGLTF } from '@react-three/drei';
@@ -24,7 +27,34 @@ export function FahrstadtVegetation({
     () => list.filter((p) => clear(p.x, p.z, p.radius)),
     [list, clear],
   );
-  const group = useMemo(() => {
+  const eco = usePreferences((s) => s.eco);
+  const { group, leaves, updateWind } = useMemo(() => {
+    const wind = { value: 0 };
+    const leaves = new Map<Material, Material>();
+    function foliage(source: Material) {
+      if (eco || !/^(leaves|needles)/.test(source.name)) return source;
+      let copy = leaves.get(source);
+      if (!copy) {
+        copy = source.clone();
+        copy.onBeforeCompile = (shader) => {
+          shader.uniforms.windTime = wind;
+          // Contract towards the local trunk only, never expand the clearance envelope.
+          shader.vertexShader =
+            'uniform float windTime;\n' +
+            shader.vertexShader.replace(
+              '#include <begin_vertex>',
+              `
+          #include <begin_vertex>
+          vec2 root=instanceMatrix[3].xz;
+          float sway=sin(windTime*1.35+dot(root,vec2(.21,.17))+position.y*.59);
+          transformed.xz*=1.-(.007+.007*sway)*smoothstep(.2,3.,position.y);
+          `,
+            );
+        };
+        leaves.set(source, copy);
+      }
+      return copy;
+    }
     const group = new Group(),
       tiles = new Map<string, Plant[]>(),
       pose = new Object3D();
@@ -38,13 +68,19 @@ export function FahrstadtVegetation({
       if (!template) throw Error('Missing tree model');
       template.traverse((child) => {
         if (!(child instanceof Mesh)) return;
-        const batch = new InstancedMesh(child.geometry, child.material, list.length);
+        const batch = new InstancedMesh(
+          child.geometry,
+          foliage(child.material),
+          list.length,
+        );
         list.forEach((p, i) => {
           pose.position.set(p.x, 0, p.z);
           pose.rotation.set(0, p.yaw, 0);
           pose.scale.setScalar(p.scale);
           pose.updateMatrix();
           batch.setMatrixAt(i, pose.matrix);
+          const shade = 0.91 + 0.08 * Math.sin(p.x * 7 + p.z);
+          batch.setColorAt(i, new Color(shade, shade * 0.96, shade * 0.88));
         });
         batch.instanceMatrix.needsUpdate = true;
         batch.computeBoundingSphere();
@@ -52,13 +88,21 @@ export function FahrstadtVegetation({
         group.add(batch);
       });
     }
-    return group;
-  }, [scene, plants]);
+    return {
+      group,
+      leaves,
+      updateWind(time: number) {
+        wind.value = time;
+      },
+    };
+  }, [scene, plants, eco]);
+  useFrame(({ clock }) => updateWind(clock.elapsedTime));
   useEffect(
     () => () => {
+      leaves.forEach((m) => m.dispose());
       group.children.forEach((c) => (c as InstancedMesh).dispose());
     },
-    [group],
+    [group, leaves],
   );
   return (
     <>

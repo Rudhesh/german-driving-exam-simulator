@@ -161,7 +161,9 @@ export function FahrstadtSurfaces({ data }: { data: RoadGeometry }) {
  #include <map_fragment>
  vec2 p=vMapUv;
  float field=sin(p.x*.9+sin(p.y))*cos(p.y*1.6)+.4*sin(p.x*3.+p.y);
- diffuseColor.rgb*=vec3(.86,.95,.81)+field*vec3(.14,.08,.04);
+ diffuseColor.rgb*=vec3(.84,.84,.71)+field*vec3(.14,.085,.03);
+ float meadow=smoothstep(.15,.83,sin(p.x*.22+p.y*.19)*cos(p.y*.34));
+ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.34,1.03,.82),meadow);
  `,
             );
           }}

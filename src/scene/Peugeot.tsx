@@ -42,6 +42,25 @@ export function PeugeotPart({ wheel = false }: { wheel?: boolean }) {
         });
         finish.dispose();
       } else node.material = finish;
+      if (high && !rubber) {
+        const surface: MeshStandardMaterial = node.material;
+        surface.customProgramCacheKey = () => (glass ? 'tinted-glass' : 'lacquer');
+        surface.onBeforeCompile = (shader) => {
+          // Approximate a distant treeline and sky in world space in every camera.
+          shader.fragmentShader = shader.fragmentShader.replace(
+            '#include <opaque_fragment>',
+            `
+          vec3 ray=reflect(-normalize(vViewPosition),normal);
+          float elevation=(vec4(ray,0.)*viewMatrix).y;
+          vec3 skyFill=mix(vec3(.045,.054,.047),vec3(.62,.75,.9),smoothstep(-.05,.17,elevation));
+          skyFill*=1.-.44*max(0.,elevation);
+          float grazing=1.-clamp(dot(normalize(vViewPosition),normal),0.,1.);
+          outgoingLight=mix(outgoingLight,skyFill,${glass ? '.19' : '.052'}+.29*grazing*grazing);
+          #include <opaque_fragment>
+          `,
+          );
+        };
+      }
       finishes.add(node.material);
     });
     return { instance: copy, finishes };

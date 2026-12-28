@@ -356,7 +356,7 @@ export function Car({
       wheel.children[0].rotation.x = car.wheelRotation(i) ?? 0;
     });
     if (brakes.current)
-      brakes.current.color.set(state.current.braking ? '#ff3e1f' : '#a50f1f');
+      brakes.current.color.set(state.current.braking ? '#ff3725' : '#78131b');
     if (reverse.current) reverse.current.visible = state.current.gear === 'R';
   }, -1);
 
@@ -421,11 +421,11 @@ export function Car({
           <Plates />
           <mesh position={[0, 0.731, 1.362]}>
             <boxGeometry args={[0.53, 0.042, 0.034]} />
-            <meshBasicMaterial ref={brakes} color="#a50f1f" />
+            <meshBasicMaterial ref={brakes} toneMapped={false} color="#a50f1f" />
           </mesh>
           <mesh ref={reverse} visible={false} position={[0, 0.027, 1.964]}>
             <boxGeometry args={[0.35, 0.06, 0.03]} />
-            <meshBasicMaterial color="white" />
+            <meshBasicMaterial toneMapped={false} color="#fff9e6" />
           </mesh>
           <SignalLights side={-1} />
           <SignalLights side={1} />

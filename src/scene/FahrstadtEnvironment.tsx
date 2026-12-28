@@ -16,6 +16,7 @@ import { MarketPark } from './MarketPark';
 import { FahrstadtVegetation } from './FahrstadtVegetation';
 import { useEffect, useMemo } from 'react';
 import {
+  Color,
   Group,
   InstancedMesh,
   IcosahedronGeometry,
@@ -111,6 +112,13 @@ export function Batch({
         o.scale.set(w, h, d);
         o.updateMatrix();
         m.setMatrixAt(i, o.matrix);
+        if (texture?.startsWith('front')) {
+          const shades = ['#f0e2d4', '#e0e7e4', '#fffafa', '#eec8af', '#d0d5d9'];
+          m.setColorAt(
+            i,
+            new Color(shades[Math.abs(Math.round(x * 13 + z * 7)) % shades.length]),
+          );
+        }
       });
       m.castShadow = !!map || shape === 'crown' || shape === 'tree';
       m.receiveShadow = true;
@@ -179,6 +187,23 @@ export function FahrstadtEnvironment({
       items: data.buildings
         .filter((v) => v.style === 'market')
         .map((v) => [v.x, v.h / 2, v.z, v.w, v.h, v.d]),
+    });
+    // Narrow projecting cornices and sandstone string courses follow the footprint.
+    groups.push({
+      color: '#ded6c5',
+      items: b
+        .filter((v) => v.h >= 7)
+        .map((v) => [v.x, v.h * 0.35, v.z, v.w + 0.22, 0.15, v.d + 0.22]),
+    });
+    groups.push({
+      color: '#51443e',
+      items: b.map((v) => [v.x, 0.16, v.z, v.w + 0.11, 0.32, v.d + 0.11]),
+    });
+    groups.push({
+      color: '#31574d',
+      items: b
+        .filter((v) => v.style === 'shop')
+        .map((v) => [v.x, v.h * 0.32, v.z, v.w + 0.86, 0.18, v.d + 0.86]),
     });
     for (const [index, texture] of ['roof', 'slate'].entries())
       groups.push({

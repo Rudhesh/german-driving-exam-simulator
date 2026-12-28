@@ -1,6 +1,6 @@
 import { usePreferences } from '@/hud/preferences';
 import { useTownTexture } from './townTexture';
-import { DoubleSide, type Texture } from 'three';
+import { DoubleSide, MeshStandardMaterial, type Texture } from 'three';
 import { useEffect, useMemo } from 'react';
 import { BufferAttribute, BufferGeometry, Float32BufferAttribute } from 'three';
 import Infrastructure from '@/app/road-preview/Infrastructure';
@@ -43,12 +43,56 @@ function tiles(points: number[]) {
 type SurfaceProps = { map?: Texture; points: number[]; color: string; height: number };
 function Surface(props: SurfaceProps) {
   const parts = useMemo(() => tiles(props.points), [props.points]);
-  return parts.map((points, i) => <Tile key={i} {...props} points={points} />);
-}
-function Tile({ points, color, height, map }: SurfaceProps) {
+  const { map, height, color } = props;
   const wet = usePreferences((s) => s.wet) && height === 0;
-  const finish =
-    height === 0 ? 'road' : height === 0.009 ? 'paint' : map ? 'stone' : 'plain';
+  const material = useMemo(() => {
+    const finish =
+      height === 0 ? 'road' : height === 0.009 ? 'paint' : map ? 'stone' : 'plain';
+    const result = new MeshStandardMaterial({
+      roughness: wet ? 0.24 : finish === 'stone' ? 0.85 : 0.94,
+      map: map ?? null,
+      emissive: height === 0.009 ? '#c3c0b9' : '#000000',
+      color: wet ? '#b0b7bc' : color,
+    });
+    result.customProgramCacheKey = () => (wet ? 'wet' : finish);
+    result.onBeforeCompile = (shader) => {
+      if (finish !== 'plain') {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          `
+          #include <map_fragment>
+          // Reuse existing grain without a second anisotropic lookup.
+          float variation=clamp((sampledDiffuseColor.g-.15)*.64,-.085,.11);
+          diffuseColor.rgb *= 1.+variation;
+          `,
+        );
+      }
+      if (wet)
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          `
+ float fresnel=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),5.);
+ outgoingLight=mix(outgoingLight,vec3(.62,.74,.85),fresnel*(.32-variation));
+ #include <opaque_fragment>`,
+        );
+    };
+    return result;
+  }, [map, height, color, wet]);
+  useEffect(() => () => material.dispose(), [material]);
+  return parts.map((points, i) => (
+    <Tile key={i} points={points} height={height} material={material} />
+  ));
+}
+function Tile({
+  points,
+  height,
+  material,
+}: {
+  points: number[];
+  height: number;
+  material: MeshStandardMaterial;
+}) {
+  const textured = !!material.map;
   const geometry = useMemo(() => {
     const positions = new Float32Array((points.length / 2) * 3);
     for (let i = 0; i < points.length / 2; i++) {
@@ -58,7 +102,7 @@ function Tile({ points, color, height, map }: SurfaceProps) {
     }
     const mesh = new BufferGeometry();
     mesh.setAttribute('position', new BufferAttribute(positions, 3));
-    if (map)
+    if (textured)
       mesh.setAttribute(
         'uv',
         new BufferAttribute(
@@ -68,41 +112,9 @@ function Tile({ points, color, height, map }: SurfaceProps) {
       );
     mesh.computeVertexNormals();
     return mesh;
-  }, [points, height, map]);
+  }, [points, height, textured]);
   useEffect(() => () => geometry.dispose(), [geometry]);
-  return (
-    <mesh geometry={geometry} receiveShadow>
-      <meshStandardMaterial
-        customProgramCacheKey={() => (wet ? 'wet' : finish)}
-        key={wet ? 'wet' : 'dry'}
-        roughness={wet ? 0.24 : finish === 'stone' ? 0.85 : 0.94}
-        map={map ?? null}
-        emissive={height === 0.009 ? '#c3c0b9' : '#000000'}
-        color={wet ? '#b0b7bc' : color}
-        onBeforeCompile={(shader) => {
-          if (finish !== 'plain') {
-            shader.fragmentShader = shader.fragmentShader.replace(
-              '#include <map_fragment>',
-              `
-          #include <map_fragment>
-          // Reuse existing grain without a second anisotropic lookup.
-          float variation=clamp((sampledDiffuseColor.g-.15)*.64,-.085,.11);
-          diffuseColor.rgb *= 1.+variation;
-          `,
-            );
-          }
-          if (wet)
-            shader.fragmentShader = shader.fragmentShader.replace(
-              '#include <opaque_fragment>',
-              `
- float fresnel=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),5.);
- outgoingLight=mix(outgoingLight,vec3(.62,.74,.85),fresnel*(.32-variation));
- #include <opaque_fragment>`,
-            );
-        }}
-      />
-    </mesh>
-  );
+  return <mesh geometry={geometry} material={material} receiveShadow />;
 }
 
 function Kerbs({ edges }: { edges: number[] }) {

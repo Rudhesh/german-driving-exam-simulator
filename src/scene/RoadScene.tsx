@@ -3,11 +3,11 @@ import { Daylight } from './Daylight';
 import { usePreferences } from '@/hud/preferences';
 import { useText } from '@/i18n/language';
 import { useReview } from '@/hud/reviewClock';
-import { Canvas, useLoader, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { ACESFilmicToneMapping, SRGBColorSpace, TextureLoader } from 'three';
 import { PerspectiveCamera, useGLTF } from '@react-three/drei';
 import { CuboidCollider, Physics, RigidBody } from '@react-three/rapier';
-import { Suspense } from 'react';
+import { Suspense, useRef } from 'react';
 import { Car, type VehicleProps } from '@/vehicle/Car';
 import { step } from '@/vehicle/dynamics';
 import type { View } from './cameras';
@@ -27,6 +27,34 @@ function Camera({ view }: { view: View }) {
       far={245}
     />
   );
+}
+
+function AdaptiveBudget() {
+  const sample = useRef({ elapsed: 0, frames: 0, cooldown: 3 });
+  useFrame((_, dt) => {
+    const state = sample.current;
+    if (dt > 0.5 || document.hidden) {
+      state.elapsed = state.frames = 0;
+      return;
+    }
+    if (state.cooldown > 0) {
+      state.cooldown -= dt;
+      return;
+    }
+    state.elapsed += dt;
+    state.frames++;
+    if (state.elapsed < 6) return;
+    const rate = state.frames / state.elapsed;
+    state.elapsed = state.frames = 0;
+    const step = usePreferences.getState().economyStep;
+    const next =
+      rate < 44 ? Math.min(2, step + 1) : rate > 56 ? Math.max(0, step - 1) : step;
+    if (next !== step) {
+      usePreferences.setState({ economyStep: next });
+      state.cooldown = 8;
+    }
+  });
+  return null;
 }
 
 export default function RoadScene({
@@ -52,6 +80,7 @@ export default function RoadScene({
     >
       <Suspense fallback={null}>
         <Physics paused={paused} timeStep={step} updatePriority={-2}>
+          {quality === 'auto' && <AdaptiveBudget />}
           <Camera view={props.view} />
           <hemisphereLight
             args={evening ? ['#c9d5ff', '#e89d79', 1.22] : ['#d5e8ff', '#ded1b9', 1.68]}

@@ -277,14 +277,20 @@ export function FahrstadtAtlas({
         </div>
         <div className="my-4 flex flex-wrap items-center gap-2 text-sm">
           {de ? 'Grafik' : 'Graphics'}
-          {(['low', 'medium', 'high'] as const).map((q, i) => (
+          {(['low', 'medium', 'high', 'auto'] as const).map((q, i) => (
             <button
               key={q}
               className="rounded-lg border border-white/25 px-3 py-2 aria-pressed:bg-sky-700"
               aria-pressed={q === quality}
-              onClick={() => usePreferences.setState({ quality: q, eco: q === 'low' })}
+              onClick={() =>
+                usePreferences.setState({ quality: q, economyStep: 0, eco: q === 'low' })
+              }
             >
-              {(de ? ['Niedrig', 'Mittel', 'Hoch'] : ['Low', 'Medium', 'High'])[i]}
+              {
+                (de
+                  ? ['Niedrig', 'Mittel', 'Hoch', 'Auto']
+                  : ['Low', 'Medium', 'High', 'Auto'])[i]
+              }
             </button>
           ))}
           <select

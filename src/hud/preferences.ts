@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 export const usePreferences = create(() => ({
   eco: false,
-  quality: 'medium' as 'low' | 'medium' | 'high',
+  economyStep: 0,
+  quality: 'medium' as 'low' | 'medium' | 'high' | 'auto',
   weather: 'sunny' as 'sunny' | 'cloudy' | 'overcast' | 'rain',
   wet: false,
   evening: false,

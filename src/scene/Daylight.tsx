@@ -13,13 +13,14 @@ import {
 import { usePreferences } from '@/hud/preferences';
 
 export function Daylight() {
-  const { evening, eco, weather } = usePreferences();
+  const { evening, eco, weather, economyStep } = usePreferences();
   const noise = useMemo(() => {
     let seed = 534;
-    const values = Uint8Array.from({ length: 4096 }, () => {
+    const values = new Uint8Array(4096);
+    for (let i = 0; i < values.length; i++) {
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed >>> 24;
-    });
+      values[i] = seed >>> 24;
+    }
     const map = new DataTexture(values, 64, 64, RedFormat);
     map.wrapS = map.wrapT = RepeatWrapping;
     map.magFilter = map.minFilter = LinearFilter;
@@ -36,9 +37,9 @@ export function Daylight() {
       time: { value: 0 },
       haze: { value: new Color(horizon) },
       blue: { value: new Color(grey ? '#83939f' : evening ? '#766ba4' : '#397cb7') },
-      clouds: { value: !eco },
+      clouds: { value: !eco && economyStep < 2 },
     }),
-    [eco, horizon, evening, noise, grey, weather],
+    [eco, horizon, evening, noise, grey, weather, economyStep],
   );
   const sky = useRef<ShaderMaterial>(null);
   useFrame(({ clock }) => {
@@ -46,7 +47,7 @@ export function Daylight() {
   });
   return (
     <>
-      {weather === 'rain' && !eco && <Rain />}
+      {weather === 'rain' && !eco && economyStep === 0 && <Rain />}
       <color attach="background" args={[horizon]} />
       <fog attach="fog" args={[horizon, 45, eco ? 125 : 175]} />
       <mesh frustumCulled={false} renderOrder={-1000}>

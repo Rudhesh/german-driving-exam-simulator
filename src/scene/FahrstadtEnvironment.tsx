@@ -113,7 +113,7 @@ export function Batch({
         o.updateMatrix();
         m.setMatrixAt(i, o.matrix);
         if (texture?.startsWith('front')) {
-          const shades = ['#f0e2d4', '#e0e7e4', '#fffafa', '#eec8af', '#d0d5d9'];
+          const shades = ['#f0e2d4', '#e0e7e4', '#fffafa', '#efd7c6', '#d0d5d9'];
           m.setColorAt(
             i,
             new Color(shades[Math.abs(Math.round(x * 13 + z * 7)) % shades.length]),
@@ -193,18 +193,13 @@ export function FahrstadtEnvironment({
       color: '#ded6c5',
       items: b
         .filter((v) => v.h >= 7)
-        .map((v) => [v.x, v.h * 0.35, v.z, v.w + 0.22, 0.15, v.d + 0.22]),
+        .map((v) => [v.x, v.h * 0.384, v.z, v.w + 0.23, 0.09, v.d + 0.23]),
     });
     groups.push({
       color: '#51443e',
       items: b.map((v) => [v.x, 0.16, v.z, v.w + 0.11, 0.32, v.d + 0.11]),
     });
-    groups.push({
-      color: '#31574d',
-      items: b
-        .filter((v) => v.style === 'shop')
-        .map((v) => [v.x, v.h * 0.32, v.z, v.w + 0.86, 0.18, v.d + 0.86]),
-    });
+
     for (const [index, texture] of ['roof', 'slate'].entries())
       groups.push({
         shape: 'roof',

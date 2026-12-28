@@ -53,6 +53,7 @@ export function Batch({
   items,
   color,
   shape = 'box',
+  texture,
   map,
 }: GroupData & { map?: Texture }) {
   const mesh = useMemo(() => {
@@ -87,6 +88,21 @@ export function Batch({
       map: map ?? null,
       roughness: 0.92,
     });
+    if (texture?.startsWith('front')) {
+      // Baked foot shading and grazing sky fill on blue window panes.
+      material.onBeforeCompile = (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          `
+          #include <map_fragment>
+          float glassPane = smoothstep(.008,.04,diffuseColor.b-diffuseColor.r);
+          float angle = 1.-abs(dot(normalize(vNormal), normalize(vViewPosition)));
+          diffuseColor.rgb += vec3(.07,.12,.17)*glassPane*(.28+angle*angle);
+          diffuseColor.rgb *= .69+.31*smoothstep(0.,.14,vMapUv.y);
+        `,
+        );
+      };
+    }
     for (const local of tiles.values()) {
       const m = new InstancedMesh(geometry, material, local.length);
       const o = new Object3D();
@@ -103,7 +119,7 @@ export function Batch({
       group.add(m);
     }
     return { group, geometry, material };
-  }, [items, color, shape, map]);
+  }, [items, color, shape, map, texture]);
   useEffect(
     () => () => {
       mesh.geometry.dispose();

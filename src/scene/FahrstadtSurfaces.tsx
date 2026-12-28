@@ -47,6 +47,8 @@ function Surface(props: SurfaceProps) {
 }
 function Tile({ points, color, height, map }: SurfaceProps) {
   const wet = usePreferences((s) => s.wet) && height === 0;
+  const finish =
+    height === 0 ? 'road' : height === 0.009 ? 'paint' : map ? 'stone' : 'plain';
   const geometry = useMemo(() => {
     const positions = new Float32Array((points.length / 2) * 3);
     for (let i = 0; i < points.length / 2; i++) {
@@ -71,19 +73,30 @@ function Tile({ points, color, height, map }: SurfaceProps) {
   return (
     <mesh geometry={geometry} receiveShadow>
       <meshStandardMaterial
-        customProgramCacheKey={() => (wet ? 'wet' : 'dry')}
+        customProgramCacheKey={() => (wet ? 'wet' : finish)}
         key={wet ? 'wet' : 'dry'}
-        roughness={wet ? 0.27 : 0.94}
+        roughness={wet ? 0.24 : finish === 'stone' ? 0.85 : 0.94}
         map={map ?? null}
-        emissive={height === 0.009 ? '#c7c5bd' : '#000000'}
+        emissive={height === 0.009 ? '#c3c0b9' : '#000000'}
         color={wet ? '#b0b7bc' : color}
         onBeforeCompile={(shader) => {
+          if (finish !== 'plain') {
+            shader.fragmentShader = shader.fragmentShader.replace(
+              '#include <map_fragment>',
+              `
+          #include <map_fragment>
+          // Reuse existing grain without a second anisotropic lookup.
+          float variation=clamp((sampledDiffuseColor.g-.15)*.64,-.085,.11);
+          diffuseColor.rgb *= 1.+variation;
+          `,
+            );
+          }
           if (wet)
             shader.fragmentShader = shader.fragmentShader.replace(
               '#include <opaque_fragment>',
               `
  float fresnel=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),5.);
- outgoingLight=mix(outgoingLight,vec3(.62,.74,.85),fresnel*.26);
+ outgoingLight=mix(outgoingLight,vec3(.62,.74,.85),fresnel*(.32-variation));
  #include <opaque_fragment>`,
             );
         }}

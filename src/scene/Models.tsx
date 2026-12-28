@@ -23,7 +23,10 @@ export function Model({ name }: { name: ModelName }) {
   const geometry = useModel(name);
   return (
     <mesh geometry={geometry} castShadow receiveShadow>
-      <meshStandardMaterial vertexColors roughness={0.53} />
+      <meshStandardMaterial
+        vertexColors
+        roughness={name === 'DrivingWheel' ? 0.89 : 0.43}
+      />
     </mesh>
   );
 }

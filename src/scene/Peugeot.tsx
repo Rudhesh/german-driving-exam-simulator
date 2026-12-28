@@ -1,17 +1,52 @@
 import { useGLTF } from '@react-three/drei';
-import { CanvasTexture, Mesh, SRGBColorSpace } from 'three';
+import {
+  CanvasTexture,
+  Mesh,
+  MeshStandardMaterial,
+  MeshPhysicalMaterial,
+  SRGBColorSpace,
+} from 'three';
 import { useEffect, useMemo } from 'react';
+
+import { usePreferences } from '@/hud/preferences';
 
 export function PeugeotPart({ wheel = false }: { wheel?: boolean }) {
   const { nodes } = useGLTF('/models/peugeot206.glb');
   const part = nodes[wheel ? 'Alloy' : 'Peugeot206'];
-  const instance = useMemo(() => {
+  const high = usePreferences((s) => s.quality === 'high');
+  const { instance, finishes } = useMemo(() => {
+    const finishes = new Set<MeshStandardMaterial>();
     const copy = part.clone();
     copy.traverse((node) => {
-      if (node instanceof Mesh) node.castShadow = node.receiveShadow = true;
+      if (!(node instanceof Mesh)) return;
+      node.castShadow = node.receiveShadow = true;
+      const source = node.material;
+      if (!(source instanceof MeshStandardMaterial)) return;
+      const paint = source.name === '206_BADANEH';
+      const glass = source.name === '206_glass';
+      const rim = source.name === '206_chrom';
+      const rubber = source.name === '206_LASTIK';
+      if (!(paint || glass || rim || rubber)) return;
+      const finish = source.clone();
+      finish.roughness = rubber ? 0.92 : glass ? 0.13 : rim ? 0.27 : 0.31;
+      finish.metalness = rubber || glass ? 0 : rim ? 0.66 : 0.29;
+      if (glass) finish.color.set('#354758');
+      if (paint && high) {
+        node.material = new MeshPhysicalMaterial({
+          color: finish.color,
+          map: finish.map,
+          roughness: 0.27,
+          metalness: 0.32,
+          clearcoat: 0.65,
+          clearcoatRoughness: 0.16,
+        });
+        finish.dispose();
+      } else node.material = finish;
+      finishes.add(node.material);
     });
-    return copy;
-  }, [part]);
+    return { instance: copy, finishes };
+  }, [part, high]);
+  useEffect(() => () => finishes.forEach((m) => m.dispose()), [finishes]);
   return <primitive object={instance} dispose={null} />;
 }
 export function Plates() {

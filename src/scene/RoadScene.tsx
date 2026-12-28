@@ -4,7 +4,7 @@ import { usePreferences } from '@/hud/preferences';
 import { useText } from '@/i18n/language';
 import { useReview } from '@/hud/reviewClock';
 import { Canvas, useLoader, useThree } from '@react-three/fiber';
-import { TextureLoader } from 'three';
+import { ACESFilmicToneMapping, SRGBColorSpace, TextureLoader } from 'three';
 import { PerspectiveCamera, useGLTF } from '@react-three/drei';
 import { CuboidCollider, Physics, RigidBody } from '@react-three/rapier';
 import { Suspense } from 'react';
@@ -43,6 +43,12 @@ export default function RoadScene({
       frameloop={paused ? 'demand' : 'always'}
       dpr={eco ? 0.8 : quality === 'high' ? [1, 1.5] : 1}
       gl={{ antialias: true, alpha: true }}
+      onCreated={({ gl }) => {
+        // Scene-only exposure. Instrument textures and sign artwork bypass tone mapping.
+        gl.outputColorSpace = SRGBColorSpace;
+        gl.toneMapping = ACESFilmicToneMapping;
+        gl.toneMappingExposure = 1.065;
+      }}
     >
       <Suspense fallback={null}>
         <Physics paused={paused} timeStep={step} updatePriority={-2}>

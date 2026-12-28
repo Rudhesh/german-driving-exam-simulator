@@ -1,124 +1,110 @@
-import { useEffect, useMemo } from 'react';
-import { CanvasTexture, SRGBColorSpace } from 'three';
+import { useGLTF } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
+import { Suspense, useEffect, useMemo, useState } from 'react';
+import {
+  BatchedMesh,
+  Group,
+  Matrix4,
+  Mesh,
+  type Material,
+  CanvasTexture,
+  SRGBColorSpace,
+} from 'three';
 import district from '@/maps/data/residential.json';
 import { RigidBody, CuboidCollider } from '@react-three/rapier';
 import { Model } from './Models';
-import { Batch, Painted, type GroupData } from './FahrstadtEnvironment';
+import { Batch, type GroupData } from './FahrstadtEnvironment';
+import { tempoPlots } from './tempoPlots';
 
-const batches = new Map<string, GroupData>();
-function build() {
-  for (const plot of [...district.plots, ...district.sidePlots]) {
-    const [x, z, f, style, seed] = plot;
-    const side = district.sidePlots.includes(plot);
-    const h = style % 3 === 0 ? 3.2 : 5.7,
-      w = style % 2 ? 12 : 9;
-    function part(
-      color: string,
-      u: number,
-      y: number,
-      v: number,
-      a: number,
-      b: number,
-      c: number,
-      shape: GroupData['shape'] = 'box',
-      texture?: string,
-    ) {
-      const k = [shape, color, texture].join();
-      if (!batches.has(k)) batches.set(k, { color, shape, texture, items: [] });
-      batches
-        .get(k)!
-        .items.push(
-          side ? [x + f * v, y, z + u, c, b, a] : [x + u, y, z + f * v, a, b, c],
-        );
+// The four roots share textures. Each material gets one GPU batch with
+// independent instance bounds for the driver, shadow camera and mirrors.
+function HouseBatches() {
+  const { nodes } = useGLTF('/town/tempo30.glb');
+  const group = useMemo(() => {
+    const root = new Group();
+    const parts = new Map<Material, { mesh: Mesh; variant: number }[]>();
+    for (let variant = 0; variant < 4; variant++) {
+      nodes['Plot_H0' + (variant + 1)].traverse((mesh) => {
+        if (!(mesh instanceof Mesh)) return;
+        const list = parts.get(mesh.material) ?? [];
+        list.push({ mesh, variant });
+        parts.set(mesh.material, list);
+      });
     }
-    const trim = '#fff7e2',
-      dark = '#33465a',
-      hedge = '#496738',
-      brick = '#ab5540';
-    part(
-      ['#f8eaca', brick, '#eed0a6', '#faf5e8', '#ab604e', '#f2d89e', '#c37958'][style],
-      -1,
-      h / 2,
-      15,
-      w,
-      h,
-      9,
-    );
-    part(
-      ['#c26144', '#6c7278', '#99533f'][seed % 3],
-      -1,
-      h + 1.6,
-      15,
-      w + 1,
-      3.2,
-      10,
-      side || style === 3 ? 'roof' : 'gable',
-      seed % 3 ? 'slate' : 'roof',
-    );
-    part(brick, -3, h + 2.7, 15, 0.68, 2, 0.75);
-    for (const u of [-4, 2])
-      for (let y = 1.6; y < h; y += 2.7) {
-        for (const v of [10.47, 19.53]) {
-          part(trim, u, y, v, 1.95, 1.65, 0.12);
-          for (const t of [-0.46, 0.46])
-            part(dark, u + t, y, v + (v < 15 ? -0.08 : 0.08), 0.81, 1.42, 0.09);
+    const matrix = new Matrix4();
+    for (const [material, list] of parts) {
+      const batch = new BatchedMesh(
+        tempoPlots.length,
+        list.reduce((sum, p) => sum + p.mesh.geometry.attributes.position.count, 0),
+        list.reduce((sum, p) => sum + p.mesh.geometry.index!.count, 0),
+        material,
+      );
+      batch.sortObjects = false;
+      batch.castShadow = batch.receiveShadow = true;
+      for (const { mesh, variant } of list) {
+        const id = batch.addGeometry(mesh.geometry);
+        for (const plot of tempoPlots) {
+          if (plot.variant !== variant) continue;
+          matrix.makeRotationY(plot.yaw).setPosition(...plot.position);
+          batch.setMatrixAt(batch.addInstance(id), matrix);
         }
       }
-    part(trim, -1, 1.2, 10.43, 1.6, 2.4, 0.15);
-    part(dark, -1, 1.1, 10.32, 1.32, 2.2, 0.12);
-    part(dark, -1, 2.52, 10, 2.2, 0.15, 1.3);
-    // Shaded sills, private flower boxes and a slatted garage door.
-    for (const u of [-4, 2]) {
-      part(trim, u, 0.77, 10.36, 2.1, 0.09, 0.34);
-      if ((seed + u) % 3 !== 0) {
-        part(brick, u, 0.7, 10.16, 1.52, 0.23, 0.27);
-        part(hedge, u, 0.88, 10.16, 1.45, 0.18, 0.24);
-      }
+      root.add(batch);
     }
-    for (let i = 1; i < 5; i++) part(dark, 7.5, i * 0.45, 15.4, 3.32, 0.022, 0.03);
-    part(trim, -0.54, 1.08, 10.24, 0.05, 0.35, 0.08);
-    part('#c8bfb0', -1, 0.035, 7.6, 1.6, 0.07, 5.7);
-    part('#dfd7c6', 7.5, 1.35, 18.5, 4, 2.7, 6);
-    part(dark, 7.5, 2.8, 18.5, 4.3, 0.24, 6.3);
-    part('#87949c', 7.5, 1.14, 15.46, 3.35, 2.28, 0.1);
-    part('#b5b2ab', 7.5, 0.04, 12, 4, 0.08, 7);
-    part('#819a54', -3.5, 0.008, 16, 17, 0.015, 22);
-    part(hedge, -7, 0.45, 5.55, 9, 0.9, 0.65);
-    part(hedge, 3, 0.43, 5.55, 4, 0.86, 0.65);
-    part('#966b43', -12, 0.52, 16, 0.14, 1.04, 21);
-    part(hedge, 0, 0.7, 26, 24, 1.4, 0.8);
-    part('#644630', -9, 1.6, 11, 0.4, 3.2, 0.4, 'trunk');
-    part(seed % 2 ? '#679946' : '#83ad53', -9, 4, 11, 4, 4.8, 4, 'crown');
-    for (const a of [-w / 2 - 1, w / 2 - 1])
-      part('#787d80', a, h / 2, 10.48, 0.13, h, 0.15);
-    part('#5a6064', -1, h, 10.35, w + 0.8, 0.16, 0.17);
-    if (style % 2 && !side) {
-      part(trim, -1, h + 1, 12.25, 1.65, 1.65, 2.4);
-      part(dark, -1, h + 1, 10.99, 1.24, 1.15, 0.12);
-      part(dark, -1, h + 1.87, 12.25, 2, 0.14, 2.7);
-    }
-    for (let i = 0; i < 5; i++)
-      part('#875c39', -1.6 + i * 0.31, 0.43, 5.25, 0.25, 0.86, 0.12);
-    part(dark, 0.45, 0.65, 6, 0.45, 1.3, 0.38);
-    part('#415144', 5, 0.56, 14, 0.62, 1.12, 0.65);
-    for (let i = 0; i < 6; i++)
-      part(
-        ['#fdcc48', '#df5983', '#f8eaca'][seed % 3],
-        -6 + i * 0.6,
-        0.43,
-        7.1,
-        0.68,
-        0.7,
-        0.65,
-        'crown',
-      );
-    if (style % 2) {
-      part(dark, -10, 2.3, 5.2, 0.13, 4.6, 0.13);
-      part(trim, -10, 4.6, 5.2, 0.48, 0.42, 0.48);
-    }
+    return root;
+  }, [nodes]);
+  useEffect(
+    () => () => {
+      group.children.forEach((b) => (b as BatchedMesh).dispose());
+    },
+    [group],
+  );
+  return <primitive object={group} dispose={null} />;
+}
+
+function Properties({ physics }: { physics: boolean }) {
+  // Fetch once on approach, outside the camera far plane. The map preview
+  // has an unrestricted camera and always needs the entire neighbourhood.
+  const [near, setNear] = useState(!physics);
+  useFrame(({ camera }) => {
+    if (near) return;
+    const [west, north, east, south] = district.bounds;
+    const { x, z } = camera.position;
+    if (x > west - 350 && x < east + 350 && z > north - 350 && z < south + 350)
+      setNear(true);
+  });
+  return near ? (
+    <Suspense fallback={null}>
+      <HouseBatches />
+    </Suspense>
+  ) : null;
+}
+
+// Keep the district's existing trees, grass margins and roadside lamps.
+const lawns: GroupData['items'] = [];
+const trunks: GroupData['items'] = [];
+const crowns: GroupData['items'][] = [[], []];
+const poles: GroupData['items'] = [];
+const lights: GroupData['items'] = [];
+for (const plot of [...district.plots, ...district.sidePlots]) {
+  const [x, z, f, style, seed] = plot;
+  const side = district.sidePlots.includes(plot);
+  const tx = side ? x + f * 11 : x - 9,
+    tz = side ? z - 9 : z + f * 11;
+  trunks.push([tx, 1.6, tz, 0.4, 3.2, 0.4]);
+  crowns[seed % 2].push([tx, 4, tz, 4, 4.8, 4]);
+  lawns.push(
+    side
+      ? [x + f * 16, 0.008, z - 3.5, 22, 0.015, 17]
+      : [x - 3.5, 0.008, z + f * 16, 17, 0.015, 22],
+  );
+  if (style % 2) {
+    const px = side ? x + f * 5.2 : x - 10,
+      pz = side ? z - 10 : z + f * 5.2;
+    poles.push([px, 2.3, pz, 0.13, 4.6, 0.13]);
+    lights.push([px, 4.6, pz, 0.48, 0.42, 0.48]);
   }
 }
-build();
 const streets = ['Am Birkenhain', 'Rosenweg', 'Am Spielplatz', 'Wiesenstraße'];
 function StreetPlate({ name, z }: { name: string; z: number }) {
   const map = useMemo(() => {
@@ -185,9 +171,13 @@ export function Residential({ physics }: { physics: boolean }) {
           ),
         )}
       />
-      {[...batches].map(([key, b]) =>
-        b.texture ? <Painted key={key} {...b} /> : <Batch key={key} {...b} />,
-      )}
+      <Batch color="#644630" shape="trunk" items={trunks} />
+      <Batch color="#83ad53" shape="crown" items={crowns[0]} />
+      <Batch color="#679946" shape="crown" items={crowns[1]} />
+      <Batch color="#819a54" items={lawns} />
+      <Batch color="#33465a" items={poles} />
+      <Batch color="#fff7e2" items={lights} />
+      <Properties physics={physics} />
       {district.plots.map(([x, z, d, , s], i) =>
         s % 4 === 0 ? (
           <group key={i} position={[x + 7.5, 0.62, z + d * 11]}>
@@ -197,23 +187,12 @@ export function Residential({ physics }: { physics: boolean }) {
       )}
       {physics && (
         <RigidBody type="fixed" colliders={false}>
-          {district.plots.map(([x, z, d, s], i) => (
-            <CuboidCollider
-              key={i}
-              position={[x - 1, 1.5, z + d * 15]}
-              args={[s % 2 ? 6 : 4.5, 1.5, 4.5]}
-            />
-          ))}
-        </RigidBody>
-      )}
-      {physics && (
-        <RigidBody type="fixed" colliders={false}>
-          {district.sidePlots.map(([x, z, d, s], i) => (
-            <CuboidCollider
-              key={i}
-              position={[x + d * 15, 1.5, z - 1]}
-              args={[4.5, 1.5, s % 2 ? 6 : 4.5]}
-            />
+          {tempoPlots.map(({ position, yaw, boxes }, i) => (
+            <group position={position} rotation={[0, yaw, 0]} key={i}>
+              {boxes.map((box, j) => (
+                <CuboidCollider key={j} {...box} />
+              ))}
+            </group>
           ))}
         </RigidBody>
       )}

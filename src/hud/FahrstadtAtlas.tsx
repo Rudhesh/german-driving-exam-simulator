@@ -167,7 +167,7 @@ export function FahrstadtAtlas({
   const { x, z, hasDriven } = useWorld.getState();
   const lang = useLanguage((s) => s.lang),
     de = lang === 'de',
-    { quality, wet } = usePreferences();
+    { quality, wet, weather } = usePreferences();
   const starts = trainingStarts(network);
   return (
     <div className="absolute inset-0 z-50 flex bg-[#102638] text-white max-[600px]:flex-col">
@@ -287,9 +287,29 @@ export function FahrstadtAtlas({
               {(de ? ['Niedrig', 'Mittel', 'Hoch'] : ['Low', 'Medium', 'High'])[i]}
             </button>
           ))}
+          <select
+            aria-label={de ? 'Wetter' : 'Weather'}
+            value={weather}
+            className="rounded-lg border border-white/25 bg-slate-800 px-2 py-2"
+            onChange={(event) => {
+              const next = event.target.value as typeof weather;
+              usePreferences.setState({ weather: next, wet: next === 'rain' || wet });
+            }}
+          >
+            {(['sunny', 'cloudy', 'overcast', 'rain'] as const).map((w, i) => (
+              <option key={w} value={w}>
+                {
+                  (de
+                    ? ['Sonnig', 'Wolkig', 'Bedeckt', 'Leichter Regen']
+                    : ['Sunny', 'Partly cloudy', 'Overcast', 'Light rain'])[i]
+                }
+              </option>
+            ))}
+          </select>
           <button
             className="rounded-lg border border-white/25 px-3 py-2 aria-pressed:bg-sky-700"
             aria-pressed={wet}
+            disabled={weather === 'rain'}
             onClick={() => usePreferences.setState({ wet: !wet })}
           >
             {de ? 'Nasse Straße' : 'Wet roads'}

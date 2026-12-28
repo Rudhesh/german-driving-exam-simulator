@@ -107,6 +107,9 @@ export function Car({
   const motor = useRef(newMotor());
   const turn = useRef(newTurn());
   const ticks = useRef(0);
+  const overcast = usePreferences(
+    (s) => s.weather === 'overcast' || s.weather === 'rain',
+  );
   const sun = useRef<DirectionalLight>(null);
 
   useEffect(() => {
@@ -370,7 +373,7 @@ export function Car({
       )}
       <directionalLight
         ref={sun}
-        intensity={evening ? 2.45 : 3.5}
+        intensity={overcast ? 1.32 : evening ? 2.45 : 3.5}
         color={evening ? '#ffb079' : '#fff0d6'}
         castShadow={!eco}
         shadow-radius={2.5}

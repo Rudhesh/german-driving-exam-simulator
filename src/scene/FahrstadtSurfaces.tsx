@@ -26,17 +26,26 @@ export type RoadGeometry = Record<(typeof markingKeys)[number], number[]> & {
   exclusionStripes: number[];
 };
 
-function Surface({
-  points,
-  color,
-  height,
-  map,
-}: {
-  map?: Texture;
-  points: number[];
-  color: string;
-  height: number;
-}) {
+// Partition complete triangles, including long diagonals. Three computes bounds
+// from actual vertices and tests each tile against each camera independently.
+function tiles(points: number[]) {
+  if (points.length < 12000) return [points];
+  const cells = new Map<string, number[]>();
+  for (let i = 0; i < points.length; i += 6) {
+    const key = Math.floor(points[i] / 360) + ',' + Math.floor(points[i + 1] / 360);
+    let cell = cells.get(key);
+    if (!cell) cells.set(key, (cell = []));
+    for (let j = 0; j < 6; j++) cell.push(points[i + j]);
+  }
+  return [...cells.values()];
+}
+
+type SurfaceProps = { map?: Texture; points: number[]; color: string; height: number };
+function Surface(props: SurfaceProps) {
+  const parts = useMemo(() => tiles(props.points), [props.points]);
+  return parts.map((points, i) => <Tile key={i} {...props} points={points} />);
+}
+function Tile({ points, color, height, map }: SurfaceProps) {
   const wet = usePreferences((s) => s.wet) && height === 0;
   const geometry = useMemo(() => {
     const positions = new Float32Array((points.length / 2) * 3);
@@ -62,6 +71,7 @@ function Surface({
   return (
     <mesh geometry={geometry} receiveShadow>
       <meshStandardMaterial
+        customProgramCacheKey={() => (wet ? 'wet' : 'dry')}
         key={wet ? 'wet' : 'dry'}
         roughness={wet ? 0.27 : 0.94}
         map={map ?? null}
@@ -128,7 +138,7 @@ export function FahrstadtSurfaces({ data }: { data: RoadGeometry }) {
     <>
       <Kerbs edges={data.kerbs} />
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[1350, -0.08, 850]}>
-        <planeGeometry args={[5000, 4000, 100, 80]} />
+        <planeGeometry args={[5000, 4000, 1, 1]} />
         <meshStandardMaterial
           map={grass}
           onBeforeCompile={(shader) => {

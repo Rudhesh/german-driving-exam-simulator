@@ -166,6 +166,9 @@ function Fleet({
   );
   useEffect(() => () => carPositions.clear(), []);
   const bodies = useRef<(RapierRigidBody | null)[]>([]);
+  // Lindenweg removes some ordinary routes. A ring car keeps its rigid body
+  // across that change, so its ref must not depend on the ordinary fleet size.
+  const ringBodies = useRef<(RapierRigidBody | null)[]>([]);
   const rings = useMemo(
     () =>
       circles.flatMap((r) =>
@@ -217,8 +220,8 @@ function Fleet({
       if (!stopped) car.angle -= (dt * r.speed) / r.radius;
       const p = circlePose(r, car.angle),
         key = cars.length + i;
-      bodies.current[key]?.setNextKinematicTranslation({ x: p.x, y: 0.61, z: p.z });
-      bodies.current[key]?.setNextKinematicRotation(
+      ringBodies.current[i]?.setNextKinematicTranslation({ x: p.x, y: 0.61, z: p.z });
+      ringBodies.current[i]?.setNextKinematicRotation(
         rotation.setFromAxisAngle(axis, p.yaw),
       );
       carPositions.set(key, { ...p, road: r.id, speedMps: stopped ? 0 : r.speed });
@@ -432,7 +435,7 @@ function Fleet({
             type="kinematicPosition"
             colliders={false}
             ref={(body) => {
-              bodies.current[cars.length + i] = body;
+              ringBodies.current[i] = body;
             }}
             position={[p.x, 0.61, p.z]}
             rotation={[0, p.yaw, 0]}

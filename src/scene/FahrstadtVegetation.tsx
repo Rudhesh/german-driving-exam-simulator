@@ -1,10 +1,11 @@
+import { StaticTiles } from './StaticTiles';
 import { useFrame } from '@react-three/fiber';
 import { usePreferences } from '@/hud/preferences';
 import { Color, type Material } from 'three';
 import { useMapData } from '@/maps/startup';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useGLTF } from '@react-three/drei';
-import { Group, InstancedMesh, Mesh, Object3D } from 'three';
+import { InstancedMesh, Mesh, Object3D } from 'three';
 import { CuboidCollider, RigidBody } from '@react-three/rapier';
 type Plant = {
   radius: number;
@@ -27,7 +28,6 @@ export function FahrstadtVegetation({
     () => list.filter((p) => clear(p.x, p.z, p.radius)),
     [list, clear],
   );
-  const root = useRef<Group>(null);
   const eco = usePreferences((s) => s.eco);
   const { group, leaves, updateWind } = useMemo(() => {
     const wind = { value: 0 };
@@ -56,7 +56,7 @@ export function FahrstadtVegetation({
       }
       return copy;
     }
-    const group = new Group(),
+    const group = new StaticTiles(),
       tiles = new Map<string, Plant[]>(),
       pose = new Object3D();
     for (const p of plants) {
@@ -99,16 +99,8 @@ export function FahrstadtVegetation({
   }, [scene, plants, eco]);
   useFrame(({ clock, camera, scene }) => {
     updateWind(clock.elapsedTime);
-    if (!root.current || !physics || !scene.fog || !('far' in scene.fog)) return;
-    // Include mirror origins and chase offset. Only skip batches fully lost in fog.
-    const distance = scene.fog.far + 12;
-    for (const child of root.current.children) {
-      const bounds = (child as InstancedMesh).boundingSphere;
-      if (bounds)
-        child.visible =
-          bounds.center.distanceToSquared(camera.position) <
-          (distance + bounds.radius) ** 2;
-    }
+    if (physics && scene.fog && 'far' in scene.fog)
+      group.updateRange(camera.position, scene.fog.far);
   });
   useEffect(
     () => () => {
@@ -119,7 +111,7 @@ export function FahrstadtVegetation({
   );
   return (
     <>
-      <primitive ref={root} object={group} />
+      <primitive object={group} />
       {physics && (
         <RigidBody type="fixed" colliders={false}>
           {plants

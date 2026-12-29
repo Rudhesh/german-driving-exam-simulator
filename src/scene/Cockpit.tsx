@@ -234,9 +234,11 @@ function Display({
     h = map ? 196 : 150;
   const { texture, refresh } = useMemo(() => {
     const surface = document.createElement('canvas');
-    surface.width = w * 2;
-    surface.height = h * 2;
-    surface.getContext('2d')!.scale(2, 2);
+    // The compact cluster occupies less than 540 CSS pixels on phones.
+    const density = compact ? 1 : 2;
+    surface.width = w * density;
+    surface.height = h * density;
+    surface.getContext('2d')!.scale(density, density);
     const t = new CanvasTexture(surface);
     t.colorSpace = SRGBColorSpace;
     t.generateMipmaps = false;
@@ -247,7 +249,7 @@ function Display({
         t.needsUpdate = true;
       },
     };
-  }, [w, h]);
+  }, [w, h, compact]);
   useEffect(() => () => texture.dispose(), [texture]);
   const last = useRef(-Infinity),
     key = useRef('');

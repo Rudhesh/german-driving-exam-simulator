@@ -8,3 +8,4 @@ next-env.d.ts
 public/maps/vechta/
 data/full/
 play-build/
+src/scene/tempoLod.json

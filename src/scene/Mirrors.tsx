@@ -85,68 +85,77 @@ export function Mirrors({
   const lastFrame = useRef(-Infinity);
   const lastLook = useRef(look);
 
-  useFrame(({ gl, scene }) => {
-    // The render clock restarts when switching between demand and continuous rendering.
-    const now = performance.now();
-    const car = model.current;
-    const chassis = car?.parent;
-    if (
-      !car ||
-      !chassis ||
-      (look === lastLook.current &&
-        now - lastFrame.current < 1000 / (look ? 24 : eco ? 36 : 65))
-    )
-      return;
-    const sides = mirrorSides(look);
-    const refresh = lastFrame.current === -Infinity || lastLook.current !== look;
-    lastFrame.current = now;
-    lastLook.current = look;
-    const yaw = heading(chassis);
-    const previous = gl.getRenderTarget();
-    const updateShadows = gl.shadowMap.autoUpdate;
-    const visible = car.visible;
-    const background = scene.background;
-    if (!background) scene.background = new Color(evening ? '#ffc294' : '#d7efff');
-    const cockpit = scene.getObjectByName('digital-cockpit');
-    if (cockpit) cockpit.visible = false;
-    // Reuse the main view's shadows and avoid rendering the mirror surfaces
-    // recursively. Only the side views should see the exterior of our car.
-    gl.shadowMap.autoUpdate = false;
-    try {
-      for (const side of refresh ? sides : [sides[cycle.current++ % sides.length]]) {
-        const target = side === 0 ? rear : side < 0 ? left : right;
-        car.visible = side !== 0;
-        camera.position
-          .set(side * 1.065, side === 0 ? 0.73 : 0.52, side === 0 ? -0.6 : -0.72)
-          .applyQuaternion(chassis.quaternion)
-          .add(chassis.position);
-        camera.rotation.set(
-          side === 0 ? -0.05 : -0.115,
-          yaw + Math.PI + side * 0.36,
-          0,
-          'YXZ',
-        );
-        camera.fov = side === 0 ? 17 : 35;
-        camera.aspect = target.width / target.height;
-        camera.updateProjectionMatrix();
-        gl.setRenderTarget(target);
-        gl.render(scene, camera);
-        if (look === (side === 0 ? 'rear' : side < 0 ? 'left' : 'right'))
-          renderedLook(look);
+  useFrame(
+    ({ gl, scene, camera: main }) => {
+      // On touch devices render the road once after all simulation callbacks,
+      // then share its world matrices with the mirror passes before the HUD.
+      if (compact) gl.render(scene, main);
+      // The render clock restarts when switching between demand and continuous rendering.
+      const now = performance.now();
+      const car = model.current;
+      const chassis = car?.parent;
+      if (
+        !car ||
+        !chassis ||
+        (look === lastLook.current &&
+          now - lastFrame.current < 1000 / (look ? 24 : eco || compact ? 36 : 65))
+      )
+        return;
+      const sides = mirrorSides(look);
+      const refresh = lastFrame.current === -Infinity || lastLook.current !== look;
+      lastFrame.current = now;
+      lastLook.current = look;
+      const yaw = heading(chassis);
+      const previous = gl.getRenderTarget();
+      const updateShadows = gl.shadowMap.autoUpdate;
+      const visible = car.visible;
+      const background = scene.background;
+      if (!background) scene.background = new Color(evening ? '#ffc294' : '#d7efff');
+      const cockpit = scene.getObjectByName('digital-cockpit');
+      if (cockpit) cockpit.visible = false;
+      // Reuse the main view's shadows and avoid rendering the mirror surfaces
+      // recursively. Only the side views should see the exterior of our car.
+      const updateWorld = scene.matrixWorldAutoUpdate;
+      if (compact) scene.matrixWorldAutoUpdate = false;
+      gl.shadowMap.autoUpdate = false;
+      try {
+        for (const side of refresh ? sides : [sides[cycle.current++ % sides.length]]) {
+          const target = side === 0 ? rear : side < 0 ? left : right;
+          car.visible = side !== 0;
+          camera.position
+            .set(side * 1.065, side === 0 ? 0.73 : 0.52, side === 0 ? -0.6 : -0.72)
+            .applyQuaternion(chassis.quaternion)
+            .add(chassis.position);
+          camera.rotation.set(
+            side === 0 ? -0.05 : -0.115,
+            yaw + Math.PI + side * 0.36,
+            0,
+            'YXZ',
+          );
+          camera.fov = side === 0 ? 17 : 35;
+          camera.aspect = target.width / target.height;
+          camera.updateProjectionMatrix();
+          gl.setRenderTarget(target);
+          gl.render(scene, camera);
+          if (look === (side === 0 ? 'rear' : side < 0 ? 'left' : 'right'))
+            renderedLook(look);
+        }
+      } finally {
+        scene.matrixWorldAutoUpdate = updateWorld;
+        car.visible = visible;
+        scene.background = background;
+        if (cockpit) cockpit.visible = true;
+        gl.setRenderTarget(previous);
+        gl.shadowMap.autoUpdate = updateShadows;
       }
-    } finally {
-      car.visible = visible;
-      scene.background = background;
-      if (cockpit) cockpit.visible = true;
-      gl.setRenderTarget(previous);
-      gl.shadowMap.autoUpdate = updateShadows;
-    }
-  });
+    },
+    compact ? 1 : 0,
+  );
 
   const aspect = look === 'rear' ? 3.5 : 1.8;
   const zoom = Math.min(width * 0.68, height * aspect * 0.39);
   return (
-    <Hud>
+    <Hud renderPriority={compact ? 2 : 1}>
       <OrthographicCamera makeDefault position={[0, 0, 10]} near={0.1} far={20} />
       {look ? (
         <Frame

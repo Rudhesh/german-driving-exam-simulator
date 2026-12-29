@@ -9,7 +9,7 @@ const localAddresses = Object.values(networkInterfaces())
 const config: NextConfig = {
   // Keep the bottom-left keyboard hints visible during local development.
   devIndicators: false,
-  allowedDevOrigins: localAddresses,
+  allowedDevOrigins: ['127.0.0.1', ...localAddresses],
 };
 
 export default config;

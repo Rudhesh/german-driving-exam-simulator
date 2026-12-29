@@ -1,3 +1,4 @@
+import { mobileBudget } from './mobileBudget';
 import { warmInfrastructure } from '@/app/road-preview/Infrastructure';
 import { Daylight } from './Daylight';
 import { usePreferences } from '@/hud/preferences';
@@ -7,7 +8,7 @@ import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { ACESFilmicToneMapping, SRGBColorSpace, TextureLoader } from 'three';
 import { PerspectiveCamera, useGLTF } from '@react-three/drei';
 import { CuboidCollider, Physics, RigidBody } from '@react-three/rapier';
-import { Suspense, useRef } from 'react';
+import { Suspense, useRef, useState } from 'react';
 import { Car, type VehicleProps } from '@/vehicle/Car';
 import { step } from '@/vehicle/dynamics';
 import type { View } from './cameras';
@@ -27,6 +28,25 @@ function Camera({ view }: { view: View }) {
       far={245}
     />
   );
+}
+
+function TouchResolution({
+  initial,
+  onChange,
+}: {
+  initial: number;
+  onChange: (scale: number) => void;
+}) {
+  const [sample] = useState(() => mobileBudget(initial));
+  const last = useRef(initial);
+  useFrame((_, dt) => {
+    const scale = sample(document.hidden ? 0 : dt);
+    if (last.current !== scale) {
+      last.current = scale;
+      onChange(scale);
+    }
+  });
+  return null;
 }
 
 function AdaptiveBudget() {
@@ -63,13 +83,16 @@ export default function RoadScene({
 }: VehicleProps & { geometry: RoadGeometry }) {
   const t = useText();
   const { eco, evening, quality } = usePreferences();
+  const touch = useReview((s) => s.touch);
+  const adaptive = touch && !eco && (quality === 'medium' || quality === 'auto');
+  const [scale, setScale] = useState(1);
   const paused = useReview((s) => s.open || s.portrait);
   return (
     <Canvas
       aria-label={t('Keyboard driving practice in Fahrstadt')}
       shadows="percentage"
       frameloop={paused ? 'demand' : 'always'}
-      dpr={eco ? 0.8 : quality === 'high' ? [1, 1.5] : 1}
+      dpr={eco ? 0.8 : quality === 'high' ? [1, 1.5] : adaptive ? scale : 1}
       gl={{ antialias: true, alpha: true }}
       onCreated={({ gl }) => {
         // Scene-only exposure. Instrument textures and sign artwork bypass tone mapping.
@@ -81,6 +104,7 @@ export default function RoadScene({
       <Suspense fallback={null}>
         <Physics paused={paused} timeStep={step} updatePriority={-2}>
           {quality === 'auto' && <AdaptiveBudget />}
+          {adaptive && <TouchResolution initial={scale} onChange={setScale} />}
           <Camera view={props.view} />
           <hemisphereLight
             args={evening ? ['#c9d5ff', '#e89d79', 1.22] : ['#d5e8ff', '#ded1b9', 1.68]}
@@ -101,6 +125,7 @@ export default function RoadScene({
 export function warmScene() {
   for (const path of [
     'town/trees',
+    'town/tempo30',
     'models/peugeot206',
     'models/fleet',
     'models/train',

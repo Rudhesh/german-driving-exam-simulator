@@ -4,7 +4,7 @@ import { usePreferences } from '@/hud/preferences';
 import { AdditiveBlending } from 'three';
 import { useWorld } from '@/maps/world';
 import { useFrame, useLoader } from '@react-three/fiber';
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { signalState, type SignalPlan } from '../../maps/signalPlan';
 type Placement = {
   position: [number, number];
@@ -232,8 +232,7 @@ function TrafficLightModel({ state }: { state: string }) {
     </group>
   );
 }
-export default function Infrastructure() {
-  const data = useMapData<Data>('infrastructure');
+function Signals({ data }: { data: Data }) {
   const [seconds, setSeconds] = useState(0);
   useFrame(({ clock }) => {
     const t = Math.floor(useWorld.getState().signalSample?.seconds ?? clock.elapsedTime);
@@ -241,21 +240,6 @@ export default function Infrastructure() {
   });
   return (
     <group>
-      {data.signs.map((s, i) => (
-        <group
-          key={i}
-          position={[s.position[0], 0, s.position[1]]}
-          rotation={[0, s.yaw, 0]}
-        >
-          {s.code !== '215' && (
-            <mesh position={[0, 1.1, 0]}>
-              <cylinderGeometry args={[0.045, 0.045, 2.2, 8]} />
-              <meshStandardMaterial color="#777" />
-            </mesh>
-          )}
-          <Sign limit={s.limit} code={s.code} height={s.code === '215' ? 1.5 : 2.2} />
-        </group>
-      ))}
       {data.heads.map((h, i) => {
         const state = signalState(data.plans[h.junction], h.group, seconds);
         return (
@@ -271,3 +255,35 @@ export default function Infrastructure() {
     </group>
   );
 }
+
+export default function Infrastructure() {
+  const data = useMapData<Data>('infrastructure');
+  return (
+    <>
+      {' '}
+      <Signs data={data} /> <Signals data={data} />{' '}
+    </>
+  );
+}
+const Signs = memo(function Signs({ data }: { data: Data }) {
+  return (
+    <group>
+      {' '}
+      {data.signs.map((s, i) => (
+        <group
+          key={i}
+          position={[s.position[0], 0, s.position[1]]}
+          rotation={[0, s.yaw, 0]}
+        >
+          {s.code !== '215' && (
+            <mesh position={[0, 1.1, 0]}>
+              <cylinderGeometry args={[0.045, 0.045, 2.2, 8]} />
+              <meshStandardMaterial color="#777" />
+            </mesh>
+          )}
+          <Sign limit={s.limit} code={s.code} height={s.code === '215' ? 1.5 : 2.2} />
+        </group>
+      ))}
+    </group>
+  );
+});

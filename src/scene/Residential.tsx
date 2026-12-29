@@ -1,6 +1,8 @@
-import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { useReview } from '@/hud/reviewClock';
+import lod from './tempoLod.json';
+import { useGLTF } from '@react-three/drei';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
   BatchedMesh,
   Group,
@@ -20,8 +22,35 @@ import { tempoPlots } from './tempoPlots';
 // independent instance bounds for the driver, shadow camera and mirrors.
 function HouseBatches() {
   const { nodes } = useGLTF('/town/tempo30.glb');
-  const group = useMemo(() => {
-    const root = new Group();
+  const group = useRef<Group>(null);
+  const mobile = useReview((s) => s.touch);
+  const details = useRef<
+    {
+      batch: BatchedMesh;
+      instance: number;
+      near: number;
+      far: number;
+      x: number;
+      z: number;
+      reduced: boolean;
+    }[]
+  >([]);
+  useFrame(({ camera }) => {
+    if (!group.current?.parent?.visible) return;
+    for (const entry of details.current) {
+      const d2 = (entry.x - camera.position.x) ** 2 + (entry.z - camera.position.z) ** 2;
+      // Hysteresis prevents flicker at the switch distance.
+      const reduced = d2 > (entry.reduced ? 55 : 65) ** 2;
+      if (reduced === entry.reduced) continue;
+      entry.batch.setGeometryIdAt(entry.instance, reduced ? entry.far : entry.near);
+      entry.reduced = reduced;
+    }
+  });
+  // BatchedMesh.dispose destroys its matrix textures. Allocate fresh batches
+  // on every effect setup, including Strict Mode and Suspense reactivation.
+  useLayoutEffect(() => {
+    const root = group.current!;
+    const batches: BatchedMesh[] = [];
     const parts = new Map<Material, { mesh: Mesh; variant: number }[]>();
     for (let variant = 0; variant < 4; variant++) {
       nodes['Plot_H0' + (variant + 1)].traverse((mesh) => {
@@ -33,51 +62,51 @@ function HouseBatches() {
     }
     const matrix = new Matrix4();
     for (const [material, list] of parts) {
+      const simplify = mobile && material.name === 'Finish1';
       const batch = new BatchedMesh(
         tempoPlots.length,
-        list.reduce((sum, p) => sum + p.mesh.geometry.attributes.position.count, 0),
-        list.reduce((sum, p) => sum + p.mesh.geometry.index!.count, 0),
+        list.reduce((sum, p) => sum + p.mesh.geometry.attributes.position.count, 0) *
+          (simplify ? 2 : 1),
+        list.reduce((sum, p) => sum + p.mesh.geometry.index!.count, 0) +
+          (simplify ? lod.reduce((n, ids) => n + ids.length, 0) : 0),
         material,
       );
       batch.sortObjects = false;
       batch.castShadow = batch.receiveShadow = true;
       for (const { mesh, variant } of list) {
         const id = batch.addGeometry(mesh.geometry);
+        const far = simplify
+          ? batch.addGeometry(mesh.geometry.clone().setIndex(lod[variant]))
+          : id;
         for (const plot of tempoPlots) {
           if (plot.variant !== variant) continue;
           matrix.makeRotationY(plot.yaw).setPosition(...plot.position);
-          batch.setMatrixAt(batch.addInstance(id), matrix);
+          const instance = batch.addInstance(id);
+          batch.setMatrixAt(instance, matrix);
+          if (simplify)
+            details.current.push({
+              batch,
+              instance,
+              near: id,
+              far,
+              x: plot.position[0],
+              z: plot.position[2],
+              reduced: false,
+            });
         }
       }
       root.add(batch);
+      batches.push(batch);
     }
-    return root;
-  }, [nodes]);
-  useEffect(
-    () => () => {
-      group.children.forEach((b) => (b as BatchedMesh).dispose());
-    },
-    [group],
-  );
-  return <primitive object={group} dispose={null} />;
-}
-
-function Properties({ physics }: { physics: boolean }) {
-  // Fetch once on approach, outside the camera far plane. The map preview
-  // has an unrestricted camera and always needs the entire neighbourhood.
-  const [near, setNear] = useState(!physics);
-  useFrame(({ camera }) => {
-    if (near) return;
-    const [west, north, east, south] = district.bounds;
-    const { x, z } = camera.position;
-    if (x > west - 350 && x < east + 350 && z > north - 350 && z < south + 350)
-      setNear(true);
-  });
-  return near ? (
-    <Suspense fallback={null}>
-      <HouseBatches />
-    </Suspense>
-  ) : null;
+    return () => {
+      details.current = [];
+      for (const batch of batches) {
+        root.remove(batch);
+        batch.dispose();
+      }
+    };
+  }, [nodes, mobile]);
+  return <group name="tempo30-houses" ref={group} />;
 }
 
 // Keep the district's existing trees, grass margins and roadside lamps.
@@ -177,7 +206,7 @@ export function Residential({ physics }: { physics: boolean }) {
       <Batch color="#819a54" items={lawns} />
       <Batch color="#33465a" items={poles} />
       <Batch color="#fff7e2" items={lights} />
-      <Properties physics={physics} />
+      <HouseBatches />
       {district.plots.map(([x, z, d, , s], i) =>
         s % 4 === 0 ? (
           <group key={i} position={[x + 7.5, 0.62, z + d * 11]}>

@@ -111,6 +111,7 @@ export function Car({
     (s) => s.weather === 'overcast' || s.weather === 'rain',
   );
   const sun = useRef<DirectionalLight>(null);
+  const shadowTime = useRef(-Infinity);
 
   useEffect(() => {
     if (sun.current && model.current) sun.current.target = model.current;
@@ -350,8 +351,22 @@ export function Car({
         'transform',
         'rotate(' + -state.current.steering * 360 + 'deg)',
       );
-    if (sun.current)
-      sun.current.position.set(x - 16.4, y + (evening ? 10 : 12.8), z + 40);
+    if (sun.current) {
+      const light = sun.current;
+      const now = performance.now();
+      // Keep the full shadow map, but reuse it between mobile frames.
+      light.shadow.autoUpdate = !compactCockpit || quality === 'high';
+      if (
+        light.shadow.autoUpdate ||
+        now - shadowTime.current >= 1000 / 25 ||
+        Math.abs(light.position.x - x + 16.4) > 3 ||
+        Math.abs(light.position.z - z - 40) > 3
+      ) {
+        shadowTime.current = now;
+        light.shadow.needsUpdate = true;
+      }
+      light.position.set(x - 16.4, y + (evening ? 10 : 12.8), z + 40);
+    }
     wheels.current.forEach((wheel, i) => {
       if (!wheel) return;
       wheel.position.y = -(car.wheelSuspensionLength(i) ?? 0.3);

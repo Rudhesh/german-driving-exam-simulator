@@ -1,10 +1,11 @@
+import { StaticTiles } from './StaticTiles';
+import { useFrame } from '@react-three/fiber';
 import { vergeLayout } from './vergeLayout';
 import { useEffect, useMemo } from 'react';
 import {
   BoxGeometry,
   Color,
   ConeGeometry,
-  Group,
   IcosahedronGeometry,
   InstancedMesh,
   MeshLambertMaterial,
@@ -44,7 +45,7 @@ export function Verge({
   const scene = useMemo(() => {
     if (!network || quality === 'low') return;
     const high = quality === 'high';
-    const root = new Group(),
+    const root = new StaticTiles(),
       map = feather();
     const shapes = {
       block: new BoxGeometry(),
@@ -92,6 +93,10 @@ export function Verge({
       },
     };
   }, [network, data, quality, car, clear]);
+  useFrame(({ camera, scene: world }) => {
+    if (world.fog && 'far' in world.fog)
+      scene?.root.updateRange(camera.position, world.fog.far);
+  });
   useEffect(() => () => scene?.dispose(), [scene]);
   return scene ? <primitive object={scene.root} /> : null;
 }
